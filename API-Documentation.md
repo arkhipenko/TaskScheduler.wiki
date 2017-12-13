@@ -1,4 +1,12 @@
 # API DOCUMENTATION
+
+## **NOTE: Starting with version 2.5.0 callback method types are introduced:**  
+* `TaskCallback (former void *())`  
+* `TaskOnDisable (former void *())`  
+* `TaskOnEnable (former bool *())`  
+both variants (void/bool and Task… types are supported)
+
+
 ## [TASKS](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task)
 #### [CREATION:](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#creation)
 * Task()
