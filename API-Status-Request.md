@@ -1,14 +1,14 @@
 # API DOCUMENTATION
 ## STATUS REQUEST:
 #### CREATION:
-* [StatusRequest()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Status-Request/_edit#statusrequest)
-* [void setWaiting(unsigned int aCount = 1)](https://github.com/arkhipenko/TaskScheduler/wiki/API-Status-Request/_edit#void-setwaitingunsigned-int-acount--1)
-* [bool signal(int aStatus)](https://github.com/arkhipenko/TaskScheduler/wiki/API-Status-Request/_edit#bool-signalint-astatus)
-* [bool signalComplete (int aStatus)](https://github.com/arkhipenko/TaskScheduler/wiki/API-Status-Request/_edit#bool-signalcomplete-int-astatus)
-* [bool pending()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Status-Request/_edit#bool-pending)
-* [bool completed()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Status-Request/_edit#bool-completed)
-* [int getStatus()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Status-Request/_edit#int-getstatus)
-* [int getCount()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Status-Request/_edit#int-getcount)
+* [StatusRequest()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Status-Request/#statusrequest)
+* [void setWaiting(unsigned int aCount = 1)](https://github.com/arkhipenko/TaskScheduler/wiki/API-Status-Request/#void-setwaitingunsigned-int-acount--1)
+* [bool signal(int aStatus)](https://github.com/arkhipenko/TaskScheduler/wiki/API-Status-Request/#bool-signalint-astatus)
+* [bool signalComplete (int aStatus)](https://github.com/arkhipenko/TaskScheduler/wiki/API-Status-Request/#bool-signalcomplete-int-astatus)
+* [bool pending()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Status-Request/#bool-pending)
+* [bool completed()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Status-Request/#bool-completed)
+* [int getStatus()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Status-Request/#int-getstatus)
+* [int getCount()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Status-Request/#int-getcount)
 
 
 ---
