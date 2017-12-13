@@ -1,6 +1,6 @@
 # API DOCUMENTATION
 ## TASK SCHEDULER:
-### CREATION:
+#### CREATION:
 * Scheduler()
 * void init()
 * void addTask(Task& aTask)
@@ -14,6 +14,123 @@
 * long timeUntilNextIteration (Task& aTask)
 * bool execute()
 * bool isOverrun()
-### TASK PRIORITY:
+#### TASK PRIORITY:
 * void setHighPriorityScheduler(Scheduler* aScheduler)
-### CONSTANTS:
+#### CONSTANTS
+
+---
+#### CREATION:
+* ##### Scheduler()
+```cpp
+Scheduler();
+```
+Default constructor. 
+Takes no parameters. Creates task scheduler with default parameters and an empty task queue. 
+
+* ##### void init()
+```cpp
+void init();
+```
+Initializes the task queue and scheduler parameters, Executed as part of constructor, so don't need to be explicitly called after creation.  
+**Note:** be default (if compiled with `_TASK_TIMECRITICAL` enabled) scheduler is allowed to put processor to IDLE sleep mode. If this behavior was changed via `allowSleep()` method, `inti()` will **NOT** reset allow sleep particular parameter. 
+
+* ##### void addTask(Task& aTask)
+```cpp
+void addTask(Task& aTask);
+```
+Adds task `aTask` to the execution queue (or chain) of tasks by appending it to the end of the chain. If two tasks are scheduled for execution, the sequence will match the order in which tasks were appended to the chain. However, in reality, due to different timing of task execution, the actual order may be different.  
+**Note:** Currently, changing the execution sequence in a chain dynamically is not supported.  
+If you need to reorder the chain sequence – initialize the scheduler and re-add the tasks in a different order.  
+
+* ##### void deleteTask(Task& aTask)
+```cpp
+void deleteTask(Task& aTask);
+```
+Deletes task `aTask` from the execution chain. The chain of remaining tasks is linked together (i.e if original task chain is `1 → 2 → 3 → 4`, deleting `3` will result in `1 → 2 → 4`).  
+**Note:** it is not required to delete a task from the chain. A disabled task will not be executed anyway, but you save a few microseconds per scheduling pass by deleting it, since it is not even considered for execution.  
+An example of proper use of this method would be running some sort of `initialize` task in the chain, and then deleting it from the chain since it only needs to run once. 
+
+* ##### void allowSleep(bool aState)
+```cpp
+void allowSleep(bool aState);
+```
+Available in API only if compiled with `_TASK_TIMECRITICAL` enabled. Controls whether scheduler is allowed (`aState = true`), or not (`aState = false`) to put processor into IDLE sleep mode in case not tasks are scheduled to run.  
+The `default` behavior of scheduler upon creation is to allow sleep mode. 
+
+* ##### void enableAll(bool aRecursive= true)
+* ##### void disableAll(bool aRecursive= true)
+```cpp
+void enableAll(bool aRecursive= true);
+void disableAll(bool aRecursive= true);
+```
+`enables` and `disable`s (respectively) all tasks in the chain. Convenient if your need to `enable/disable` majority of the tasks (i.e. `disable` all and then `enable` one).   
+If support for layered task priority is `enabled`, supplying `aRecursive` parameter will `enable/disable` higher priority tasks as well (`true, default`), or tasks only on this priority layer (`false`). 
+
+* ##### Task& currentTask()
+```cpp
+Task& currentTask();
+```
+Returns reference to the task, currently executing via `execute()` loop **OR** for `OnEnable` and `OnDisable` methods, reference to the task being `enabled` or `disabled`.   
+This distinction is important because one task can activate the other, and `OnEnable` should be referring to the task being enabled, not being executed.   
+Could be used by callback methods to identify which Task actually invoked this callback method.
+
+* ##### void* currentLts()
+```cpp
+void* currentLts();
+```
+Returns pointer to Local Task Storage of the task, currently executing via `execute()` loop **OR** for `OnEnable` and `OnDisable` methods, task being `enabled` or `disabled`.   
+
+* ##### void startNow (bool aRecursive= true)
+```cpp
+void startNow (bool aRecursive= true);
+```
+Sets **ALL active tasks** in the execution chain to start execution immediately. Should be placed at the end of `setup()` method to prevent task execution race due to long running setup tasks (hardware initialization, etc.) following task activation.   
+If support for layered task priority is `enabled`, supplying `aRecursive` parameter will set immediate execution for higher priority tasks as well (`true, default`), or tasks only on this priority layer (`false`).   
+**NOTE:** if `setup()` method does not contain long running tasks, use of `startNow()` method is not necessary. Alternatively, all tasks could be enabled after long-running `setup()` processes, thus eliminating the need to use `startNow()` method.   
+**NOTE:** Any tasks which should execute after a `delay`, should be explicitly delayed after call to `startNow()` method. 
+
+* ##### long timeUntilNextIteration (Task& aTask)
+```cpp
+long timeUntilNextIteration (Task& aTask);
+```
+Inquire when a particular Task is scheduled to run next time.  
+Returns time in `millis` (or `micros`) until the next scheduled iteration of a task.  
+Returns `0` if next iteration is already due (or overdue).  
+Returns `-1` if a Task is not active or waiting on an event, and next iteration runtime cannot be determined. 
+
+* ##### bool execute()
+```cpp
+bool execute();
+```
+Executes one scheduling pass, including (in case of the base priority scheduler) end-of-pass sleep. This method should be placed inside the `loop()` method of the sketch. Since **execute** exits after every pass, you can put additional statements after **execute** inside the `loop()`.
+
+**If layered task prioritization is enabled, all higher priority tasks will be evaluated and invoked by the base `execute()` method. There is no need to call `execute()` of the higher priority schedulers explicitly.**  
+
+Generally, base priority execute will perform the following steps:  
+1. Call higher priority scheduler’s execute method, if provided.
+2. Ignore task completely if it is disabled.
+3. Disable task if it ran out of iterations (calling `OnDisable`, if necessary).
+4. Check if task is waiting on a `StatusRequest` object, and make appropriate scheduling arrangements
+5. Perform necessary timing calculations
+6. Invoke task's callback method, if it is time to do so, and one is provided. 
+7. Put microcontroller to sleep (if requested and supported) if none of the tasks were invoked.   
+
+**Please NOTE:** schedule-related calculations are performed prior to task's callback method invocation. This allows tasks to manipulate their runtime parameters (like execution interval) directly.
+
+* ##### bool isOverrun()
+```cpp
+bool isOverrun();
+```
+If library is compiled with `_TASK_TIMECRITICAL` enabled, this method returns true if currently invoked task has overrun its scheduled start time when it was invoked. Returns false if task has been invoked according to schedule.
+
+---
+#### TASK PRIORITY:
+* ##### void setHighPriorityScheduler(Scheduler* aScheduler)
+```cpp
+void setHighPriorityScheduler(Scheduler* aScheduler);
+```
+If library is compiled with `_TASK_PRIORITY` enabled, this method associates current scheduler with a higher priority scheduler.     
+NOTE: Only one `execute()` method needs to be explicitly called in the main `loop()`. That is the execute method of base priority scheduler. All higher priority schedulers are called by the base priority scheduler.
+
+---
+#### CONSTANTS
