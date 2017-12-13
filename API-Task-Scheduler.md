@@ -1,22 +1,23 @@
 # API DOCUMENTATION
 ## TASK SCHEDULER:
-#### CREATION:
-* Scheduler()
-* void init()
-* void addTask(Task& aTask)
-* void deleteTask(Task& aTask)
-* void allowSleep(bool aState)
-* void enableAll(bool aRecursive= true)
-* void disableAll(bool aRecursive= true)
-* Task& currentTask()
-* void* currentLts()
-* void startNow (bool aRecursive= true)
-* long timeUntilNextIteration (Task& aTask)
-* bool execute()
-* bool isOverrun()
-#### TASK PRIORITY:
-* void setHighPriorityScheduler(Scheduler* aScheduler)
-#### CONSTANTS
+#### [CREATION:](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task-Scheduler/#creation)
+* [Scheduler()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task-Scheduler/#scheduler)
+* [void init()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task-Scheduler/#void-init)
+* [void addTask(Task& aTask)](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task-Scheduler/#void-addtasktask-atask)
+* [void deleteTask(Task& aTask)](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task-Scheduler#void-deletetasktask-atask)
+* [void allowSleep(bool aState)](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task-Scheduler#void-allowsleepbool-astate)
+* [void enableAll(bool aRecursive = true)](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task-Scheduler#void-enableallbool-arecursive-true)
+* [void disableAll(bool aRecursive = true)](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task-Scheduler#void-disableallbool-arecursive-true)
+* [Task& currentTask()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task-Scheduler#task-currenttask)
+* [void* currentLts()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task-Scheduler#void-currentlts)
+* [void startNow (bool aRecursive = true)](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task-Scheduler#void-startnow-bool-arecursive-true)
+* [long timeUntilNextIteration (Task& aTask)](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task-Scheduler#long-timeuntilnextiteration-task-atask)
+* [bool execute()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task-Scheduler#bool-execute)
+* [bool isOverrun()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task-Scheduler#bool-isoverrun)
+#### [TASK PRIORITY:](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task-Scheduler#task-priority-1)
+* [void setHighPriorityScheduler(Scheduler* aScheduler)](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task-Scheduler#void-sethighpriorityschedulerscheduler-ascheduler)
+* [static Scheduler& currentScheduler()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task-Scheduler/#static-scheduler-currentscheduler)
+#### [CONSTANTS](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task-Scheduler#constants-1)
 
 ---
 #### CREATION:
@@ -132,5 +133,19 @@ void setHighPriorityScheduler(Scheduler* aScheduler);
 If library is compiled with `_TASK_PRIORITY` enabled, this method associates current scheduler with a higher priority scheduler.     
 NOTE: Only one `execute()` method needs to be explicitly called in the main `loop()`. That is the execute method of base priority scheduler. All higher priority schedulers are called by the base priority scheduler.
 
+* ##### static Scheduler& currentScheduler()
+```cpp
+static Scheduler& currentScheduler();
+```
+If library is compiled with `_TASK_PRIORITY` enabled, this method returns reference to a scheduler, which invoked current task.   
+
+  **NOTE: Please refer to examples 11 and 12 for illustration of Task Priority functionality**
+
 ---
-#### CONSTANTS
+* #### CONSTANTS
+**`TASK_SECOND`** (`1.000` millis or `1.000.000` micros) Task interval of 1 second  
+**`TASK_MINUTE`** (`60.000` millis or `60.000.000` micros) Task interval of 1 minute  
+**`TASK_HOUR`** (`3.600.000` millis or `3.600.000.000` micros) Task interval of 1 hour  
+**`TASK_FOREVER`** (`-1`) Task number of iterations for infinite number of iterations  
+**`TASK_ONCE`** (`1`) Task single iteration  
+**`TASK_IMMEDIATE`** (`0`) Task interval for immediate execution  
