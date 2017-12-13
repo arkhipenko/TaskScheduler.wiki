@@ -1,0 +1,46 @@
+# API DOCUMENTATION
+## TASKS
+### CREATION
+* Task()
+* Task(unsigned long aInterval, long aIterations, void (*aCallback)(), Scheduler* aScheduler, bool aEnable, bool (*aOnEnable)(), void (*aOnDisable)())
+* Task(void (*aCallback)(), Scheduler* aScheduler, bool (*aOnEnable)(), void (*aOnDisable)())
+### INFORMATION
+* bool isEnabled()
+* unsigned long getInterval()
+* long getIterations()
+* long getStartDelay()
+* long getOverrun()
+* unsigned long getRunCounter()
+* bool isFirstIteration()
+* bool isLastIteration()
+### CONTROL:
+* void enable()
+* bool enableIfNot()
+* void delay()
+* void forceNextIteration()
+* void enableDelayed()
+* void enableDelayed (unsigned long aDelay)
+* void restart()
+* void restartDelayed (unsigned long aDelay)
+* bool disable()
+* void set(unsigned long aInterval, long aIterations, void (*aCallback)() , bool (*aOnEnable)() , void (*aOnDisable)())
+* void setInterval (unsigned long aInterval)
+* void setIterations (long aIterations)
+* void setCallback (void (*aCallback)())
+* void setOnEnable (bool (*aCallback)())
+* void setOnDisable (void (*aCallback)())
+* void yield(void (*aCallback)())
+* void yieldOnce(void (*aCallback)())
+### STATUS REQUEST METHODS:
+* void waitFor(StatusRequest* aStatusRequest, unsigned long aInterval = 0, long aIterations = 1)
+* void waitForDelayed(StatusRequest* aStatusRequest, unsigned long aInterval = 0, long aIterations = 1)
+* StatusRequest* getStatusRequest()
+* StatusRequest* getInternalStatusRequest()
+### TASK ID, CONTROL POINTS METHODS:
+* void setId(unsigned int aID)
+* unsigned int getId()
+* void setControlPoint (unsigned int aPoint)
+* unsigned int getControlPoint()
+### LOCAL TASK STORAGE METHODS:
+* void setLtsPointer(void *aPtr)
+* void *getLtsPointer()
