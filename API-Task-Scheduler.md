@@ -1,4 +1,4 @@
-# API DOCUMENTATION
+# [API DOCUMENTATION](https://github.com/arkhipenko/TaskScheduler/wiki/API-Documentation)
 ## TASK SCHEDULER:
 #### [CREATION:](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task-Scheduler/#creation)
 * [Scheduler()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task-Scheduler/#scheduler)
