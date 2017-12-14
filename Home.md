@@ -25,12 +25,14 @@ Scheduling overhead: between `15` and `18` microseconds per scheduling pass (Ard
 * ESP8266 (Node MCU v2.0)  
 ---
 ### Table Of Content:
-1. **Task**  
-   * Compile parameters
-   * Task priority and cooperative multitasking
-      * Flat chain of 7 tasks
-      * Two priority layers of 7 tasks
-      * Three priority layers of 7 tasks
+1. [**Task**](https://github.com/arkhipenko/TaskScheduler/wiki/Task) 
+   * [Task](https://github.com/arkhipenko/TaskScheduler/wiki/Task#tasks)
+      * [Tasks](https://github.com/arkhipenko/TaskScheduler/wiki/#tasks)
+      * [Schedulers](https://github.com/arkhipenko/TaskScheduler/wiki/#schedulers)
+      * [TaskScheduler](https://github.com/arkhipenko/TaskScheduler/wiki/#taskscheduler)
+   * [Compile parameters.](https://github.com/arkhipenko/TaskScheduler/wiki/#compile-parameters-1)
+   * [Task priority and cooperative multitasking.](https://github.com/arkhipenko/TaskScheduler/wiki/#task-priority-and-cooperative-multitasking-1)  
+
 2. [**API documentation**](https://github.com/arkhipenko/TaskScheduler/wiki/API-Documentation)
    * [Task](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task)
       * [Creation](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#creation)
