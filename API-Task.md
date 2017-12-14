@@ -2,49 +2,49 @@
 ## TASKS
 #### [CREATION:](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task/#creation-1)
 * [Task()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task/#task)
-* [Task(unsigned long aInterval, long aIterations, void (*aCallback)(), Scheduler* aScheduler, bool aEnable, bool (*aOnEnable)(), void (*aOnDisable)())]
-* [Task(unsigned long aInterval, long aIterations, TaskCallback aCallback, Scheduler* aScheduler, bool aEnable, TaskOnEnable aOnEnable, TaskOnDisable aOnDisable)]
-* [Task(void (*aCallback)(), Scheduler* aScheduler, bool (*aOnEnable)(), void (*aOnDisable)())]
-#### [INFORMATION:]
-* [bool isEnabled()]
-* [unsigned long getInterval()]
-* [long getIterations()]
-* [long getStartDelay()]
-* [long getOverrun()]
-* [unsigned long getRunCounter()]
-* [bool isFirstIteration()]
-* [bool isLastIteration()]
-#### [CONTROL:]
-* [void enable()]
-* [bool enableIfNot()]
-* [void delay()]
-* [void forceNextIteration()]
-* [void enableDelayed()]
-* [void enableDelayed (unsigned long aDelay)]
-* [void restart()]
-* [void restartDelayed (unsigned long aDelay)]
-* [bool disable()]
-* [void set(unsigned long aInterval, long aIterations, void (*aCallback)(), bool (*aOnEnable)(), void (*aOnDisable)())]
-* [void setInterval (unsigned long aInterval)]
-* [void setIterations (long aIterations)]
-* [void setCallback (void (*aCallback)())]
-* [void setOnEnable (bool (*aCallback)())]
-* [void setOnDisable (void (*aCallback)())]
-* [void yield(void (*aCallback)())]
-* [void yieldOnce(void (*aCallback)())]
-#### [STATUS REQUEST METHODS:]
-* [void waitFor(StatusRequest* aStatusRequest, unsigned long aInterval = 0, long aIterations = 1)]
-* [void waitForDelayed(StatusRequest* aStatusRequest, unsigned long aInterval = 0, long aIterations = 1)]
-* [StatusRequest* getStatusRequest()]
-* [StatusRequest* getInternalStatusRequest()]
-#### [TASK ID, CONTROL POINTS METHODS:]
-* [void setId(unsigned int aID)]
-* [unsigned int getId()]
-* [void setControlPoint (unsigned int aPoint)]
-* [unsigned int getControlPoint()]
-#### [LOCAL TASK STORAGE METHODS:]
-* [void setLtsPointer(void *aPtr)]
-* [void *getLtsPointer()]
+* [Task(unsigned long aInterval, long aIterations, void (*aCallback)(), Scheduler* aScheduler, bool aEnable, bool (*aOnEnable)(), void (*aOnDisable)())](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#taskunsigned-long-ainterval-long-aiterations-void-acallback-scheduler-ascheduler-bool-aenable-bool-aonenable-void-aondisable)
+* [Task(unsigned long aInterval, long aIterations, TaskCallback aCallback, Scheduler* aScheduler, bool aEnable, TaskOnEnable aOnEnable, TaskOnDisable aOnDisable)](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#taskunsigned-long-ainterval-long-aiterations-taskcallback-acallback-scheduler-ascheduler-bool-aenable-taskonenable-aonenable-taskondisable-aondisable)
+* [Task(void (*aCallback)(), Scheduler* aScheduler, bool (*aOnEnable)(), void (*aOnDisable)())](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#taskvoid-acallback-scheduler-ascheduler-bool-aonenable-void-aondisable)
+#### [INFORMATION:](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#information-1)
+* [bool isEnabled()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#bool-isenabled)
+* [unsigned long getInterval()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#unsigned-long-getinterval)
+* [long getIterations()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#long-getiterations)
+* [long getStartDelay()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#long-getstartdelay)
+* [long getOverrun()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#long-getoverrun)
+* [unsigned long getRunCounter()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#unsigned-long-getruncounter)
+* [bool isFirstIteration()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#bool-isfirstiteration)
+* [bool isLastIteration()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#bool-islastiteration)
+#### [CONTROL:](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#control-1)
+* [void enable()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#void-enable)
+* [bool enableIfNot()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#bool-enableifnot)
+* [void delay()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#void-delay)
+* [void forceNextIteration()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#void-forcenextiteration)
+* [void enableDelayed()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#void-enabledelayed)
+* [void enableDelayed (unsigned long aDelay)](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#void-enabledelayed-unsigned-long-adelay)
+* [void restart()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#void-restart)
+* [void restartDelayed (unsigned long aDelay)](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#void-restartdelayed-unsigned-long-adelay)
+* [bool disable()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#bool-disable)
+* [void set(unsigned long aInterval, long aIterations, void (*aCallback)(), bool (*aOnEnable)(), void (*aOnDisable)())](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#void-setunsigned-long-ainterval-long-aiterations-void-acallback--bool-aonenable--void-aondisable)
+* [void setInterval (unsigned long aInterval)](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#void-setinterval-unsigned-long-ainterval)
+* [void setIterations (long aIterations)](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#void-setiterations-long-aiterations)
+* [void setCallback (void (*aCallback)())](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#void-setcallback-void-acallback)
+* [void setOnEnable (bool (*aCallback)())](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#void-setonenable-bool-acallback)
+* [void setOnDisable (void (*aCallback)())](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#void-setondisable-void-acallback)
+* [void yield(void (*aCallback)())](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#void-yieldvoid-acallback)
+* [void yieldOnce(void (*aCallback)())](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#void-yieldoncevoid-acallback)
+#### [STATUS REQUEST METHODS:](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#status-request-methods-1)
+* [void waitFor(StatusRequest* aStatusRequest, unsigned long aInterval = 0, long aIterations = 1)](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#void-waitforstatusrequest-astatusrequest-unsigned-long-ainterval--0-long-aiterations--1)
+* [void waitForDelayed(StatusRequest* aStatusRequest, unsigned long aInterval = 0, long aIterations = 1)](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#void-waitfordelayedstatusrequest-astatusrequest-unsigned-long-ainterval--0-long-aiterations--1)
+* [StatusRequest* getStatusRequest()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#statusrequest-getstatusrequest)
+* [StatusRequest* getInternalStatusRequest()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#statusrequest-getinternalstatusrequest)
+#### [TASK ID, CONTROL POINTS METHODS:](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task/#task-id-control-points-methods-1)
+* [void setId(unsigned int aID)](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task/#void-setidunsigned-int-aid)
+* [unsigned int getId()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#unsigned-int-getid)
+* [void setControlPoint (unsigned int aPoint)](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#void-setcontrolpoint-unsigned-int-apoint)
+* [unsigned int getControlPoint()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#unsigned-int-getcontrolpoint)
+#### [LOCAL TASK STORAGE METHODS:](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#local-task-storage-methods-1)
+* [void setLtsPointer(void *aPtr)](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#void-setltspointervoid-aptr)
+* [void *getLtsPointer()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#void-getltspointer)
 
 ---
 
@@ -269,7 +269,7 @@ Returns a pointer to `StatusReqeust` object this Task was waiting on.
 * ##### StatusRequest* getInternalStatusRequest()
 ```cpp
 StatusRequest* getInternalStatusRequest();
-```cpp
+```
 Returns a pointer to an internal `StatusReqeust` object associated with this Task. Internal `StatusRequest` object is:  
 1. Always waits on 1 event – completion of this task 2. Is activated (set to “waiting” status) after Task is enabled 3. Is completed after Task is disabled (either explicitly, or by running out of iterations)  
 
