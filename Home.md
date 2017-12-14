@@ -47,15 +47,15 @@ Scheduling overhead: between `15` and `18` microseconds per scheduling pass (Ard
       * [Creation](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task-Scheduler#creation)
       * [Task priority](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task-Scheduler#task-priority)
       * [Constants](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task-Scheduler#constants)
-3. **Implementation scenarios and ideas**
-   * Event driven programming
-   * **"Native"** support for finite state machine
-   * Multiple possible callbacks for task
-   * Interrup-driven execution support
-   * Using `onEnable` and `onDisable` methods
-   * Using status request objects
-   * Using local task storage pointer
-   * Enabling task prioritization
+3. [**Implementation scenarios and ideas**](https://github.com/arkhipenko/TaskScheduler/wiki/Implementation-scenarios-and-ideas)
+[1. Event driven programming](https://github.com/arkhipenko/TaskScheduler/wiki/Implementation-scenarios-and-ideas/#1-event-driven-programming)  
+   [2. **"Native"** support for finite state machine](https://github.com/arkhipenko/TaskScheduler/wiki/Implementation-scenarios-and-ideas/#2-native-support-for-finite-state-machine)  
+   [3. Multiple possible callbacks for task](https://github.com/arkhipenko/TaskScheduler/wiki/Implementation-scenarios-and-ideas/#3-multiple-possible-callbacks-for-task)  
+   [4. Interrup-driven execution support](https://github.com/arkhipenko/TaskScheduler/wiki/Implementation-scenarios-and-ideas/#4-interrup-driven-execution-support)  
+   [5. Using `onEnable` and `onDisable` methods](https://github.com/arkhipenko/TaskScheduler/wiki/Implementation-scenarios-and-ideas/#5-using-onenable-and-ondisable-methods)  
+   [6. Using status request objects](https://github.com/arkhipenko/TaskScheduler/wiki/Implementation-scenarios-and-ideas/#6-using-status-request-objects)  
+   [7. Using local task storage pointer](https://github.com/arkhipenko/TaskScheduler/wiki/Implementation-scenarios-and-ideas/#7-using-local-task-storage-pointer)  
+   [8. Enabling task prioritization](https://github.com/arkhipenko/TaskScheduler/wiki/Implementation-scenarios-and-ideas/#8-enabling-task-prioritization)  
 4. **Futher information**  
    Please refer to examples, provided with `TaskScheduler` package for further information and implementation options.
 
