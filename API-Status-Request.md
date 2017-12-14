@@ -1,4 +1,4 @@
-# API DOCUMENTATION
+# [API DOCUMENTATION](https://github.com/arkhipenko/TaskScheduler/wiki/API-Documentation)
 ## STATUS REQUEST:
 #### CREATION:
 * [StatusRequest()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Status-Request/#statusrequest)
