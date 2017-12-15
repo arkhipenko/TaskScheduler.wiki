@@ -6,7 +6,8 @@ This unsolicited help is greatly appreciated!
 ***
 ## Task Scheduler
 **Cooperative multitasking for Arduino microcontrollers**  
-**Version 2.2.1: 2016-12-20**
+**Version 2.2.1: 2016-12-20**  
+
 ### OVERVIEW:
 A lightweight implementation of cooperative multitasking (task scheduling) supporting:  
 1. Periodic task execution, with dynamic execution period in `milliseconds` (default) or `microseconds` (if explicitly enabled) – frequency of execution  
@@ -28,6 +29,24 @@ Scheduling overhead: between `15` and `18` microseconds per scheduling pass (Ard
 * Arduino Micro  
 * ATtiny85  
 * ESP8266 (Node MCU v2.0)  
+---
+### [Changelog:](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog)
+Version|Version 1|Version 2
+---|---|---
+||[1.9.2](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v192)|[2.5.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v250) (current version)
+||[1.9.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v190)|[2.4.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v240)
+||[1.8.5](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v185)|[2.3.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v230)
+||[1.8.4](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v184)|[2.2.1](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v221)
+||[1.8.3](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v183)|[2.2.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v220)
+||[1.8.2](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v182)|[2.1.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v210)
+||[1.8.1](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v181)|[2.0.1](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v201)
+||[1.8.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v180)|[2.0.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v200)
+||[1.7.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v170)|
+||[1.6.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v160)|
+||[1.5.1](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v151)|
+||[1.5.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v150)|
+||[1.4.1](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v141)|
+||[1.0.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v100)|
 ---
 ### Table Of Content:
 1. [**Task**](https://github.com/arkhipenko/TaskScheduler/wiki/Task) 
