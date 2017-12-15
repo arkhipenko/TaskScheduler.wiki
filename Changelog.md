@@ -2,20 +2,20 @@
 ### Changelog:
 Version|Version 1|Version 2
 ---|---|---
-||[1.9.2](https://github.com/arkhipenko/TaskScheduler/wiki/#v192)|[2.5.0](https://github.com/arkhipenko/TaskScheduler/wiki/#v250) (current version)
-||[1.9.0](https://github.com/arkhipenko/TaskScheduler/wiki/#v190)|[2.4.0](https://github.com/arkhipenko/TaskScheduler/wiki/#v240)
-||[1.8.5](https://github.com/arkhipenko/TaskScheduler/wiki/#v185)|[2.3.0](https://github.com/arkhipenko/TaskScheduler/wiki/#v230)
-||[1.8.4](https://github.com/arkhipenko/TaskScheduler/wiki/#v184)|[2.2.1](https://github.com/arkhipenko/TaskScheduler/wiki/#v221)
-||[1.8.3](https://github.com/arkhipenko/TaskScheduler/wiki/#v183)|[2.2.0](https://github.com/arkhipenko/TaskScheduler/wiki/#v220)
-||[1.8.2](https://github.com/arkhipenko/TaskScheduler/wiki/#v182)|[2.1.0](https://github.com/arkhipenko/TaskScheduler/wiki/#v210)
-||[1.8.1](https://github.com/arkhipenko/TaskScheduler/wiki/#v181)|[2.0.1](https://github.com/arkhipenko/TaskScheduler/wiki/#v201)
-||[1.8.0](https://github.com/arkhipenko/TaskScheduler/wiki/#v180)|[2.0.0](https://github.com/arkhipenko/TaskScheduler/wiki/#v200)
-||[1.7.0](https://github.com/arkhipenko/TaskScheduler/wiki/#v170)|
-||[1.6.0](https://github.com/arkhipenko/TaskScheduler/wiki/#v160)|
-||[1.5.1](https://github.com/arkhipenko/TaskScheduler/wiki/#v151)|
-||[1.5.0](https://github.com/arkhipenko/TaskScheduler/wiki/#v150)|
-||[1.4.1](https://github.com/arkhipenko/TaskScheduler/wiki/#v141)|
-||[1.0.0](https://github.com/arkhipenko/TaskScheduler/wiki/#v100)|
+||[1.9.2](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v192)|[2.5.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v250) (current version)
+||[1.9.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v190)|[2.4.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v240)
+||[1.8.5](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v185)|[2.3.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v230)
+||[1.8.4](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v184)|[2.2.1](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v221)
+||[1.8.3](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v183)|[2.2.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v220)
+||[1.8.2](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v182)|[2.1.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v210)
+||[1.8.1](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v181)|[2.0.1](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v201)
+||[1.8.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v180)|[2.0.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v200)
+||[1.7.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v170)|
+||[1.6.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v160)|
+||[1.5.1](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v151)|
+||[1.5.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v150)|
+||[1.4.1](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v141)|
+||[1.0.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v100)|
 
 ---
 ### Changelog:
