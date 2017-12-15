@@ -1,4 +1,9 @@
 # Welcome to the TaskScheduler wiki!
+***  
+Big Thank you for **Doanh Văn Lương** (aka [tarzan115](https://github.com/tarzan115)) for creating this wiki based on my documentation!   
+I always wanted to do it, and always did not find the time.   
+This unsolicited help is greatly appreciated! 
+***
 ## Task Scheduler
 **Cooperative multitasking for Arduino microcontrollers**  
 **Version 2.2.1: 2016-12-20**
@@ -64,7 +69,4 @@ Scheduling overhead: between `15` and `18` microseconds per scheduling pass (Ard
       2.	http://www.instructables.com/id/Wave-your-hand-to-control-OWI-Robotic-Arm-no-strin/
       3.	http://www.instructables.com/id/Arduino-Nano-based-Hexbug-Scarab-Robotic-Spider
 
-***  
-Big Thank you for **Doanh Văn Lương** (aka [tarzan115](https://github.com/tarzan115)) for creating this wiki based on my documentation!   
-I always wanted to do it, and always did not find the time.   
-This unsolicited help is greatly appreciated!   
+  
