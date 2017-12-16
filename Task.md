@@ -28,7 +28,7 @@ Tasks are responsible for supporting **cooperative multitasking** by being “go
 
 ### Schedulers
 **Scheduler** is executing Tasks' callback methods in the order the tasks were added to the chain, from first to last. Scheduler stops and exists after processing the chain once in order to allow other statements in the main code of `loop()` method to run.  This is referred to as a **“scheduling pass”**.  
-(Normally, there is no need to have any other statements in the `loop()` method other than the Scheduler's `execute()` method).  
+(Normally, there is no need to have any other statements in the `loop()` method other than the Scheduler's [`execute()`](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task-Scheduler#bool-execute) method).  
 
 **Below is the flowchart of a Task lifecycle:**
 ![](https://github.com/arkhipenko/TaskScheduler/raw/master/extras/TaskScheduler_html.png)  
@@ -253,7 +253,7 @@ or this:
 ```
    **REMEMBER: you are already inside the loop - take advantage of it.**  
 
-d) Break long running callback methods into several shorter ones, and pass control from one to the other via `setCallback()` method:  
+d) Break long running callback methods into several shorter ones, and pass control from one to the other via [`setCallback()`](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#void-setcallback-void-acallback) method:  
 ```cpp
     Task t1(TASK_IMMEDIATE, TASK_FAREVER, &callback);
     
@@ -274,7 +274,7 @@ d) Break long running callback methods into several shorter ones, and pass contr
 
 This will execute all parts of the callback function in three successive steps, scheduled immediately, but allowing other tasks in the chain to run. Notice that task is scheduled to run immediately, and 1 second period is achieved by delaying the task for `1000 millis` at the last step.  
 
-Alternatively you could schedule the task to run every `1000 millis` and use `forceNextIteration()` method in steps `1` and `2` (but not `3`!)
+Alternatively you could schedule the task to run every `1000 millis` and use [`forceNextIteration()`](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#void-forcenextiteration) method in steps `1` and `2` (but not `3`!)
 
 ```cpp
     Task t1(1000, TASK_FOREVER, &callback);
