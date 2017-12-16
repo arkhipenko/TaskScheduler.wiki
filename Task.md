@@ -129,7 +129,7 @@ A few points on that:
 **i. Flat chain of 7 tasks:**  
       Scheduling evaluation sequence: 
 ```
-                                           1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
+                           1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 ```  
 Scheduling overhead:  
 `O = B * T = 7 * 18 = 126 microseconds`,  
@@ -142,7 +142,7 @@ Where:
       Tasks 1, 2, 3, 4, 5 are base priority and 6, 7 are higher priority:  
       Scheduling evaluation sequence:  
 ```
-                        6 -> 7 -> 1 -> 6 -> 7 -> 2 -> 6 -> 7 -> 3 -> 6 -> 7 -> 4 -> 6 -> 7 -> 5
+            6 -> 7 -> 1 -> 6 -> 7 -> 2 -> 6 -> 7 -> 3 -> 6 -> 7 -> 4 -> 6 -> 7 -> 5
 ```
 Scheduling overhead:  
 `O = (B + B * P1) * T = (5 + 5 * 2) * 18 = 270 microseconds`,  
