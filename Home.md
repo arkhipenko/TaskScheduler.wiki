@@ -6,7 +6,7 @@ This unsolicited help is greatly appreciated!
 ***
 ## Task Scheduler
 **Cooperative multitasking for Arduino microcontrollers**  
-**Version 2.2.1: 2016-12-20**  
+**Version 2.5.0: 2017-08-30**  
 
 ### OVERVIEW:
 A lightweight implementation of cooperative multitasking (task scheduling) supporting:  
