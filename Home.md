@@ -6,7 +6,7 @@ This unsolicited help is greatly appreciated!
 ***
 ## Task Scheduler
 **Cooperative multitasking for Arduino microcontrollers**  
-**Version 2.5.0: 2017-08-30**  
+**Version 2.5.1: 2018-01-06**  
 
 ### OVERVIEW:
 A lightweight implementation of cooperative multitasking (task scheduling) supporting:  
@@ -29,6 +29,7 @@ Scheduling overhead: between `15` and `18` microseconds per scheduling pass (Ard
 * Arduino Micro  
 * ATtiny85  
 * ESP8266 (Node MCU v2.0)  
+* Teensy (tested on Teensy 3.6)
 ---
 ### [Changelog:](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog)
 Version|Version 1|Version 2
