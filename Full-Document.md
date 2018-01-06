@@ -6,7 +6,6 @@
 
 **Cooperative multitasking for Arduino microcontrollers**
 
-**Version 2.2.1: 2016-12-20**
 
 ### **OVERVIEW** :
 
