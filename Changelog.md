@@ -21,7 +21,7 @@ Version|Version 1|Version 2
 ---
 ### Changelog:
    * #### v2.5.1:  
-      * *2018-01-06* - support for IDLE sleep mode for Teensy boards (tested on Teensy 3.6)
+      * *2018-01-06* - support for IDLE sleep mode for Teensy boards (tested on Teensy 3.5)
    * #### v2.5.0:  
       * *2017-04-27* - added optional support for `std::functions` via `_TASK_STD_FUNCTION`. (Contributed by [Edwin van Leeuwen](https://github.com/BlackEdder))
       * *2017-08-30* - add `_TASK_DEBUG` making all methods and variables public *FOR DEBUGGING PURPOSES ONLY!*  
