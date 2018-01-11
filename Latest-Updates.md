@@ -7,8 +7,11 @@ millis()
 micros()
 delay()
 ```
+[Pull Request #43](https://github.com/arkhipenko/TaskScheduler/pull/43)
+
 ## January 09, 2018
 ### Testing branch updates
 Testing branch updated with 2.5.1 version introducing **_TASK_INLINE** compilation directive. 
 **_TASK_INLINE** compilation directive marks all methods of Task, Scheduler and StatusRequest object as _inline_.
-This was requested by a few people who use multi-tab and non-Arduino IDEs, or use TaskScheduler declarations inside other C++ classes.  
+This was requested by a few people who use multi-tab and non-Arduino IDEs, or use TaskScheduler declarations inside other C++ classes.
+[Issue #42](https://github.com/arkhipenko/TaskScheduler/issues/42)
