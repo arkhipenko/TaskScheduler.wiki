@@ -1,9 +1,14 @@
 ## January 10, 2018
 ### Testing branch updates
-Testing branch pushed with 2.5.2 version updated with "bare metal" functionality:
-_TASK_BARE_METAL compilation directive added, which requires forward definition of arduino-specific methods, i.e.:
+Testing branch updated with 2.5.2 version introducing "bare metal" functionality:
+**_TASK_BARE_METAL** compilation directive added, which requires forward definition of arduino-specific methods, i.e.:
 ```
 millis()
 micros()
 delay()
 ```
+## January 09, 2018
+### Testing branch updates
+Testing branch updated with 2.5.1 version introducing **_TASK_INLINE** compilation directive. 
+**_TASK_INLINE** compilation directive marks all methods of Task, Scheduler and StatusRequest object as _inline_.
+This was requested by a few people who use multi-tab and non-Arduino IDEs, or use TaskScheduler declarations inside other C++ classes.  
