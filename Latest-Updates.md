@@ -1,4 +1,3 @@
-# Latest updates to TaskScheduler
 ## January 10, 2018
 ### Testing branch updates
 Testing branch pushed with 2.5.2 version updated with "bare metal" functionality:
