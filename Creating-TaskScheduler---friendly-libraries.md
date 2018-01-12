@@ -24,7 +24,7 @@ Located: [here](https://github.com/sparkfun/Si7021_Breakout)
 
 Problem is with the `uint16_t Weather::makeMeasurment(uint8_t command)` method:
 it has a 100ms delay [here](https://github.com/sparkfun/Si7021_Breakout/blob/master/Libraries/Arduino/Si7021/src/SparkFun_Si7021_Breakout_Library.cpp#L198)
-```
+```c++
 uint16_t Weather::makeMeasurment(uint8_t command)
 {
 	// Take one ADDRESS measurement given by command.
