@@ -167,3 +167,6 @@ This is better than running one chain after the other:
    (*(this->externalScheduler)).execute();
 ```
 In the prioritized scenario, your library tasks are interwoven in the chain of user tasks, preserving your sequence.
+
+## Cooperative Miltitasking
+Generally, all principles described [here](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling) apply to libraries as much as they apply to sketches. 
