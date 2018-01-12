@@ -133,4 +133,36 @@ Your other tasks will have a chance to run while the humidity sensor is doing it
 
 ### Repetitive process oriented libraries
 
-to be continued
+The solution depends on how internal scheduling is implemented. 
+It could be completely encapsulated into the library hiding even the `loop()` method. 
+Some libraries use a copy of TaskScheduler in a rebranded, but not refactored manner, making it impossible to utilize later versions of TaskScheduler concurrently.   
+Example: [BlackEdder / painlessMesh](https://gitlab.com/BlackEdder/painlessMesh) - because painlessScheduler has not been refactored, using TaskScheduler library in parallel leads to multiple definition errors at compile time.
+
+**My recommendation are:**
+* Create a library _using_ TaskScheduler, not _embedding_ it
+* Share the scheduler
+* Document and explain exactly what Tasks and compilation directives are required by the library, so developer does not interfere with the flow logic of your library
+* If your library is time-critical, create your own scheduler, and set it as a higher priority scheduler to the user's scheduler. This way your tasks are going to be given priority execution
+
+Good sharing practices:   
+Pass scheduler to via constructor:   
+```c++
+Scheduler ts;
+MySuperLibrary lib(&ts);
+...
+```
+Make your library scheduler a higher priority scheduler:   
+```c++
+// Constructor
+MySuperLibrary::MySuperLibrary(Scheduler *ts) {
+  if (ts != NULL) {
+    ts->setHighPriorityScheduler(this->scheduler);
+  }
+}
+```
+This is better than running one chain after the other:
+```c++
+   (*(this->scheduler)).execute();
+   (*(this->externalScheduler)).execute();
+```
+In the prioritized scenario, your library tasks are interwoven in the chain of use tasks, preserving your sequence.
