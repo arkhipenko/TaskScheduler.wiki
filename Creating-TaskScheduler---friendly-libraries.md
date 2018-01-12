@@ -17,10 +17,10 @@ Example: mesh network libraries.
 ## How to re-write a library in a TaskScheduler-fiendly way
 ### Single operations oriented libraries
 
-The solution is quite simple - re-write the library in an asynchronous way. That means avoiding blocking operations (like `delay()` or `pulseIn()`), and splitting methods which require waiting into request/response pairs.
-Let's consider an example:
-Library: SparkFun Si7021 Temperature and Humidity Breakout 
-Located: [here](https://github.com/sparkfun/Si7021_Breakout) 
+The solution is quite simple - re-write the library in an asynchronous way. That means avoiding blocking operations (like `delay()` or `pulseIn()`), and splitting methods which require waiting into request/response pairs.  
+Let's consider an example:  
+Library: SparkFun Si7021 Temperature and Humidity Breakout   
+Located: [here](https://github.com/sparkfun/Si7021_Breakout)   
 
 Problem is with the `uint16_t Weather::makeMeasurment(uint8_t command)` method:
 it has a 100ms delay [here](https://github.com/sparkfun/Si7021_Breakout/blob/master/Libraries/Arduino/Si7021/src/SparkFun_Si7021_Breakout_Library.cpp#L198)
@@ -57,8 +57,8 @@ uint16_t Weather::makeMeasurment(uint8_t command)
 	return mesurment;
 }
 ```
-Let see what we can do to make this library TaskScheduler friendly.
-I would split the method into two serate ones: request measurement, and respond with a value.
+Let see what we can do to make this library TaskScheduler friendly.   
+I would split the method into two separate ones: request measurement, and respond with a value.
 ```
 void Weather::requestMeasurment(uint8_t command)
 {
@@ -94,7 +94,7 @@ uint16_t Weather::readMeasurment(uint8_t command)
   return mesurment;
 }
 ```
-So we got rid of delay, and freed up 100 ms of processor time for other tasks to run.
+So we got rid of delay, and freed up 100 ms of processor time for other tasks to run.  
 The library could be made backwards compatible with this method:
 ```
 uint16_t Weather::makeMeasurment(uint8_t command) {
