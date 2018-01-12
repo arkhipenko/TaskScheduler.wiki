@@ -125,7 +125,11 @@ Now to initiate measurement you need to do this:
 tMeasure.restartDelayed();
 ```
 And when tMeasure task completes, which you can detect by either using tMeasure's StatusRequest object, or by periodically checking `tMeasure.isEnabled()` method, you have your value.
-Your other tasks will have a chance to run while the humidity sensor is doing it's hardware things, without waiting. 
+Your other tasks will have a chance to run while the humidity sensor is doing it's hardware things, without waiting.   
+
+**NOTE:** To be completely fail-safe, a weel-written request/read methods pair should include some kind of workflow enforcement:
+* check that `request` method was executed before `read` method was called
+* check that enough time have passed between `request` and `read` methods (by using `millis()` method for instance) and return some error value otherwise. 
 
 ### Repetitive process oriented libraries
 
