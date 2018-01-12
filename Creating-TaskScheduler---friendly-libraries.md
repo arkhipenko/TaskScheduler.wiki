@@ -2,6 +2,7 @@
 From the task scheduling perspective all libraries fall into two major categories:
 * Single-operation oriented
 * Repetitive process oriented
+
 **Single operations** oriented libraries are those that do something (or multiple things) once, and then exit (return a value, an array, etc.).  There is no internal scheduling required, although some pre-defined sequence of actions is needed, and there could be certain delays necessary due to hardware timing, etc. 
 Example: libraries to read sensor values.
 **Repetitive process** oriented libraries do something many times on behalf of the developer in a transparent manner. Those need internal scheduling to perform actions periodically or continuously in the background.
