@@ -136,7 +136,7 @@ Your other tasks will have a chance to run while the humidity sensor is doing it
 The solution depends on how internal scheduling is implemented. 
 It could be completely encapsulated into the library hiding even the `loop()` method. 
 Some libraries use a copy of TaskScheduler in a rebranded, but not refactored manner, making it impossible to utilize later versions of TaskScheduler concurrently.   
-Example: [BlackEdder / painlessMesh](https://gitlab.com/BlackEdder/painlessMesh) - because painlessScheduler has not been refactored, using TaskScheduler library in parallel leads to multiple definition errors at compile time.
+Example: [BlackEdder / painlessMesh](https://gitlab.com/BlackEdder/painlessMesh) - because `painlessScheduler` has not been refactored, using `TaskScheduler` library in parallel leads to multiple definition errors at compile time.
 
 **My recommendation are:**
 * Create a library _using_ TaskScheduler, not _embedding_ it
@@ -165,4 +165,4 @@ This is better than running one chain after the other:
    (*(this->scheduler)).execute();
    (*(this->externalScheduler)).execute();
 ```
-In the prioritized scenario, your library tasks are interwoven in the chain of use tasks, preserving your sequence.
+In the prioritized scenario, your library tasks are interwoven in the chain of user tasks, preserving your sequence.
