@@ -59,7 +59,7 @@ uint16_t Weather::makeMeasurment(uint8_t command)
 ```
 Let see what we can do to make this library TaskScheduler friendly.   
 I would split the method into two separate ones: request measurement, and respond with a value.
-```
+```c++
 void Weather::requestMeasurment(uint8_t command)
 {
 // Take one ADDRESS measurement given by command.
@@ -96,7 +96,7 @@ uint16_t Weather::readMeasurment(uint8_t command)
 ```
 So we got rid of delay, and freed up 100 ms of processor time for other tasks to run.  
 The library could be made backwards compatible with this method:
-```
+```c++
 uint16_t Weather::makeMeasurment(uint8_t command) {
   requestMeasurment(command);
   delay(100);
@@ -104,7 +104,7 @@ uint16_t Weather::makeMeasurment(uint8_t command) {
 }
 ```
 In the task scheduling environment the scheduling could be done in the following manner:
-```
+```c++
 #define MEASUREMENT_DELAY 23 // According to datasheet the max. conversion time is ~22ms
 
 Scheduler ts;
@@ -121,7 +121,7 @@ void mCallback() {
 }
 ```
 Now to initiate measurement you need to do this:
-```
+```c++
 tMeasure.restartDelayed();
 ```
 And when tMeasure task completes, which you can detect by either using tMeasure's StatusRequest object, or by periodically checking `tMeasure.isEnabled()` method, you have your value.
