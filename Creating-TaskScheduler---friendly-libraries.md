@@ -105,7 +105,8 @@ uint16_t Weather::makeMeasurment(uint8_t command) {
 ```
 In the task scheduling environment the scheduling could be done in the following manner:
 ```c++
-#define MEASUREMENT_DELAY 23 // According to datasheet the max. conversion time is ~22ms
+// According to datasheet the max. conversion time is ~22ms
+#define MEASUREMENT_DELAY 23 
 
 Scheduler ts;
 Weather w;
