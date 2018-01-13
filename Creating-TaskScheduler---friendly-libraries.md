@@ -12,7 +12,7 @@ Example: mesh network libraries.
 ## Typical issues 
 **Single operations** oriented libraries deal with I/O (hardware, telecommunications, measurements) very frequently require delays to "wait" for events, data, hardware to become ready, etc. Those libraries are often implemented in a synchronous way, i.e., the whole process stops until library finishes processing, while in many cases, library is just waiting for something to happen. Since most micro-controllers are single-processor/single thread devices, everything else stops as well.
 
-**Repetitive process** oriented libraries often implement their own scheduling mechanism which is embedded and hidden from the developers, and does not play weel with external schedulers, like TaskScheduler.
+**Repetitive process** oriented libraries often implement their own scheduling mechanism which is embedded and hidden from the developers, and does not play weell with external schedulers, like TaskScheduler.
 
 ## How to re-write a library in a TaskScheduler-fiendly way
 ### Single operations oriented libraries
