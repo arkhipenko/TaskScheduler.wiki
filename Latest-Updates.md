@@ -1,3 +1,7 @@
+## January 14, 2018
+### Writing TaskScheduler-friendly libraries
+If you consider writing or changing a library to be TaskScheduler friendly, please consider reading [this](https://github.com/arkhipenko/TaskScheduler/wiki/Creating-TaskScheduler---friendly-libraries) first.
+ 
 ## January 10, 2018
 ### Testing branch updates
 Testing branch updated with 2.5.2 version introducing "bare metal" functionality:
