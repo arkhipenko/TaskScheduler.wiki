@@ -34,16 +34,15 @@ Scheduling overhead: between `15` and `18` microseconds per scheduling pass (Ard
 ### [Changelog:](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog)
 Version|Version 1|Version 2
 ---|---|---
-|||[2.5.1](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v251) (*current version*)
-||[1.9.2](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v192)|[2.5.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v250)
-||[1.9.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v190)|[2.4.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v240)
-||[1.8.5](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v185)|[2.3.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v230)
-||[1.8.4](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v184)|[2.2.1](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v221)
-||[1.8.3](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v183)|[2.2.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v220)
-||[1.8.2](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v182)|[2.1.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v210)
-||[1.8.1](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v181)|[2.0.1](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v201)
-||[1.8.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v180)|[2.0.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v200)
-||[1.7.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v170)|
+||[1.9.2](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v192)|[2.5.1](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v251) (*current version*)
+||[1.9.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v190)|[2.5.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v250)
+||[1.8.5](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v185)|[2.4.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v240)
+||[1.8.4](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v184)|[2.3.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v230)
+||[1.8.3](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v183)|[2.2.1](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v221)
+||[1.8.2](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v182)|[2.2.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v220)
+||[1.8.1](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v181)|[2.1.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v210)
+||[1.8.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v180)|[2.0.1](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v201)
+||[1.7.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v170)|[2.0.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v200)
 ||[1.6.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v160)|
 ||[1.5.1](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v151)|
 ||[1.5.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v150)|
@@ -51,13 +50,13 @@ Version|Version 1|Version 2
 ||[1.0.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v100)|
 ---
 ### Table Of Content:
-1. [**Task**](https://github.com/arkhipenko/TaskScheduler/wiki/Task) 
-   * [Task](https://github.com/arkhipenko/TaskScheduler/wiki/Task#tasks)
-      * [Tasks](https://github.com/arkhipenko/TaskScheduler/wiki/#tasks)
-      * [Schedulers](https://github.com/arkhipenko/TaskScheduler/wiki/#schedulers)
-      * [TaskScheduler](https://github.com/arkhipenko/TaskScheduler/wiki/#taskscheduler)
-   * [Compile parameters.](https://github.com/arkhipenko/TaskScheduler/wiki/#compile-parameters-1)
-   * [Task priority and cooperative multitasking.](https://github.com/arkhipenko/TaskScheduler/wiki/#task-priority-and-cooperative-multitasking-1)  
+1. [**Concept of Task and Cooperative Task Scheduling**](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling) 
+   * [Task](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling#task)
+      * [Tasks](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling#tasks)
+      * [Schedulers](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling#schedulers)
+      * [TaskScheduler](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling#taskscheduler)
+   * [Compile parameters.](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling#compile-parameters-1)
+   * [Task priority and cooperative multitasking.](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling#task-priority-and-cooperative-multitasking-1)  
 
 2. [**API documentation**](https://github.com/arkhipenko/TaskScheduler/wiki/API-Documentation)
    * [Task](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task)
