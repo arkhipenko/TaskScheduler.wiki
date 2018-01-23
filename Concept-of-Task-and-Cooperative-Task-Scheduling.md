@@ -1,9 +1,10 @@
-# [Task](https://github.com/arkhipenko/TaskScheduler/wiki/Task#task-1)
-   * [Tasks](https://github.com/arkhipenko/TaskScheduler/wiki/Task#tasks)
-   * [Schedulers](https://github.com/arkhipenko/TaskScheduler/wiki/Task#schedulers)
-   * [TaskScheduler](https://github.com/arkhipenko/TaskScheduler/wiki/Task#taskscheduler)
-#### [Compile parameters.](https://github.com/arkhipenko/TaskScheduler/wiki/Task#compile-parameters-1)
-#### [Task priority and cooperative multitasking.](https://github.com/arkhipenko/TaskScheduler/wiki/Task#task-priority-and-cooperative-multitasking-1)
+# Task
+#### [Task](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling#task)
+   * [Tasks](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling#tasks)
+   * [Schedulers](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling#schedulers)
+   * [TaskScheduler](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling#taskscheduler)
+#### [Compile parameters.](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling#compile-parameters-1)
+#### [Task priority and cooperative multitasking.](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling#task-priority-and-cooperative-multitasking-1)  
 
 ---
 
