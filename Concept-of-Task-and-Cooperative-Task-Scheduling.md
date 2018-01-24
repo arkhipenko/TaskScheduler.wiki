@@ -21,7 +21,7 @@
 
 For execution purposes Tasks are linked into execution chains, which are processed by the Scheduler in the order they were added (linked together).  
 
-**Starting with version 2.0.0 TaskScheduler supports task prioritization. Please refer to the [this chapter](https://github.com/arkhipenko/TaskScheduler/wiki/Task#task-priority-and-cooperative-multitasking-1) of this manual for details on layered prioritization.**  
+**Starting with version 2.0.0 TaskScheduler supports task prioritization. Please refer to the [this chapter](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling#task-priority-and-cooperative-multitasking-1) of this manual for details on layered prioritization.**  
 
 Each task performs its function via a callback method. Scheduler calls Task’s callback method periodically until task is disabled or runs out of iterations. In addition to “regular” callback method, two additional methods could be utilized for each task: a callback method invoked every time the task is enabled, and a callback method invoked once when the task is disabled. Those two special methods allow tasks to properly initiate themselves for execution, and clean-up after execution is over (E.g., setup pin modes on enable, and always bring pin level to LOW at the end).  
 
