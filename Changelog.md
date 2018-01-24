@@ -2,21 +2,20 @@
 ### Changelog:
 Version|Version 1|Version 2
 ---|---|---
-|||[2.5.1](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v251) (*current version*)
-||[1.9.2](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v192)|[2.5.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v250)
-||[1.9.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v190)|[2.4.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v240)
-||[1.8.5](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v185)|[2.3.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v230)
-||[1.8.4](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v184)|[2.2.1](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v221)
-||[1.8.3](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v183)|[2.2.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v220)
-||[1.8.2](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v182)|[2.1.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v210)
-||[1.8.1](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v181)|[2.0.1](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v201)
-||[1.8.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v180)|[2.0.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v200)
-||[1.7.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v170)|
-||[1.6.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v160)|
-||[1.5.1](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v151)|
-||[1.5.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v150)|
-||[1.4.1](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v141)|
-||[1.0.0](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog#v100)|
+||[1.9.2](#v192)|[2.5.1](#v251) (*current version*)
+||[1.9.0](#v190)|[2.5.0](#v250)
+||[1.8.5](#v185)|[2.4.0](#v240)
+||[1.8.4](#v184)|[2.3.0](#v230)
+||[1.8.3](#v183)|[2.2.1](#v221)
+||[1.8.2](#v182)|[2.2.0](#v220)
+||[1.8.1](#v181)|[2.1.0](#v210)
+||[1.8.0](#v180)|[2.0.1](#v201)
+||[1.7.0](#v170)|[2.0.0](#v200)
+||[1.6.0](#v160)|
+||[1.5.1](#v151)|
+||[1.5.0](#v150)|
+||[1.4.1](#v141)|
+||[1.0.0](#v100)|
 
 ---
 ### Changelog:
