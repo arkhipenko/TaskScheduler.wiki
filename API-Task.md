@@ -271,7 +271,9 @@ Returns a pointer to `StatusReqeust` object this Task was waiting on.
 StatusRequest* getInternalStatusRequest();
 ```
 Returns a pointer to an internal `StatusReqeust` object associated with this Task. Internal `StatusRequest` object is:  
-1. Always waits on 1 event – completion of this task 2. Is activated (set to “waiting” status) after Task is enabled 3. Is completed after Task is disabled (either explicitly, or by running out of iterations)  
+1. Always waits on 1 event – completion of this task  
+2. Is activated (set to “waiting” status) after Task is enabled  
+3. Is completed after Task is disabled (either explicitly, or by running out of iterations)  
 
 **NOTE:** Please remember that a task is deactivated at the next scheduling pass after the last iteration, which means that other Tasks in the chain will have a chance to run before Task `StatusRequest` signaling completion of the internal `StatusRequest`. However, there is no further delay – deactivation will take place at the next scheduling pass.  
 
