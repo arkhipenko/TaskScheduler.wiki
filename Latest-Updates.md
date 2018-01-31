@@ -1,8 +1,8 @@
 ## January 30, 2018
 ### Support for ESP32, bare metal compilation and overall Task timeouts  
 Multiple updates pushed for testing into "testing" branch:
-* Support for ESP32
-* Forward definitions of `millis()` and `micros()` for bare metal compilation
+* Support for ESP32 ([Pull Request #47](https://github.com/arkhipenko/TaskScheduler/pull/47))
+* Forward definitions of `millis()` and `micros()` for bare metal compilation ([Pull Request #43](https://github.com/arkhipenko/TaskScheduler/pull/43))
 * Support for overall Task Timeouts. (please see example: [here](https://github.com/arkhipenko/TaskScheduler/tree/testing/examples/Scheduler_example17_Timeout))
  
 
