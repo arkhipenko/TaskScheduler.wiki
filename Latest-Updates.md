@@ -1,3 +1,9 @@
+## January 31, 2018
+### New example posted  
+New example that illustrated the use of several compilation directives has been posted.
+Example 18 is a rewrite of example 5 using TIMEOUT, LTS, WTD, and other directives.
+Please check out [here](https://github.com/arkhipenko/TaskScheduler/blob/testing/examples/Scheduler_example18_StatusRequest_LTS_WDT_Timeout/Scheduler_example18_StatusRequest_LTS_WDT_Timeout.ino).
+
 ## January 30, 2018
 ### Support for ESP32, bare metal compilation and overall Task timeouts  
 Multiple updates pushed for testing into "testing" branch:
