@@ -19,6 +19,13 @@ Version|Version 1|Version 2
 
 ---
 ### Changelog:
+* ####2.6.0:
+   * *2018-01-30 - _TASK_TIMEOUT compilation directive: Task overall timeout functionality
+   * *2018-01-30 - Support for ESP32
+                (Contributed by Marco Tombesi: https://github.com/baggior)
+   
+* ####v2.5.2:
+   * *2018-01-09 - _TASK_INLINE compilation directive making all methods declared "inline" (issue #42)
    * #### v2.5.1:  
       * *2018-01-06* - support for IDLE sleep mode for Teensy boards (tested on Teensy 3.5)
    * #### v2.5.0:  
