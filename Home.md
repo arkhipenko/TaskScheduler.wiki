@@ -8,6 +8,8 @@ This unsolicited help is greatly appreciated!
 **Cooperative multitasking for Arduino microcontrollers**  
 **Version 2.6.0: 2018-02-07**  
 
+Documentation is PDF format is always available [here](https://github.com/arkhipenko/TaskScheduler/blob/master/extras/TaskScheduler.pdf). 
+
 ### OVERVIEW:
 A lightweight implementation of cooperative multitasking (task scheduling) supporting:  
 1. Periodic task execution, with dynamic execution period in `milliseconds` (default) or `microseconds` (if explicitly enabled) – frequency of execution  
