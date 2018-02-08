@@ -6,7 +6,7 @@ This unsolicited help is greatly appreciated!
 ***
 ## Task Scheduler
 **Cooperative multitasking for Arduino microcontrollers**  
-**Version 2.5.1: 2018-01-06**  
+**Version 2.6.0: 2018-02-07**  
 
 ### OVERVIEW:
 A lightweight implementation of cooperative multitasking (task scheduling) supporting:  
@@ -20,6 +20,7 @@ A lightweight implementation of cooperative multitasking (task scheduling) suppo
 8. Support for Local Task Storage pointer (allowing use of same callback code for multiple tasks)  
 9. Support for layered task prioritization  
 10. Support for `std::functions` (`ESP8266` only)  
+11. Support for overall task timeouts
 
 Scheduling overhead: between `15` and `18` microseconds per scheduling pass (Arduino UNO rev 3 @ `16MHz` clock, single scheduler w/o prioritization)  
 
@@ -29,7 +30,8 @@ Scheduling overhead: between `15` and `18` microseconds per scheduling pass (Ard
 * Arduino Micro  
 * ATtiny85  
 * ESP8266 (Node MCU v2.0)  
-* Teensy (tested on Teensy 3.6)
+* ESP32
+* Teensy (tested on Teensy 3.5)
 ---
 ### [Changelog:](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog)
 Version|Version 1|Version 2
