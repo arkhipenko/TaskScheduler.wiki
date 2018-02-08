@@ -2,32 +2,32 @@
 ### Changelog:
 Version|Version 1|Version 2
 ---|---|---
-||[1.9.2](#v192)|[2.5.1](#v251) (*current version*)
-||[1.9.0](#v190)|[2.5.0](#v250)
-||[1.8.5](#v185)|[2.4.0](#v240)
-||[1.8.4](#v184)|[2.3.0](#v230)
-||[1.8.3](#v183)|[2.2.1](#v221)
-||[1.8.2](#v182)|[2.2.0](#v220)
-||[1.8.1](#v181)|[2.1.0](#v210)
-||[1.8.0](#v180)|[2.0.1](#v201)
-||[1.7.0](#v170)|[2.0.0](#v200)
-||[1.6.0](#v160)|
-||[1.5.1](#v151)|
+||[1.9.2](#v192)|[2.6.0](#v260) (*current version*)
+||[1.9.0](#v190)|[2.5.2](#v252)
+||[1.8.5](#v185)|[2.5.1](#v251)
+||[1.8.4](#v184)|[2.5.0](#v250)
+||[1.8.3](#v183)|[2.4.0](#v240)
+||[1.8.2](#v182)|[2.3.0](#v230)
+||[1.8.1](#v181)|[2.2.1](#v221)
+||[1.8.0](#v180)|[2.2.0](#v220)
+||[1.7.0](#v170)|[2.1.0](#v210)
+||[1.6.0](#v160)|[2.0.1](#v201)
+||[1.5.1](#v151)|[2.0.0](#v200)
 ||[1.5.0](#v150)|
 ||[1.4.1](#v141)|
 ||[1.0.0](#v100)|
 
 ---
 ### Changelog:
-* #### 2.6.0:
-   * *2018-01-30* - _TASK_TIMEOUT compilation directive: Task overall timeout functionality
-   * *2018-01-30* - Support for ESP32
-                (Contributed by Marco Tombesi: https://github.com/baggior)
+   * #### 2.6.0:
+     * *2018-01-30* - `_TASK_TIMEOUT` compilation directive: Task overall timeout functionality
+     * *2018-01-30* - Support for `ESP32`
+                (Contributed by [Marco Tombesi](https://github.com/baggior)
    
-* #### v2.5.2:
-   * *2018-01-09* - _TASK_INLINE compilation directive making all methods declared "inline" (issue #42)
+   * #### v2.5.2:
+     * *2018-01-09* - `_TASK_INLINE` compilation directive making all methods declared `inline` (issue [#42](https://github.com/arkhipenko/TaskScheduler/issues/42))
    * #### v2.5.1:  
-      * *2018-01-06* - support for IDLE sleep mode for Teensy boards (tested on Teensy 3.5)
+     * *2018-01-06* - support for IDLE sleep mode for Teensy boards (tested on Teensy 3.5)
    * #### v2.5.0:  
       * *2017-04-27* - added optional support for `std::functions` via `_TASK_STD_FUNCTION`. (Contributed by [Edwin van Leeuwen](https://github.com/BlackEdder))
       * *2017-08-30* - add `_TASK_DEBUG` making all methods and variables public *FOR DEBUGGING PURPOSES ONLY!*  
