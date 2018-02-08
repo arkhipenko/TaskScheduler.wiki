@@ -19,7 +19,7 @@ Version|Version 1|Version 2
 
 ---
 ### Changelog:
-   * #### 2.6.0:
+   * #### v2.6.0:
      * *2018-01-30* - `_TASK_TIMEOUT` compilation directive: Task overall timeout functionality
      * *2018-01-30* - Support for `ESP32`
                 (Contributed by [Marco Tombesi](https://github.com/baggior)
