@@ -1,3 +1,12 @@
+## February 7, 2018
+### Version 2.6.0 pushed into **master** branch
+Version 2.6.0 has been regression tested and pushed into the master branch. It should be picked up by Arduino IDE and available for an upgrade now.
+The main features are:
+* Support for ESP32
+* Overall task timeout functionality
+* Support for "bare metal" compilation
+Enjoy. 
+
 ## January 31, 2018
 ### New example posted  
 New example that illustrated the use of several compilation directives has been posted.
