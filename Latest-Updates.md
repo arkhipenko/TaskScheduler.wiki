@@ -1,7 +1,7 @@
 ## February 13, 2018
 ### Version 2.6.1 pushed into **testing** branch
 Version 2.6.1 fixes a bug that prevented tasks from correctly self-destructing inside the OnDisable method.
-Example 19 is provided illustrating the use of dynamically created and deleted Tasks.
+[Example 19](https://github.com/arkhipenko/TaskScheduler/tree/testing/examples/Scheduler_example19_Dynamic_Tasks) is provided illustrating the use of dynamically created and deleted Tasks.
 
 ## February 7, 2018
 ### Version 2.6.0 pushed into **master** branch
