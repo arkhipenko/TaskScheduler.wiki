@@ -1,3 +1,8 @@
+## March 13, 2018
+### Version 2.6.1 pushed into **testing** branch
+This iteration contains Example #20 which illustrated the use of task-specific class objects via local task storage functionality (LTS). Also, a corner-case bug was discovered and fixed: if low priority scheduler has an empty chain, high priority scheduler is executed. Fixed now. 
+[Example 20](https://github.com/arkhipenko/TaskScheduler/tree/testing/examples/Scheduler_example20_StatusRequest_LTS_WDT_Timeout_Object) is basically example 19 with random number of sensors using task-specific class object.
+
 ## February 13, 2018
 ### Version 2.6.1 pushed into **testing** branch
 Version 2.6.1 fixes a bug that prevented tasks from correctly self-destructing inside the OnDisable method.
