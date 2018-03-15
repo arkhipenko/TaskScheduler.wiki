@@ -1,3 +1,13 @@
+## March 15, 2018
+### Version 2.6.1 pushed into **master** branch
+Version 2.6.1 has been regression tested and pushed into the master branch. It should be picked up by Arduino IDE and available for an upgrade now.
+The main features are:
+* 2 small corner case bug fixes
+* Added example 19: dynamic task creation and destruction.
+* Added example 20: use of local task storage to work with task-specific class objects
+
+Enjoy. 
+
 ## March 13, 2018
 ### Version 2.6.1 pushed into **testing** branch
 This iteration contains Example #20 which illustrated the use of task-specific class objects via local task storage functionality (LTS). Also, a corner-case bug was discovered and fixed: if low priority scheduler has an empty chain, high priority scheduler is executed. Fixed now. 
@@ -15,6 +25,7 @@ The main features are:
 * Support for ESP32
 * Overall task timeout functionality
 * Support for "bare metal" compilation
+
 Enjoy. 
 
 ## January 31, 2018
