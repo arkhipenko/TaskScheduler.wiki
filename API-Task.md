@@ -227,7 +227,7 @@ void setCallback (void (*aCallback)());
 void setOnEnable (bool (*aCallback)());
 void setOnDisable (void (*aCallback)());
 ```
-**NOTE:** Next execution time calculation takes place **after** the callback method is called, so new interval will be used immediately by the scheduler. For the situations when one task is changing the interval parameter for the other, `setInterval` method calls `delay` explicitly to guarantee schedule change, however it **does not** enable the task if task is disabled.
+**NOTE:** Next execution time calculation takes place **after** the callback method is called, so new interval will be used immediately by the scheduler. For the situations when one task is changing the interval parameter for the other, `setInterval` method calls `delay` explicitly to guarantee schedule change, however it **does not** enable the task if task is disabled.  
 **NOTE:** Tasks that ran through all their allocated iterations are disabled. `SetIterations()` method **DOES NOT** enable the task. Either `enable` explicitly, or use `restart` methods.  
 Please note that as a result execution of the taks is **delayed** by the provided interval. If immediate invocation is required, call `forceNextIteration()` method after setting a new interval.  
 
