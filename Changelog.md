@@ -2,7 +2,8 @@
 ### Changelog:
 Version|Version 1|Version 2
 ---|---|---
-||[1.9.2](#v192)|[2.6.0](#v260) (*current version*)
+|| |[2.6.1](#v261) (*current version*)
+||[1.9.2](#v192)|[2.6.0](#v260)
 ||[1.9.0](#v190)|[2.5.2](#v252)
 ||[1.8.5](#v185)|[2.5.1](#v251)
 ||[1.8.4](#v184)|[2.5.0](#v250)
@@ -19,6 +20,12 @@ Version|Version 1|Version 2
 
 ---
 ### Changelog:
+   * #### v2.6.1:
+     * *2018-02-13* - Bug: Support for task self-destruction in the OnDisable method
+     *              - Example 19: dynamic task creation and destruction.
+     * *2018-03-14* - Bug: high level scheduler ignored if lower level chain is empty
+     *                Example 20: use of local task storage to work with task-specific class objects
+   
    * #### v2.6.0:
      * *2018-01-30* - `_TASK_TIMEOUT` compilation directive: Task overall timeout functionality
      * *2018-01-30* - Support for `ESP32`
