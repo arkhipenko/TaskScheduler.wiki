@@ -1,4 +1,10 @@
 ## March 15, 2018
+### Version 3.0.0 MAJOR RELEASE - pushed into **testing** branch
+Version 3.0.0 is a major release which add significant new functionality to the TaskScheduler library.
+The main added feature is:
+* Support for dynamic callback methods binding via compilation parameter _TASK_OO_CALLBACKS
+
+## March 15, 2018
 ### Version 2.6.1 pushed into **master** branch
 Version 2.6.1 has been regression tested and pushed into the master branch. It should be picked up by Arduino IDE and available for an upgrade now.
 The main features are:
