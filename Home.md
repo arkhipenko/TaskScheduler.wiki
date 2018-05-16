@@ -25,6 +25,7 @@ A lightweight implementation of cooperative multitasking (task scheduling) suppo
 11. Support for overall task timeouts
 
 Scheduling overhead: between `15` and `18` microseconds per scheduling pass (Arduino UNO rev 3 @ `16MHz` clock, single scheduler w/o prioritization)  
+Memory requirements: 46 bytes (plain vanilla), 57 bytes (IDLE sleep, WDT and LTS pointer support). Other options have similar memory footprints. 
 
 **TaskScheduler** was tested on the following platforms:  
 * Arduino Uno R3  
