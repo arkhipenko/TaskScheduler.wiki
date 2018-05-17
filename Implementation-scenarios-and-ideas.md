@@ -2,7 +2,7 @@
    [1. Event driven programming](#1-event-driven-programming)  
    [2. **"Native"** support for finite state machine](#2-native-support-for-finite-state-machine)  
    [3. Multiple possible callbacks for task](#3-multiple-possible-callbacks-for-task)  
-   [4. Interrup-driven execution support](#4-interrup-driven-execution-support)  
+   [4. Interrupt-driven execution support](#4-interrupt-driven-execution-support)  
    [5. Using `onEnable` and `onDisable` methods](#5-using-onenable-and-ondisable-methods)  
    [6. Using status request objects](#6-using-status-request-objects)  
    [7. Using local task storage pointer](#7-using-local-task-storage-pointer)  
@@ -144,7 +144,7 @@ void  workCallbackInit()
 ```
 The task will run initialization first, then immediately second pass, and then switch to processing at regular intervals starting with a third pass.  
 
-### 4. Interrup-driven execution support
+### 4. Interrupt-driven execution support
 In case of interrupt-driven program flow, tasks could be scheduled to run once to request asynchronous execution (request), and then re-enabled (restarted) again with a different callback method to process the results.  
 
 **Example:** event driven distance calculation for ultrasonic pulses. `EchoPin #6` triggers pin change interrupts on rising and falling edges to determine the length of ultrasonic pulse.
