@@ -15,6 +15,7 @@
    3. Number of execution iterations  
    4. (Optionally) Execution start event (Status Request)  
    5. (Optionally) Pointer to a Local Task Storage area
+   6. Overall task timeout
 
 ### Tasks
    **Tasks** perform certain functions, which could require periodic or one-time execution, update of specific variables, or waiting for specific events. Tasks also could be controlling specific hardware, or triggered by hardware interrupts.  
