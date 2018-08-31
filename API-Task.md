@@ -32,7 +32,7 @@
 * [void setOnDisable (void (*aCallback)())](#void-setondisable-void-acallback)
 * [void yield(void (*aCallback)())](#void-yieldvoid-acallback)
 * [void yieldOnce(void (*aCallback)())](#void-yieldoncevoid-acallback)
-#### [TIMEOUT:](#timeout-methods-1)
+#### [TIMEOUT:](#timeout-methods)
 * [void setTimeout(unsigned long aTimeout, bool aReset=false)](#void-settimeout-unsigned-long-aTimeout-bool-aReset)
 * [void resetTimeout()](#void-resetTimeout)
 * [unsigned long getTimeout()](#unsigned-long-getTimeout)
