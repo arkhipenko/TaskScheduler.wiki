@@ -229,19 +229,65 @@ void setOnDisable (void (*aCallback)());
 ```
 **NOTE:** Next execution time calculation takes place **after** the callback method is called, so new interval will be used immediately by the scheduler. For the situations when one task is changing the interval parameter for the other, `setInterval` method calls `delay` explicitly to guarantee schedule change, however it **does not** enable the task if task is disabled.  
 **NOTE:** Tasks that ran through all their allocated iterations are disabled. `SetIterations()` method **DOES NOT** enable the task. Either `enable` explicitly, or use `restart` methods.  
-Please note that as a result execution of the taks is **delayed** by the provided interval. If immediate invocation is required, call `forceNextIteration()` method after setting a new interval.  
+Please note that as a result execution of the tasks is **delayed** by the provided interval. If immediate invocation is required, call `forceNextIteration()` method after setting a new interval.  
 
 * ##### void yield(void (*aCallback)())
 ```cpp
 void yield(void (*aCallback)());
 ```
-This method could be used to break up long callback methods. A long callback method should be broken up into several shorter methods. `Yield` method just gives control back to scheduler, while ensuring that next iteration of the Task is executed immediately with the next callback method. Basically `yield(&callBack2)` is equivalent to setting new callback method, and forcing next iteration to be immediate. Please not that original interval and number of iterations are preserved. Even the `runcounter` of the `callback2` after yielding will remain the same. Typically a call to `yield()` method is the last line of the method yielding.  
+This method could be used to break up long callback methods. A long callback method should be broken up into several shorter methods. `Yield` method just gives control back to scheduler, while ensuring that next iteration of the Task is executed immediately with the next callback method. Basically `yield(&callBack2)` is equivalent to setting new callback method, and forcing next iteration to be immediate. Please note that original interval and number of iterations are preserved. Even the `runcounter` of the `callback2` after yielding will remain the same. Typically a call to `yield()` method is the last line of the method yielding.  
 
 * ##### void yieldOnce(void (*aCallback)())
 ```cpp
 void yieldOnce(void (*aCallback)());
 ```
 This method is equivalent to `yield()`, only execution of the target `aСallback` method is set to happen only once, after which the Task will be disabled.  
+
+#### TIMEOUT METHODS:
+**NOTE ON TIMEOUT:** Timeout conditions are evaluated first. Which means that a task that is ready to be disabled due to last iteration **and** a timeout, will be disabled with a timeout flag set. This is by design. To make timeout a secondary choice, you need to use a separate “timeout” task and place it **after** this task in the execution chain.
+
+Once set, a timeout value remains with the task, i.e., when a disabled task is restarted or reenabled, the timeout will restart as well. To disable timeout, use `setTimeout(TASK_NOTIMEOUT);` method call.
+* ##### void setTimeout(unsigned long aTimeout, bool aReset=false)
+```cpp
+void setTimeout(unsigned long aTimeout, bool aReset=false);
+```
+Sets the task’s timeout to the `aTimeout` milliseconds (microseconds) value.
+Setting timeout to `TASK_NOTIMEOUT` value will disable the timeout. If `aReset` is false or not supplied, the timeout counter is **not** activated for the task If `aReset` is true, the current value of `millis()` [or `micros()`] is set as a starting point in time.
+**NOTE**: Tasks’ timeout starting points are reset automatically by `enable(), enableDelayed(), enableIfNot(), restart() and restartDelayed()` methods.
+
+* ##### void resetTimeout()
+```cpp
+void resetTimeout();;
+```
+Resets Task’s timeout start value to current time. Effectively the timeout countdown restarts
+from the beginning.
+**NOTE**: `enable(), enableDelayed(), enableIfNot(), restart() and restartDelayed()` methods call `resetTimeout()` explicitly. There is no need to reset timeouts for the tasks that have been just enabled or restarted.
+
+* ##### unsigned long getTimeout()
+```cpp
+unsigned long getTimeout();
+```
+Returns Task’s initial timeout value.
+A value of `TASK_NOTIMEOUT` (0) indicates that this task has not timeout set.
+
+* ##### long untilTimeout()
+```cpp
+long untilTimeout();
+```
+Returns amount of time remaining until this task will time out.
+**NOTE**: Take care using this method: it returns a **signed **integer, with a negative value meaning
+the task has already or is about to timeout:
+`-1` = the task has already timed outstanding
+`value < -1` = the task is still active but will time out at next iteration.
+
+* ##### bool timedOut()
+```cpp
+bool timedOut();
+```
+Returns `true` if the task was disabled due to a timeout.
+Returns `false` if a timeout has not occurred (either not yet, or the task deactivated under normal conditions – ran out of iterations).
+**NOTE**: Best place to use this method is in the `OnDisable` method of a task to determine how termination has occurred. Please see example 17 for details.
+
 
 #### STATUS REQUEST METHODS:
 * ##### void waitFor(StatusRequest* aStatusRequest, unsigned long aInterval = 0, long aIterations = 1)
