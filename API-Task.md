@@ -32,6 +32,12 @@
 * [void setOnDisable (void (*aCallback)())](#void-setondisable-void-acallback)
 * [void yield(void (*aCallback)())](#void-yieldvoid-acallback)
 * [void yieldOnce(void (*aCallback)())](#void-yieldoncevoid-acallback)
+#### [TIMEOUT:](#timeout-methods-1)
+* [void setTimeout(unsigned long aTimeout, bool aReset=false)](void-settimeout-unsigned-long-aTimeout-bool-aReset)
+* [void resetTimeout()](void-resetTimeout)
+* [unsigned long getTimeout()](unsigned-long-getTimeout)
+* [long untilTimeout()](long-untilTimeout)
+* [bool timedOut()](bool-timedOut)
 #### [STATUS REQUEST METHODS:](#status-request-methods-1)
 * [void waitFor(StatusRequest* aStatusRequest, unsigned long aInterval = 0, long aIterations = 1)](#void-waitforstatusrequest-astatusrequest-unsigned-long-ainterval--0-long-aiterations--1)
 * [void waitForDelayed(StatusRequest* aStatusRequest, unsigned long aInterval = 0, long aIterations = 1)](#void-waitfordelayedstatusrequest-astatusrequest-unsigned-long-ainterval--0-long-aiterations--1)
@@ -143,11 +149,11 @@ Enables the task, and schedules it for immediate execution (without `delay`) at 
 **NOTE:** if task being enabled is not assigned to a scheduler and is not part of execution chain, then task **will not** be enabled.  
 
 **NOTE:** `enable()` invokes task’s `OnEnable` method (if not `NULL`) *immediately*, which can prepare task for execution. `OnEnable` must return a value of `true` for task to be enabled. If `OnEnable` returns `false`, task remains `disabled`.  `OnEnable` is invoked every time `enable` is called, regardless if task is already enabled or not. Alignment to current `millis()` is performed after `OnEnable` exits, so any changes to the interval inside `OnEnable` is taken into consideration.  
-`TaskScheduler` allows tasks to be added to the a Scheduler and enabled at the time of creation. **Be very careful** with such tasks – the `OnEnable` method will be **executed immediately**, while certain objects (i.e., other Tasks, libraries) are not yet ready (e.g., `Wire.begin()` was not yet called), or hardware not yet activated (pins not set to `INPUT` or `OUTPU`T).  
-It is very much recommended to to enable all tasks at the end of `setup()` method after all initializations are done.  
-If you require immediate execution of already enabled task, use `forceNextIteratoin()` method instead of `enable()`: it achieves the result, but does not call `OnEnable` method.  
+`TaskScheduler` allows tasks to be added to a Scheduler and enabled at the time of creation. **Be very careful** with such tasks – the `OnEnable` method will be **executed immediately**, while certain objects (i.e., other Tasks, libraries) are not yet ready (e.g., `Wire.begin()` was not yet called), or hardware not yet activated (pins not set to `INPUT` or `OUTPUT`).  
+It is very much recommended to enable all tasks at the end of `setup()` method after all initializations are done.  
+If you require immediate execution of the already enabled task, use `forceNextIteratoin()` method instead of `enable()`: it achieves the result, but does not call `OnEnable` method.  
 
-**NOTE:** in the event `enable()` method is called inside the `OnEnable` callback method (thus basically creating indefinte loop), `TaskScheduler` will only call `OnEnable` once (thus protecting the Task against `OnEnable` infinite loop).  
+**NOTE:** in the event `enable()` method is called inside the `OnEnable` callback method (thus basically creating an infinite loop), `TaskScheduler` will only call `OnEnable` once (thus protecting the Task against `OnEnable` infinite loop).  
 
 **NOTE:** internal `StatusRequest` object will be set waiting for an event when Task is enabled (if `TaskScheduler` is compiled with support for `StatusRequests`). `StatusRequest` object is set waiting after the call to `onEnable()` method of the Task (if defined). Consequently, any `Task#2` that is expected to wait on this Task’s internal `StatusRequest` should do it only after this task is enabled. 
 
@@ -249,7 +255,7 @@ This method is equivalent to `yield()`, only execution of the target `aСallback
 Once set, a timeout value remains with the task, i.e., when a disabled task is restarted or reenabled, the timeout will restart as well. To disable timeout, use `setTimeout(TASK_NOTIMEOUT);` method call.
 * ##### void setTimeout(unsigned long aTimeout, bool aReset=false)
 ```cpp
-void setTimeout(unsigned long aTimeout, bool aReset=false);
+void setTimeout(unsigned long aTimeout, bool aReset=false)
 ```
 Sets the task’s timeout to the `aTimeout` milliseconds (microseconds) value.
 Setting timeout to `TASK_NOTIMEOUT` value will disable the timeout. If `aReset` is false or not supplied, the timeout counter is **not** activated for the task If `aReset` is true, the current value of `millis()` [or `micros()`] is set as a starting point in time.
@@ -257,7 +263,7 @@ Setting timeout to `TASK_NOTIMEOUT` value will disable the timeout. If `aReset` 
 
 * ##### void resetTimeout()
 ```cpp
-void resetTimeout();;
+void resetTimeout();
 ```
 Resets Task’s timeout start value to current time. Effectively the timeout countdown restarts
 from the beginning.
