@@ -168,5 +168,10 @@ This is better than running one chain after the other:
 ```
 In the prioritized scenario, your library tasks are interwoven in the chain of user tasks, preserving your sequence.
 
-## Cooperative Miltitasking
+## Another example of existing library refactoring
+DFRobotDFPlayerMini library by DFRobot [here](https://github.com/DFRobot/DFRobotDFPlayerMini) is another example of a library peppered with `delay` statements to wait for completion of serial communication.
+I modified the library to work asynchronously and support cooperative multitasking. For details, please refer to Readme file [here](https://github.com/arkhipenko/DFRobotDFPlayerMini/blob/master/README.md#updates-by-anatoli-arkhipenko).
+ 
+
+## Cooperative Multitasking
 Generally, all principles described [here](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling) apply to libraries as much as they apply to sketches. 
