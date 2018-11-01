@@ -118,7 +118,7 @@ bool mOnEnable() {
 }
 
 void mCallback() {
-  GlobalValue = m.readMeasurment();
+  GlobalValue = w.readMeasurment();
 }
 ```
 Now to initiate measurement you need to do this:
