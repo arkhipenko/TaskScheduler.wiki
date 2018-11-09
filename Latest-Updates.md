@@ -1,3 +1,8 @@
+## November 09, 2018
+### Version 3.0.1 pushed into **testing** branch
+Changes:
+* bug: task deleted from the execution chain cannot be added back [Issue #67](https://github.com/arkhipenko/TaskScheduler/issues/67)
+
 ## March 15, 2018
 ### Version 3.0.0 MAJOR RELEASE - pushed into **testing** branch
 Version 3.0.0 is a major release which add significant new functionality to the TaskScheduler library.
