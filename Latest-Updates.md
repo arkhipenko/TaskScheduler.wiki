@@ -2,6 +2,7 @@
 ### Version 3.0.1 pushed into **testing** branch
 Changes:
 * bug fixed : task deleted from the execution chain cannot be added back [Issue #67](https://github.com/arkhipenko/TaskScheduler/issues/67)
+* created a template sketch: a minimal TS-enabled code with all the compile parameters explained in the code. 
 
 ## March 15, 2018
 ### Version 3.0.0 MAJOR RELEASE - pushed into **testing** branch
