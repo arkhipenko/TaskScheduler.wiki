@@ -2,6 +2,20 @@
 ### Changelog:
 
 ---
+   * #### v3.0.2:
+     _2018-11-11:_
+     * Bug: default constructor is ambiguous when Status Request objects are enabled (github issue #65 & #68)
+     * Support for STM32F1 boards (including IDLE Sleep)
+
+   * #### v3.0.1:
+     _2018-11-09:_
+     * Bug: task deleted from the execution chain cannot be added back (github issue #67)
+     * Sketch template
+
+   * #### v3.0.0:
+     _2018-03-15:_
+     * Major Release: Support for dynamic callback methods binding via compilation parameter _TASK_OO_CALLBACKS
+
    * #### v2.6.1:
      _2018-02-13:_
      * Bug: Support for task self-destruction in the OnDisable method
