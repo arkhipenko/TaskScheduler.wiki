@@ -1,8 +1,8 @@
 ## November 15, 2018
 ### Version 3.0 **released**
 New features:
-* Dynamic Callback binding via compilation parameter `_TASK_OO_CALLBACKS`. See [example #21] (https://github.com/arkhipenko/TaskScheduler/tree/master/examples/Scheduler_example21_OO_Callbacks) for details of how to program Tasks in a true Object Oriented way
-* Sketch template. Located [here] (https://github.com/arkhipenko/TaskScheduler/tree/master/examples/Scheduler_template) this sketch is available as a TaskScheduler example in the IDE to jump-start your Task-enabled project
+* Dynamic Callback binding via compilation parameter `_TASK_OO_CALLBACKS`. See [example #21](https://github.com/arkhipenko/TaskScheduler/tree/master/examples/Scheduler_example21_OO_Callbacks) for details of how to program Tasks in a true Object Oriented way
+* Sketch template. Located [here](https://github.com/arkhipenko/TaskScheduler/tree/master/examples/Scheduler_template) this sketch is available as a TaskScheduler example in the IDE to jump-start your Task-enabled project
 * Support for STM32 devices
 * Various bug fixes and tuning
 
