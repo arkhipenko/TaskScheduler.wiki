@@ -14,7 +14,7 @@
 
    * #### v3.0.0:
      _2018-03-15:_
-     * Major Release: Support for dynamic callback methods binding via compilation parameter _TASK_OO_CALLBACKS
+     * **Major Release:** Support for dynamic callback methods binding via compilation parameter _TASK_OO_CALLBACKS
 
    * #### v2.6.1:
      _2018-02-13:_
