@@ -3,9 +3,11 @@
 
 ---
    * #### v2.6.1:
-     * *2018-02-13* - Bug: Support for task self-destruction in the OnDisable method
-     * - Example 19: dynamic task creation and destruction.
-     * *2018-03-14* - Bug: high level scheduler ignored if lower level chain is empty
+     _2018-02-13:_
+     * Bug: Support for task self-destruction in the OnDisable method
+     * Example 19: dynamic task creation and destruction.
+     _2018-03-14:_
+     * Bug: high level scheduler ignored if lower level chain is empty
      * Example 20: use of local task storage to work with task-specific class objects
    
    * #### v2.6.0:
