@@ -11,15 +11,19 @@
 
 A lightweight implementation of cooperative multitasking (task scheduling) supporting:
 
-1. Periodic task execution, with dynamic execution period in **milliseconds** (default) or **microseconds** (if explicitly enabled) – frequency of execution
-2. Number of iterations (limited or infinite number of iterations)
-3. Execution of tasks in predefined sequence
-4. Dynamic change of task execution parameters (frequency, number of iterations, callback methods)
-5. Power saving via entering IDLE sleep mode when tasks are not scheduled to run
-6. Support for event-driven task invocation via Status Request object
-7. Support for task IDs and Control Points for error handling and watchdog timer
-8. Support for Local Task Storage pointer (allowing use of same callback code for multiple tasks)
-9. Support for layered task prioritization  
+1.  Periodic task execution, with dynamic execution period in **milliseconds** (default) or **microseconds** (if explicitly enabled) – frequency of execution
+2.  Number of iterations (limited or infinite number of iterations)
+3.  Execution of tasks in predefined sequence
+4.  Dynamic change of task execution parameters (frequency, number of iterations, callback methods)
+5.  Power saving via entering IDLE sleep mode when tasks are not scheduled to run
+6.  Support for event-driven task invocation via Status Request object
+7.  Support for task IDs and Control Points for error handling and watchdog timer
+8.  Support for Local Task Storage pointer (allowing use of same callback code for multiple tasks)
+9.  Support for layered task prioritization  
+10. Support for std::functions (ESP8266 only)
+11. Overall task timeout
+12. Static and dynamic callback method binding
+13. Support for STM32F1 ARM Cortex-M3 boards
 
 Scheduling overhead: between 15 and 18 microseconds per scheduling pass (Arduino UNO rev 3 @ 16MHz clock, single scheduler w/o prioritization)
 
