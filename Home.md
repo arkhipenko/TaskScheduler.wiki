@@ -99,6 +99,6 @@ Version|Version 1|Version 2
       1.	http://www.instructables.com/id/APIS-Automated-Plant-Irrigation-System/
       2.	http://www.instructables.com/id/Wave-your-hand-to-control-OWI-Robotic-Arm-no-strin/
       3.	http://www.instructables.com/id/Arduino-Nano-based-Hexbug-Scarab-Robotic-Spider
-      4.        https://www.instructables.com/id/Interactive-Predator-Costume-With-Head-Tracking-Pl/
+      4.        http://www.instructables.com/id/Interactive-Predator-Costume-With-Head-Tracking-Pl/
 
   
