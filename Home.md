@@ -96,9 +96,9 @@ Version|Version 1|Version 2
    Please refer to examples, provided with `TaskScheduler` package for further information and implementation options.
 
    Real time examples of `TaskScheduler` are available here:
-      1.	http://www.instructables.com/id/APIS-Automated-Plant-Irrigation-System/
-      2.	http://www.instructables.com/id/Wave-your-hand-to-control-OWI-Robotic-Arm-no-strin/
-      3.	http://www.instructables.com/id/Arduino-Nano-based-Hexbug-Scarab-Robotic-Spider
-      4.        http://www.instructables.com/id/Interactive-Predator-Costume-With-Head-Tracking-Pl/
+      1.	[http://www.instructables.com/id/APIS-Automated-Plant-Irrigation-System/](http://www.instructables.com/id/APIS-Automated-Plant-Irrigation-System/)
+      2.	[http://www.instructables.com/id/Wave-your-hand-to-control-OWI-Robotic-Arm-no-strin/](http://www.instructables.com/id/Wave-your-hand-to-control-OWI-Robotic-Arm-no-strin/)
+      3.	[http://www.instructables.com/id/Arduino-Nano-based-Hexbug-Scarab-Robotic-Spider](http://www.instructables.com/id/Arduino-Nano-based-Hexbug-Scarab-Robotic-Spider)
+      4.        [http://www.instructables.com/id/Interactive-Predator-Costume-With-Head-Tracking-Pl/](http://www.instructables.com/id/Interactive-Predator-Costume-With-Head-Tracking-Pl/)
 
   
