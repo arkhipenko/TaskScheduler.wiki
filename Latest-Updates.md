@@ -1,7 +1,13 @@
+## November 14, 2018
+### Version 3.0.2 pushed into **testing** branch
+Changes:
+* bug fixed: default constructor if ambiguous when compiled for Status Requests [Issue #65](https://github.com/arkhipenko/TaskScheduler/issues/65)
+* support for STM32F1 boards (IDLE sleep and examples). Tested on Mini USB STM32F103RCBT6 ARM Cortex-M3 leaflabs Leaf maple mini module F
+
 ## November 09, 2018
 ### Version 3.0.1 pushed into **testing** branch
 Changes:
-* bug fixed : task deleted from the execution chain cannot be added back [Issue #67](https://github.com/arkhipenko/TaskScheduler/issues/67)
+* bug fixed: task deleted from the execution chain cannot be added back [Issue #67](https://github.com/arkhipenko/TaskScheduler/issues/67)
 * created a template sketch: a minimal TS-enabled code with all the compile parameters explained in the code. 
 
 ## March 15, 2018
