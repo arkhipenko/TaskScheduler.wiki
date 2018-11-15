@@ -6,7 +6,7 @@ This unsolicited help is greatly appreciated!
 ***
 ## Task Scheduler
 **Cooperative multitasking for Arduino microcontrollers**  
-**Version 2.6.0: 2018-02-07**  
+**Version 3.0.2: 2018-11-14**  
 
 **Documentation in PDF format is always available [here](https://github.com/arkhipenko/TaskScheduler/blob/master/extras/TaskScheduler.pdf).**
 
@@ -23,6 +23,8 @@ A lightweight implementation of cooperative multitasking (task scheduling) suppo
 9. Support for layered task prioritization  
 10. Support for `std::functions` (`ESP8266` only)  
 11. Support for overall task timeouts
+12. Static and dynamic callback method binding
+13. Support for STM32F1 ARM Cortex-M3 boards
 
 Scheduling overhead: between `15` and `18` microseconds per scheduling pass (Arduino UNO rev 3 @ `16MHz` clock, single scheduler w/o prioritization) 
  
@@ -36,6 +38,7 @@ Memory requirements: 46 bytes (plain vanilla), 57 bytes (IDLE sleep, WDT and LTS
 * ESP8266 (Node MCU v2.0)  
 * ESP32
 * Teensy (tested on Teensy 3.5)
+* STN32F1 (tested on Mini USB STM32F103RCBT6 ARM Cortex-M3 leaflabs Leaf maple mini module F)
 ---
 ![TaskScheduler process diagram](https://github.com/arkhipenko/TaskScheduler/raw/master/extras/TaskScheduler_html.png)
 ---
