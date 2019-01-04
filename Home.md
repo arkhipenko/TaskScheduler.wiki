@@ -24,7 +24,6 @@ A lightweight implementation of cooperative multitasking (task scheduling) suppo
 10. Support for `std::functions` (`ESP8266` only)  
 11. Support for overall task timeouts
 12. Static and dynamic callback method binding
-13. Support for STM32F1 ARM Cortex-M3 boards
 
 Scheduling overhead: between `15` and `18` microseconds per scheduling pass (Arduino UNO rev 3 @ `16MHz` clock, single scheduler w/o prioritization) 
  
@@ -36,7 +35,6 @@ Memory requirements: 46 bytes (plain vanilla), 57 bytes (IDLE sleep, WDT and LTS
 * Arduino Micro  
 * ATtiny85  
 * ESP8266 (Node MCU v2.0)  
-* ESP32
 * Teensy (tested on Teensy 3.5)
 * STN32F1 (tested on Mini USB STM32F103RCBT6 ARM Cortex-M3 leaflabs Leaf maple mini module F)
 ---
