@@ -1,7 +1,7 @@
 # Overview
 [Home](Home)
 
-[Latest Updates](Latest Updates)
+[Latest Updates](Latest_Updates)
 
 [Changelog](Changelog)
 
