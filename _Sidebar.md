@@ -14,7 +14,7 @@
 
 [API Status Request](API-Status-Request)
 
-# Cooperative multitasking concepts and ideas
+# Concepts and ideas
 [Implementation scenarios and ideas](Implementation-scenarios-and-ideas)
 
 [Concept of Task and Cooperative Task Scheduling](Concept-of-Task-and-Cooperative-Task-Scheduling)
