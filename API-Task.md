@@ -74,8 +74,8 @@ Constructor with parameters.
 Creates a task that is scheduled to run every <`aInterval`> milliseconds, <`aIterations`> times, executing <`aCallback`> method on every pass.  
 1. `aInterval` is in `milliseconds` (or `microseconds`) (`default = 0`)  
 2. `aIteration` in number of times, `-1` for indefinite execution (`default = -1`)  
-**Note:** Tasks do not remember the number of iteration set initially. After the iterations are done, internal iteration counter is `0`. If you need to perform another set of iterations, you need to set the number of iterations again.  
-**Note:** Tasks which performed all their iterations remain active.   
+**Note:** Tasks remember the number of iteration set initially, and could be restarted. After the iterations are done, the internal iteration counter is `0`. If you need to perform a different set of iterations, you need to set the number of iterations explicitly.  
+**Note:** Tasks which performed all their iterations will be disabled during next scheduling run.   
 3. `aCallback` is a pointer to a void callback method without parameters (`default = NULL`)  
 4. `aScheduler` – optional reference to existing scheduler. If supplied (not `NULL`) this task will be appended to the task chain of the current scheduler). (`default = NULL`)  
 5. `aEnable` – optional. Value of true will create task enabled. (`default = false`)  
