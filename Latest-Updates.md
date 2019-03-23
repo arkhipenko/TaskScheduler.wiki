@@ -1,3 +1,8 @@
+## March 22, 2019
+### Version 3.0.2 updated into **testing** branch
+Changes:
+* bug fixed: Example #19 uses appropriate freeMemory() method and properly deletes the tasks on STM32F1 boards (Tested on Mini USB STM32F103RCBT6 ARM Cortex-M3 leaflabs Leaf maple mini module).
+
 ## January 04, 2019
 ### ESP32 compatibility update
 Due to the multi-core nature of ESP32, it is not recommended to use **TaskScheduler** on that chip. Pre-emptive multitasking between the cores breaks the cooperative paradigm of TaskScheduler leading to crashes and core dumps. I would recommend using FreeRTOS instead as it is supported by ESP32 natively. 
