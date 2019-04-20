@@ -55,7 +55,7 @@ An example of proper use of this method would be running some sort of `initializ
 ```cpp
 void allowSleep(bool aState);
 ```
-Available in API only if compiled with `_TASK_TIMECRITICAL` enabled. Controls whether scheduler is allowed (`aState = true`), or not (`aState = false`) to put processor into IDLE sleep mode in case not tasks are scheduled to run.  
+Available in API only if compiled with `_TASK_SLEEP_ON_IDLE_RUN` enabled. Controls whether scheduler is allowed (`aState = true`), or not (`aState = false`) to put processor into IDLE sleep mode in case not tasks are scheduled to run.  
 The `default` behavior of scheduler upon creation is to allow sleep mode. 
 
 * ##### void enableAll(bool aRecursive= true)
