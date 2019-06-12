@@ -4,7 +4,7 @@
 ---
    * #### v3.0.3 (testing):
      _2019-06-11:_
-     * Feature: custom idle sleep function support. Please see [example #23](https://github.com/arkhipenko/TaskScheduler/tree/testing/examples/Scheduler_example23_IDLE_Callback)
+     * Feature: custom idle sleep function support via TaskScheduler `setSleepMethod` method;. Please see [example #23](https://github.com/arkhipenko/TaskScheduler/tree/testing/examples/Scheduler_example23_IDLE_Callback)
      * Idle Sleep support for MSP430 and MSP432 boards
 
    * #### v3.0.2:
