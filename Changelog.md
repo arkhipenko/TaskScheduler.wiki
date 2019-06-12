@@ -2,6 +2,11 @@
 ### Changelog:
 
 ---
+   * #### v3.0.3 (testing):
+     _2019-06-11:_
+     * Feature: custom idle sleep function support. Please see [example #23](https://github.com/arkhipenko/TaskScheduler/tree/testing/examples/Scheduler_example23_IDLE_Callback)
+     * Idle Sleep support for MSP430 and MSP432 boards
+
    * #### v3.0.2:
      _2018-11-11:_
      * Bug: default constructor is ambiguous when Status Request objects are enabled (github issue #65 & #68)
