@@ -55,8 +55,31 @@ An example of proper use of this method would be running some sort of `initializ
 ```cpp
 void allowSleep(bool aState);
 ```
-Available in API only if compiled with `_TASK_SLEEP_ON_IDLE_RUN` enabled. Controls whether scheduler is allowed (`aState = true`), or not (`aState = false`) to put processor into IDLE sleep mode in case not tasks are scheduled to run.  
+Available in the API only if compiled with `_TASK_SLEEP_ON_IDLE_RUN` enabled. 
+Controls whether scheduler is allowed (`aState = true`), or not (`aState = false`) to put processor into IDLE sleep mode in case not tasks are scheduled to run.  
 The `default` behavior of scheduler upon creation is to allow sleep mode. 
+
+* ##### void setSleepMethod(SleepCallback aCallback)
+```cpp
+void setSleepMethod(SleepCallback aCallback);
+```
+Available in the API only if compiled with `_TASK_SLEEP_ON_IDLE_RUN` enabled. 
+Allows control over how the microcontroller invokes IDLE SLEEP function. 
+As a reminder: IDLE SLEEP is considered by Task Scheduler if after checking all
+the tasks in the execution chain none were found ready to invoke their callback methods. 
+Such run is considered to be an "idle" run. SInce Task Scheduler default scheduling resolution
+is 1 millisecond, such situation means none of the tasks are scheduled as 'immediate', and it
+is safe to assume nothing will change for the next 1 millisecond. 
+Under such conditions, Task Scheduler calls custom supplied custom supplied method which implements
+IDLE sleep function specific to microcontroller and use case. 
+Functional prototype for the callback method is as follows:
+```cpp
+SleepCallback customCallback (unsigned long aDeltaTime);
+```
+The `aDeltaTime` variable is set to the number of **microseconds** TaskScheduler was active in the
+execution pass. This time interval could be evaluated by the callback method to perform a
+more precise scheduling.
+Please refer to example 23 for details.
 
 * ##### void enableAll(bool aRecursive= true)
 * ##### void disableAll(bool aRecursive= true)
