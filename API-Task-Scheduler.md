@@ -74,8 +74,9 @@ Such run is considered to be an "idle" run. Since Task Scheduler default schedul
 is 1 millisecond, such situation means none of the tasks are scheduled as 'immediate', and it
 is safe to assume nothing will change for the next 1 millisecond. 
 
-Under such conditions, Task Scheduler calls custom supplied custom supplied method which implements
-IDLE sleep function specific to microcontroller and use case. 
+Under such conditions, Task Scheduler calls a custom supplied method which implements
+IDLE sleep function specific to a particular microcontroller and/or a use case. 
+
 Functional prototype for the callback method is as follows:
 ```cpp
 SleepCallback customCallback (unsigned long aDeltaTime);
