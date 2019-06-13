@@ -6,6 +6,7 @@
 * [void addTask(Task& aTask)](#void-addtasktask-atask)
 * [void deleteTask(Task& aTask)](#void-deletetasktask-atask)
 * [void allowSleep(bool aState)](#void-allowsleepbool-astate)
+* [void setSleepMethod(SleepCallback aCallback)](#void-setsleepmethodsleepcallback-acallback)
 * [void enableAll(bool aRecursive = true)](#void-enableallbool-arecursive-true)
 * [void disableAll(bool aRecursive = true)](#void-disableallbool-arecursive-true)
 * [Task& currentTask()](#task-currenttask)
@@ -63,7 +64,8 @@ The `default` behavior of scheduler upon creation is to allow sleep mode.
 ```cpp
 void setSleepMethod(SleepCallback aCallback);
 ```
-Available in the API only if compiled with `_TASK_SLEEP_ON_IDLE_RUN` enabled. 
+Available in the API only if compiled with `_TASK_SLEEP_ON_IDLE_RUN` enabled.
+
 Allows control over how the microcontroller invokes IDLE SLEEP function. 
 As a reminder: IDLE SLEEP is considered by Task Scheduler if after checking all
 the tasks in the execution chain none were found ready to invoke their callback methods. 
