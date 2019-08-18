@@ -34,7 +34,7 @@ Takes no parameters. Creates task scheduler with default parameters and an empty
 void init();
 ```
 Initializes the task queue and scheduler parameters, Executed as part of constructor, so don't need to be explicitly called after creation.  
-**Note:** be default (if compiled with `_TASK_TIMECRITICAL` enabled) scheduler is allowed to put processor to IDLE sleep mode. If this behavior was changed via `allowSleep()` method, `inti()` will **NOT** reset allow sleep particular parameter. 
+**Note:** be default (if compiled with `_TASK_TIMECRITICAL` enabled) scheduler is allowed to put processor to IDLE sleep mode. If this behavior was changed via `allowSleep()` method, `init()` will **NOT** reset allow sleep particular parameter. 
 
 * ##### void addTask(Task& aTask)
 ```cpp
@@ -87,11 +87,11 @@ more precise scheduling.
 
 Please refer to example 23 for details.
 
-* ##### void enableAll(bool aRecursive= true)
-* ##### void disableAll(bool aRecursive= true)
+* ##### void enableAll(bool aRecursive = true)
+* ##### void disableAll(bool aRecursive = true)
 ```cpp
-void enableAll(bool aRecursive= true);
-void disableAll(bool aRecursive= true);
+void enableAll(bool aRecursive = true);
+void disableAll(bool aRecursive = true);
 ```
 `enables` and `disable`s (respectively) all tasks in the chain. Convenient if your need to `enable/disable` majority of the tasks (i.e. `disable` all and then `enable` one).   
 If support for layered task priority is `enabled`, supplying `aRecursive` parameter will `enable/disable` higher priority tasks as well (`true, default`), or tasks only on this priority layer (`false`). 
@@ -110,9 +110,9 @@ void* currentLts();
 ```
 Returns pointer to Local Task Storage of the task, currently executing via `execute()` loop **OR** for `OnEnable` and `OnDisable` methods, task being `enabled` or `disabled`.   
 
-* ##### void startNow (bool aRecursive= true)
+* ##### void startNow (bool aRecursive = true)
 ```cpp
-void startNow (bool aRecursive= true);
+void startNow (bool aRecursive = true);
 ```
 Sets **ALL active tasks** in the execution chain to start execution immediately. Should be placed at the end of `setup()` method to prevent task execution race due to long running setup tasks (hardware initialization, etc.) following task activation.   
 If support for layered task priority is `enabled`, supplying `aRecursive` parameter will set immediate execution for higher priority tasks as well (`true, default`), or tasks only on this priority layer (`false`).   
@@ -137,7 +137,7 @@ Executes one scheduling pass, including (in case of the base priority scheduler)
 **If layered task prioritization is enabled, all higher priority tasks will be evaluated and invoked by the base `execute()` method. There is no need to call `execute()` of the higher priority schedulers explicitly.**  
 
 Generally, base priority execute will perform the following steps:  
-1. Call higher priority scheduler’s execute method, if provided.
+1. Call higher priority scheduler's execute method, if provided.
 2. Ignore task completely if it is disabled.
 3. Disable task if it ran out of iterations (calling `OnDisable`, if necessary).
 4. Check if task is waiting on a `StatusRequest` object, and make appropriate scheduling arrangements
