@@ -1,3 +1,9 @@
+## January 7, 2020
+### Version 3.1.0 updated into **testing** branch. 
+Changes:
+* feature: added 4 CPU load monitoring methods for _TASK_TIMECRITICAL compilation option; Please see example #24.
+
+
 ## June 11, 2019
 ### Version 3.0.3 updated into **testing** branch. 
 Changes:
