@@ -2,6 +2,10 @@
 ### Changelog:
 
 ---
+   * #### v3.1.0 (testing):
+     _2020-01-07:_
+     * Feature: feature: added 4 cpu load monitoring methods for _TASK_TIMECRITICAL compilation option. Please see [example #24](https://github.com/arkhipenko/TaskScheduler/tree/testing/examples/Scheduler_example24_CPU_LOAD)
+
    * #### v3.0.3 (testing):
      _2019-06-11:_
      * Feature: custom sleep callback method: `setSleepMethod()` - ability to dynamically control idle sleep for various microcontrollers. Please see [example #23](https://github.com/arkhipenko/TaskScheduler/tree/testing/examples/Scheduler_example23_IDLE_Callback)
