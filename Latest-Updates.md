@@ -2,12 +2,14 @@
 ### Version 3.1.0 updated into **testing** branch. 
 Changes:
 * feature: added 4 CPU load monitoring methods for _TASK_TIMECRITICAL compilation option; Please see example #24.
+[Issue #81](https://github.com/arkhipenko/TaskScheduler/issues/81)
 
 
 ## June 11, 2019
 ### Version 3.0.3 updated into **testing** branch. 
 Changes:
 * feature: Custom idle sleep function support via TaskScheduler setSleepMethod method; Please see example #23. Also Idle Sleep support for MSP430 and MSP432 boards.
+[PR #75](https://github.com/arkhipenko/TaskScheduler/pull/75)
 
 
 ## March 22, 2019
