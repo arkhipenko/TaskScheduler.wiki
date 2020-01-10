@@ -1,4 +1,7 @@
 ## January 9, 2020
+### Version 3.1.1 released into **master** branch. 
+
+## January 9, 2020
 ### Version 3.1.1 updated into **testing** branch. 
 Changes:
 * update: more precise CPU load measuring. Ability to define idle sleep threshold for ESP chips. Please see example #24.
