@@ -180,7 +180,15 @@ CPU load monitoring methods are available only when the library is compiled with
 void cpuLoadReset();
 ```
 This method resets the CPU monitoring variables to their initial values and restarts CPU load monitoring. 
-**NOTE: ** All statistics are presented in microseconds using `micros()` method. Because `micros()` is `unsigned long`, it rolls over (resets to 0) approximately every 72 minutes. It is necessary to call `cpuLoadReset()` once every hour or so to reset statistics collection. Otherwise, after 72 minutes, the statistics will change drastically and will present incorrect information. 
+
+**Please NOTE:**  All statistics are presented in microseconds using `micros()` method. Because `micros()` is `unsigned long`, it rolls over (resets to 0) approximately every 72 minutes. It is necessary to call `cpuLoadReset()` once every hour or so to reset statistics collection. Otherwise, after 72 minutes, the statistics will change drastically and will present incorrect information. 
+
+* ##### void getCpuLoadCycle()
+```cpp
+void getCpuLoadCycle();
+```
+This method returns a number of microseconds spent in _scheduling overhead_ since the last reset of CPU load statistics. This number does not include the runtime of the callback methods - just the time spent by a scheduler in preparation and post-processing of the task scheduling. 
+
 
 
 ---
