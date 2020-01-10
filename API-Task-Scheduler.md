@@ -215,8 +215,8 @@ This method returns a total number of microseconds since the last reset of CPU l
 **`TASK_SECOND`** (`1.000` millis or `1.000.000` micros) Task interval of 1 second  
 **`TASK_MINUTE`** (`60.000` millis or `60.000.000` micros) Task interval of 1 minute  
 **`TASK_HOUR`** (`3.600.000` millis or `3.600.000.000` micros) Task interval of 1 hour  
-**`TASK_FOREVER`** (`-1`) Task number of iterations for infinite number of iterations  
+**`TASK_FOREVER`** (`-1`) Task number of iterations for the infinite number of iterations  
 **`TASK_ONCE`** (`1`) Task single iteration  
 **`TASK_IMMEDIATE`** (`0`) Task interval for immediate execution   
 **`_TASK_ESP8266_DLY_THRESHOLD`** (200L)   
-**`_TASK_ESP32_DLY_THRESHOLD `** (200L) idle sleep threshold value for ESP chips. If one pass through the scheduler takes less than a threshold value, a 1 millisend delay (and yield to the OS) is invoked. 
+**`_TASK_ESP32_DLY_THRESHOLD `** (200L) idle sleep threshold value for ESP chips. If one pass through the scheduler takes less than a threshold value, a one millisecond delay (and yield to the OS) is invoked. 
