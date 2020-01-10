@@ -22,6 +22,7 @@ A lightweight implementation of cooperative multitasking (task scheduling) suppo
 10. Support for `std::functions` (`ESP8266` only)  
 11. Support for overall task timeouts
 12. Static and dynamic callback method binding
+13. CPU load / idle statistics for time critical applications
 
 Scheduling overhead: between `15` and `18` microseconds per scheduling pass (Arduino UNO rev 3 @ `16MHz` clock, single scheduler w/o prioritization) 
  
