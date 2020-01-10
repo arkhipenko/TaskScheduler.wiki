@@ -2,6 +2,10 @@
 ### Changelog:
 
 ---
+   * #### v3.1.1:
+     _2020-01-09:_
+     * Feature: added 4 cpu load monitoring methods for _TASK_TIMECRITICAL compilation option. Ability to define idle sleep threshold for ESP chips. Please see [example #24](https://github.com/arkhipenko/TaskScheduler/tree/testing/examples/Scheduler_example24_CPU_LOAD)
+
    * #### v3.1.0 (testing):
      _2020-01-07:_
      * Feature: added 4 cpu load monitoring methods for _TASK_TIMECRITICAL compilation option. Please see [example #24](https://github.com/arkhipenko/TaskScheduler/tree/testing/examples/Scheduler_example24_CPU_LOAD)
