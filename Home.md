@@ -6,7 +6,7 @@ This unsolicited help is greatly appreciated!
 ***
 ## Task Scheduler
 **Cooperative multitasking for Arduino microcontrollers**  
-**Version 3.0.2: 2018-11-14**  
+**Version 3.1.1: 2020-01-09**  
 
 **Documentation in PDF format is always available [here](https://github.com/arkhipenko/TaskScheduler/blob/master/extras/TaskScheduler.pdf).**
 
