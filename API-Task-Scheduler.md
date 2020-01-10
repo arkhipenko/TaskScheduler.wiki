@@ -19,6 +19,10 @@
 * [void setHighPriorityScheduler(Scheduler* aScheduler)](#void-sethighpriorityschedulerscheduler-ascheduler)
 * [static Scheduler& currentScheduler()](#static-scheduler-currentscheduler)
 #### [CPU LOAD MONITORING:](#cpu-load-monitoring-1)
+* [void cpuLoadReset()](#void-cpuloadreset)
+* [void getCpuLoadCycle()](#void-getcpuloadcycle)
+* [void getCpuLoadIdle()](#void-getcpuloadidle)
+* [void getCpuLoadTotal()](#void-getcpuloadtotal)
 #### [CONSTANTS](#constants-1)
 
 ---
