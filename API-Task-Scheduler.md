@@ -18,7 +18,7 @@
 #### [TASK PRIORITY:](#task-priority-1)
 * [void setHighPriorityScheduler(Scheduler* aScheduler)](#void-sethighpriorityschedulerscheduler-ascheduler)
 * [static Scheduler& currentScheduler()](#static-scheduler-currentscheduler)
-#### [CPU LOAD MONITORING:](#cpu-load-monitoring)
+#### [CPU LOAD MONITORING:](#cpu-load-monitoring-1)
 #### [CONSTANTS](#constants-1)
 
 ---
