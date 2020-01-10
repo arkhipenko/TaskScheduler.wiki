@@ -171,6 +171,18 @@ If library is compiled with `_TASK_PRIORITY` enabled, this method returns refere
   **NOTE: Please refer to examples 11 and 12 for illustration of Task Priority functionality**
 
 ---
+#### CPU LOAD MONITORING:
+CPU load monitoring methods are available only when the library is compiled with `_TASK_PRIORITY` option. It allows assessing how much CPU time is spent scheduling the tasks and how much time is spent in IDLE sleep mode. Compared to a total CPU time since the last reset of the statistics engine, you can assess how much processing power you still have available (or not) for your tasks. 
+
+* ##### void cpuLoadReset()
+```cpp
+void cpuLoadReset();
+```
+This method resets the CPU monitoring variables to their initial values and restarts CPU load monitoring. 
+**NOTE: ** All statistics are presented in microseconds using `micros()` method. Because `micros()` is `unsigned long`, it rolls over (resets to 0) approximately every 72 minutes. It is necessary to call `cpuLoadReset()` once every hour or so to reset statistics collection. Otherwise, after 72 minutes, the statistics will change drastically and will present incorrect information. 
+
+
+---
 * #### CONSTANTS
 **`TASK_SECOND`** (`1.000` millis or `1.000.000` micros) Task interval of 1 second  
 **`TASK_MINUTE`** (`60.000` millis or `60.000.000` micros) Task interval of 1 minute  
