@@ -194,7 +194,7 @@ This method returns a number of microseconds spent in _scheduling overhead_ sinc
 ```cpp
 void getCpuLoadIdle();
 ```
-This method returns a number of microseconds spent in _IDLE Sleep _ mode since the last reset of CPU load statistics. If IDLE sleep is not supported (i.e., esp8266 or esp32) then a number of microseconds in the delay method is used (delay while yielding to the WiFi stack processing). 
+This method returns a number of microseconds spent in _IDLE Sleep_ mode since the last reset of CPU load statistics. If IDLE sleep is not supported (i.e., esp8266 or esp32) then a number of microseconds in the delay method is used (delay while yielding to the WiFi stack processing). 
 
 * ##### void getCpuLoadTotal()
 ```cpp
