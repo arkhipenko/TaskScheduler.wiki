@@ -180,6 +180,10 @@ If library is compiled with `_TASK_PRIORITY` enabled, this method returns refere
 #### CPU LOAD MONITORING:
 CPU load monitoring methods are available only when the library is compiled with `_TASK_PRIORITY` option. It allows assessing how much CPU time is spent scheduling the tasks and how much time is spent in IDLE sleep mode. Compared to a total CPU time since the last reset of the statistics engine, you can assess how much processing power you still have available (or not) for your tasks. 
 
+Generally **CPU Load Total = CPU Load Cycle + CPU Load Idle + Other productive work**
+
+**Other productive work** includes time spent in call back methods and other OS related tasks (WiFi stack, Serial communications, etc.)
+
 * ##### void cpuLoadReset()
 ```cpp
 void cpuLoadReset();
