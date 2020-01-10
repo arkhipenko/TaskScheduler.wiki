@@ -161,7 +161,8 @@ If library is compiled with `_TASK_TIMECRITICAL` enabled, this method returns tr
 void setHighPriorityScheduler(Scheduler* aScheduler);
 ```
 If library is compiled with `_TASK_PRIORITY` enabled, this method associates current scheduler with a higher priority scheduler.     
-NOTE: Only one `execute()` method needs to be explicitly called in the main `loop()`. That is the execute method of base priority scheduler. All higher priority schedulers are called by the base priority scheduler.
+
+**NOTE: **Only one `execute()` method needs to be explicitly called in the main `loop()`. That is the execute method of base priority scheduler. All higher priority schedulers are called by the base priority scheduler.
 
 * ##### static Scheduler& currentScheduler()
 ```cpp
@@ -181,7 +182,7 @@ void cpuLoadReset();
 ```
 This method resets the CPU monitoring variables to their initial values and restarts CPU load monitoring. 
 
-**Please NOTE:**  All statistics are presented in microseconds using `micros()` method. Because `micros()` is `unsigned long`, it rolls over (resets to 0) approximately every 72 minutes. It is necessary to call `cpuLoadReset()` once every hour or so to reset statistics collection. Otherwise, after 72 minutes, the statistics will change drastically and will present incorrect information. 
+**NOTE:**  All statistics are presented in microseconds using `micros()` method. Because `micros()` is `unsigned long`, it rolls over (resets to 0) approximately every 72 minutes. It is necessary to call `cpuLoadReset()` once every hour or so to reset statistics collection. Otherwise, after 72 minutes, the statistics will change drastically and will present incorrect information. 
 
 * ##### void getCpuLoadCycle()
 ```cpp
@@ -189,7 +190,17 @@ void getCpuLoadCycle();
 ```
 This method returns a number of microseconds spent in _scheduling overhead_ since the last reset of CPU load statistics. This number does not include the runtime of the callback methods - just the time spent by a scheduler in preparation and post-processing of the task scheduling. 
 
+* ##### void getCpuLoadIdle()
+```cpp
+void getCpuLoadIdle();
+```
+This method returns a number of microseconds spent in _IDLE Sleep _ mode since the last reset of CPU load statistics. If IDLE sleep is not supported (i.e., esp8266 or esp32) then a number of microseconds in the delay method is used (delay while yielding to the WiFi stack processing). 
 
+* ##### void getCpuLoadTotal()
+```cpp
+void getCpuLoadTotal();
+```
+This method returns a total number of microseconds since the last reset of CPU load statistics. This number is important for detemination of relative time spent in idle vs. processing mode.  
 
 ---
 * #### CONSTANTS
