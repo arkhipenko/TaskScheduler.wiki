@@ -4,9 +4,9 @@
 ---
    * #### v3.1.2:
      _2020-01-17:_
-     * * bug fix: corrected external forward definitions for millis() and micros() per [Issue 84](https://github.com/arkhipenko/TaskScheduler/issues/84).
+     *bug fix: corrected external forward definitions for millis() and micros() per [Issue 84](https://github.com/arkhipenko/TaskScheduler/issues/84).
 
-      * #### v3.1.1:
+   * #### v3.1.1:
      _2020-01-09:_
      * Feature: added 4 cpu load monitoring methods for _TASK_TIMECRITICAL compilation option. Ability to define idle sleep threshold for ESP chips. Please see [example #24](https://github.com/arkhipenko/TaskScheduler/tree/testing/examples/Scheduler_example24_CPU_LOAD)
 
