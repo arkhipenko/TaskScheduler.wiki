@@ -1,3 +1,8 @@
+## January 17, 2020
+### Version 3.1.2 released into **master** branch. 
+Changes:
+* bug fix: corrected external forward definitions for millis() and micros().
+
 ## January 9, 2020
 ### Version 3.1.1 released into **master** branch. 
 
