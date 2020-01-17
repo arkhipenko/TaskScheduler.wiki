@@ -5,6 +5,7 @@ Changes:
 
 ## January 9, 2020
 ### Version 3.1.1 released into **master** branch. 
+Version 3.1.1 is a collection of updates from **testing** branch from version 3.0.0
 
 ## January 9, 2020
 ### Version 3.1.1 updated into **testing** branch. 
