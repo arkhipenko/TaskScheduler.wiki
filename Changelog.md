@@ -4,7 +4,7 @@
 ---
    * #### v3.1.2:
      _2020-01-17:_
-     *bug fix: corrected external forward definitions for millis() and micros() per [Issue 84](https://github.com/arkhipenko/TaskScheduler/issues/84).
+     * bug fix: corrected external forward definitions for millis() and micros() per [Issue 84](https://github.com/arkhipenko/TaskScheduler/issues/84).
 
    * #### v3.1.1:
      _2020-01-09:_
