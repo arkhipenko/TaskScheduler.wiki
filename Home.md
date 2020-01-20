@@ -35,7 +35,7 @@ Memory requirements: 46 bytes (plain vanilla), 57 bytes (IDLE sleep, WDT and LTS
 * ATtiny85  
 * ESP8266 (Node MCU v2.0)  
 * Teensy (tested on Teensy 3.5)
-* STN32F1 (tested on Mini USB STM32F103RCBT6 ARM Cortex-M3 leaflabs Leaf maple mini module F)
+* STM32F1 (tested on Mini USB STM32F103RCBT6 ARM Cortex-M3 leaflabs Leaf maple mini module F)
 ---
 ![TaskScheduler process diagram](https://github.com/arkhipenko/TaskScheduler/raw/master/extras/TaskScheduler_html.png)
 ---
