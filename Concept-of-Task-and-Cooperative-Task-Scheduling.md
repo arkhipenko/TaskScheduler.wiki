@@ -122,6 +122,11 @@ Control points provide a way to identify potential problem points within a task.
 …will compile TaskScheduler with support for overall Task timeout. Every task can set a timeout,
 which will deactivate it regardless of where in the execution cycle the task currently is. 
 
+```cpp
+#define _TASK_DEFINE_MILLIS
+```
+…will add forward definition of millis() and micros() methods for non-Arduino systems. 
+
 ### Task priority and cooperative multitasking
 
 Starting with `version 2.0.0` `TaskScheduler` supports task prioritization. Priority is associated with a **Scheduler**, not individual **Tasks**, hence the concept of priority layers. Tasks subsequently are assigned to schedulers corresponding to their desired priority. The lowest priority Scheduler is called **“base scheduler”** or **“base layer”**. Let’s call higher priority schedulers by their priority number, with larger number corresponding to higher priority of task execution.  
