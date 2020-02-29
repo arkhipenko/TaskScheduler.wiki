@@ -127,6 +127,11 @@ which will deactivate it regardless of where in the execution cycle the task cur
 ```
 …will add forward definition of millis() and micros() methods for non-Arduino systems. 
 
+```cpp
+#define _TASK_EXPOSE_CHAIN
+```
+…will expose Task chain information so tasks on the chain and their order could be accessed and evaluated. 
+
 ### Task priority and cooperative multitasking
 
 Starting with `version 2.0.0` `TaskScheduler` supports task prioritization. Priority is associated with a **Scheduler**, not individual **Tasks**, hence the concept of priority layers. Tasks subsequently are assigned to schedulers corresponding to their desired priority. The lowest priority Scheduler is called **“base scheduler”** or **“base layer”**. Let’s call higher priority schedulers by their priority number, with larger number corresponding to higher priority of task execution.  
