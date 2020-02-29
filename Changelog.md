@@ -2,6 +2,17 @@
 ### Changelog:
 
 ---
+   * #### v3.1.4:
+     _2020-02-22:_
+     * bug fix: bug: get rid of unnecessary compiler warnings
+     * feature: access to the task chain with _TASK_EXPOSE_CHAIN compile option
+
+   * #### v3.1.3:
+     _2020-01-30:_
+     * bug fix: _TASK_DEFINE_MILLIS to force forward definition of millis and micros. Not defined by default.
+     _2020-02-16:_
+     * bug fix: bug fix: add 'virtual' to the Task destructor definition.
+
    * #### v3.1.2:
      _2020-01-17:_
      * bug fix: corrected external forward definitions for millis() and micros() per [Issue 84](https://github.com/arkhipenko/TaskScheduler/issues/84).
