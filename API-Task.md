@@ -140,6 +140,18 @@ bool isLastIteration();
 ```
 For tasks with a *limited number of iterations only*, indicates whether current pass is the last iteration.  
 
+* ##### Task*  getPreviousTask()
+```cpp
+Task*  getPreviousTask();
+```
+If compiled with `_TASK_EXPOSE_CHAIN` option returns pointer to the Task previous to this one in the scheduler execution chain. 
+
+* ##### Task*  getNextTask()
+```cpp
+Task*  getNextTask();
+```
+If compiled with `_TASK_EXPOSE_CHAIN` option returns a pointer to the Task next after this one in the scheduler execution chain. This does not mean that the Task will be invoked next however, it only means that it will be evaluated for invocation next by the scheduler. 
+
 #### CONTROL:
 * ##### void enable()
 ```cpp
