@@ -2,7 +2,7 @@
 ### Version 3.1.4 released into **master** branch. 
 Changes:
 * bug fix: fixed compiler warnings about unused variables under certain compile options.
-* feature: `_TASK_EXPOSE_CHAIN` compile option giving access to task execution chain: `Task* Scheduler::getFirstTask()`, `Task* Scheduler::getLasLast()`, `Task* Task::getPreviousTask()`, and `Task* Task::getNextTask()`
+* feature: `_TASK_EXPOSE_CHAIN` compile option giving access to task execution chain: `Task* Scheduler::getFirstTask()`, `Task* Scheduler::getLastTask()`, `Task* Task::getPreviousTask()`, and `Task* Task::getNextTask()`
 
 ## January 17, 2020
 ### Version 3.1.2 released into **master** branch. 
