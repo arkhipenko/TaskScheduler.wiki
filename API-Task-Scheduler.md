@@ -101,13 +101,26 @@ void disableAll(bool aRecursive = true);
 `enables` and `disable`s (respectively) all tasks in the chain. Convenient if your need to `enable/disable` majority of the tasks (i.e. `disable` all and then `enable` one).   
 If support for layered task priority is `enabled`, supplying `aRecursive` parameter will `enable/disable` higher priority tasks as well (`true, default`), or tasks only on this priority layer (`false`). 
 
-* ##### Task& currentTask()
+* ##### Task* getCurrentTask()
 ```cpp
-Task& currentTask();
+Task* getCurrentTask();
 ```
-Returns reference to the task, currently executing via `execute()` loop **OR** for `OnEnable` and `OnDisable` methods, reference to the task being `enabled` or `disabled`.   
+Returns a pointer to the task, currently executing via `execute()` loop **OR** for `OnEnable` and `OnDisable` methods, reference to the task being `enabled` or `disabled`.   
 This distinction is important because one task can activate the other, and `OnEnable` should be referring to the task being enabled, not being executed.   
 Could be used by callback methods to identify which Task actually invoked this callback method.
+**NOTE:** The use of the previous form `Task& currentTask()` is deprecated (but still supported for backward compatibility)
+
+* ##### Task* getFirstTask()
+```cpp
+Task* getFirstTask();
+```
+Returns pointer to the first task in the execution chain of the current scheduler.
+
+* ##### Task* getLastTask()
+```cpp
+Task* getLastTask();
+```
+Returns pointer to the last task in the execution chain of the current scheduler.
 
 * ##### void* currentLts()
 ```cpp
