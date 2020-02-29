@@ -14,6 +14,8 @@
 * [unsigned long getRunCounter()](#unsigned-long-getruncounter)
 * [bool isFirstIteration()](#bool-isfirstiteration)
 * [bool isLastIteration()](#bool-islastiteration)
+* [Task* getPreviousTask()](#task--getprevioustask)
+* [Task* getNextTask()](#task--getnexttask)
 #### [CONTROL:](#control-1)
 * [void enable()](#void-enable)
 * [bool enableIfNot()](#bool-enableifnot)
