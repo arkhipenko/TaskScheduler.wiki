@@ -10,6 +10,7 @@
    * #### v3.1.3:
      _2020-01-30:_
      * bug fix: _TASK_DEFINE_MILLIS to force forward definition of millis and micros. Not defined by default.
+
      _2020-02-16:_
      * bug fix: bug fix: add 'virtual' to the Task destructor definition.
 
