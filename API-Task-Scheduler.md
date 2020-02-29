@@ -110,19 +110,20 @@ Task* getCurrentTask();
 Returns a pointer to the task, currently executing via `execute()` loop **OR** for `OnEnable` and `OnDisable` methods, reference to the task being `enabled` or `disabled`.   
 This distinction is important because one task can activate the other, and `OnEnable` should be referring to the task being enabled, not being executed.   
 Could be used by callback methods to identify which Task actually invoked this callback method.
-**NOTE:** The use of the previous form `Task& currentTask()` is deprecated (but still supported for backward compatibility)
+
+**Please NOTE:** The use of the previous form `Task& currentTask()` is deprecated (but still supported for backward compatibility)
 
 * ##### Task* getFirstTask()
 ```cpp
 Task* getFirstTask();
 ```
-Returns pointer to the first task in the execution chain of the current scheduler.
+If compiled with `_TASK_EXPOSE_CHAIN`option, returns pointer to the first task in the execution chain of the current scheduler.
 
 * ##### Task* getLastTask()
 ```cpp
 Task* getLastTask();
 ```
-Returns pointer to the last task in the execution chain of the current scheduler.
+If compiled with `_TASK_EXPOSE_CHAIN`option, returns pointer to the last task in the execution chain of the current scheduler.
 
 * ##### void* currentLts()
 ```cpp
