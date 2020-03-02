@@ -4,8 +4,7 @@ Big Thank you for **Doanh Văn Lương** (aka [tarzan115](https://github.com/tar
 
 ***
 ## Task Scheduler
-**Cooperative multitasking for Arduino microcontrollers**  
-**Version 3.1.1: 2020-01-09**  
+**Cooperative multitasking for Arduino microcontrollers**   
 
 ### OVERVIEW:
 A lightweight implementation of cooperative multitasking (task scheduling) supporting:  
