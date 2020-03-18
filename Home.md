@@ -2,7 +2,7 @@
 ***  
 Big Thank you for **Doanh Văn Lương** (aka [tarzan115](https://github.com/tarzan115)) for creating this wiki based on my documentation! (I always wanted to do it, and always did not find the time.)   
    
-And to **Uri Shaked** for creating [Wokwi](https://wokwi.com/)- an online Arduino learning platform and [TaskScheduler playground](https://wokwi.com/playground/task-scheduler).   
+And to **Uri Shaked** for creating [Wokwi](https://wokwi.com/) - an online Arduino learning platform and [TaskScheduler playground](https://wokwi.com/playground/task-scheduler).   
     
 Learn TaskScheduler by experimenting here: [Traffic Light with TaskScheduler](https://wokwi.com/u/task-scheduler/challenge-traffic-light)
 
