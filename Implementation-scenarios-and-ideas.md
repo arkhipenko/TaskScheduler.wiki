@@ -151,7 +151,7 @@ In case of interrupt-driven program flow, tasks could be scheduled to run once t
 ```cpp
 #include <DirectIO.h>
 #include <TaskScheduler.h>
-#include <PinChangeInt.h>
+#include <EnableInterrupt.h>
 
 #define  TRIGGERPIN 5
 #define  ECHOPIN    6
@@ -160,6 +160,10 @@ Output<TRIGGERPIN>  pTrigger;
 Input<ECHOPIN>      pEcho;
 
 Scheduler r;
+
+void measureCallback();
+void displayCallback();
+void pingCalcCallback();
 
 Task  tMeasure(TASK_SECOND, TASK_FOREVER, &measureCallback, &r, true);
 Task  tDisplay(TASK_SECOND, TASK_FOREVER, &displayCallback, &r, true);
@@ -191,15 +195,15 @@ void pingTrigger(unsigned long aTimeout)
     tPing.restartDelayed(); // timeout countdown starts now
 
     // will start the pulse clock on the rising edge of ECHO pin
-    PCintPort::attachInterrupt(ECHOPIN, &pingStartClock, RISING);
+    enableInterrupt(ECHOPIN, &pingStartClock, RISING);
 }
 
 // Start clock on the rising edge of the ultrasonic pulse
 void pingStartClock() 
 {
     pulseStart = micros();
-    PCintPort::detachInterrupt(ECHOPIN); // not sure this is necessary
-    PCintPort::attachInterrupt(ECHOPIN, &pingStopClock, FALLING);
+    disableInterrupt(ECHOPIN); // not sure this is necessary
+    enableInterrupt(ECHOPIN, &pingStopClock, FALLING);
     tPing.restartDelayed();
 } 
 
@@ -207,7 +211,7 @@ void pingStartClock()
 void pingStopClock() 
 {
     pulseStop = micros();
-    PcintPort::detachInterrupt(ECHOPIN);
+    disableInterrupt(ECHOPIN);
     pingDistance = pulseStop - pulseStart;
     pulseBusy = false;
     tPing.disable(); // disable timeout 
