@@ -282,6 +282,11 @@ Below is the implementation using `TaskScheduler`
 
 Scheduler ts;
 
+void WrapperCallback();
+bool BlinkOnEnable();
+void BlinkOnDisable();
+void LEDOff();
+
 Task tWrapper(30000, TASK_FOREVER, &WrapperCallback, &ts, true);
 Task tBlink(5000, TASK_ONCE, NULL, &ts, false, &BlinkOnEnable, &BlinkOnDisable);
 Task tLED(TASK_IMMEDIATE, TASK_FOREVER, NULL, &ts, false, NULL, &LEDOff);
