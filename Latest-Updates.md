@@ -1,4 +1,9 @@
 ## February 28, 2020
+## May 8, 2020
+### Version 3.1.5 pushed into **testing** branch. 
+Changes:
+* feature: light sleep for ESP32 chip.
+
 ### Version 3.1.4 released into **master** branch. 
 Changes:
 * bug fix: fixed compiler warnings about unused variables under certain compile options.
