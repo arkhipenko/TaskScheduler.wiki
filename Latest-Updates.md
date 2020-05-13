@@ -2,7 +2,7 @@
 ## May 12, 2020
 ### Version 3.1.6 pushed into **testing** branch. 
 Changes:
-* bug fix: bug fix: `deleteTask()` and `addTask()` should check task ownership first (Issue #97).
+* bug fix: `deleteTask()` and `addTask()` should check task ownership first (Issue #97).
 
 ## May 8, 2020
 ### Version 3.1.5 pushed into **testing** branch. 
