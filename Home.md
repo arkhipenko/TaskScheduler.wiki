@@ -8,6 +8,8 @@ And to **Uri Shaked** for creating [Wokwi](https://wokwi.com/) - an online Ardui
     
 Learn TaskScheduler by experimenting here: [Traffic Light with TaskScheduler](https://wokwi.com/u/task-scheduler/challenge-traffic-light)
 
+Check out other libraries: [Dictionary](https://github.com/arkhipenko/Dictionary), [EspBootstrap](https://github.com/arkhipenko/EspBootstrap), [AverageFilter](https://github.com/arkhipenko/AverageFilter), and [other](https://github.com/arkhipenko?tab=repositories). 
+
 ***
 ## Task Scheduler
 **Cooperative multitasking for Arduino microcontrollers**   
