@@ -1,4 +1,10 @@
 ## February 28, 2020
+## May 14, 2020
+### Version 3.1.6 pushed into **master** branch. 
+Changes:
+* bug fix: `deleteTask()` and `addTask()` should check task ownership first (Issue #97).
+* feature: light sleep for ESP32 chip.
+
 ## May 12, 2020
 ### Version 3.1.6 pushed into **testing** branch. 
 Changes:
