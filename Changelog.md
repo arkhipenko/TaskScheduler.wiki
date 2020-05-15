@@ -2,6 +2,11 @@
 ### Changelog:
 
 ---
+   * #### v3.1.6:
+     _2020-05-14:_
+     * bug fix: deleteTask and addTask should check task ownership first (Issue #97)
+     * feature: implemented light sleep for esp32
+
    * #### v3.1.4:
      _2020-02-22:_
      * bug fix: bug: get rid of unnecessary compiler warnings
