@@ -2,13 +2,13 @@
 ## May 14, 2020
 ### Version 3.1.6 pushed into **master** branch. 
 Changes:
-* bug fix: `deleteTask()` and `addTask()` should check task ownership first (Issue #97).
+* bug fix: `deleteTask()` and `addTask()` should check task ownership first (Issue [#97](https://github.com/arkhipenko/TaskScheduler/issues/97)).
 * feature: light sleep for ESP32 chip.
 
 ## May 12, 2020
 ### Version 3.1.6 pushed into **testing** branch. 
 Changes:
-* bug fix: `deleteTask()` and `addTask()` should check task ownership first (Issue #97).
+* bug fix: `deleteTask()` and `addTask()` should check task ownership first (Issue [#97](https://github.com/arkhipenko/TaskScheduler/issues/97)).
 
 ## May 8, 2020
 ### Version 3.1.5 pushed into **testing** branch. 
