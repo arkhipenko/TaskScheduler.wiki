@@ -165,7 +165,7 @@ Enables the task, and schedules it for immediate execution (without `delay`) at 
 **NOTE:** `enable()` invokes task’s `OnEnable` method (if not `NULL`) *immediately*, which can prepare task for execution. `OnEnable` must return a value of `true` for task to be enabled. If `OnEnable` returns `false`, task remains `disabled`.  `OnEnable` is invoked every time `enable` is called, regardless if task is already enabled or not. Alignment to current `millis()` is performed after `OnEnable` exits, so any changes to the interval inside `OnEnable` is taken into consideration.  
 `TaskScheduler` allows tasks to be added to a Scheduler and enabled at the time of creation. **Be very careful** with such tasks – the `OnEnable` method will be **executed immediately**, while certain objects (i.e., other Tasks, libraries) are not yet ready (e.g., `Wire.begin()` was not yet called), or hardware not yet activated (pins not set to `INPUT` or `OUTPUT`).  
 It is very much recommended to enable all tasks at the end of `setup()` method after all initializations are done.  
-If you require immediate execution of the already enabled task, use `forceNextIteratoin()` method instead of `enable()`: it achieves the result, but does not call `OnEnable` method.  
+If you require immediate execution of the already enabled task, use `forceNextIteration()` method instead of `enable()`: it achieves the result, but does not call `OnEnable` method.  
 
 **NOTE:** in the event `enable()` method is called inside the `OnEnable` callback method (thus basically creating an infinite loop), `TaskScheduler` will only call `OnEnable` once (thus protecting the Task against `OnEnable` infinite loop).  
 
