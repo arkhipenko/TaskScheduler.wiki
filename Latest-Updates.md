@@ -1,4 +1,8 @@
-## February 28, 2020
+## July 07, 2020
+### Version 3.1.7 pushed into **testing** branch. 
+Changes:
+* warning fix: unused parameter 'aRecursive' (Issue #99)
+
 ## May 14, 2020
 ### Version 3.1.6 pushed into **master** branch. 
 Changes:
@@ -15,6 +19,7 @@ Changes:
 Changes:
 * feature: light sleep for ESP32 chip.
 
+## February 28, 2020
 ### Version 3.1.4 released into **master** branch. 
 Changes:
 * bug fix: fixed compiler warnings about unused variables under certain compile options.
