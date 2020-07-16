@@ -13,12 +13,12 @@ A lightweight implementation of cooperative multitasking (task scheduling) suppo
 
 1.  Periodic task execution, with dynamic execution period in **milliseconds** (default) or **microseconds** (if explicitly enabled) – frequency of execution
 2.  Number of iterations (limited or infinite number of iterations)
-3.  Execution of tasks in predefined sequence
+3.  Execution of tasks in the predefined sequence
 4.  Dynamic change of task execution parameters (frequency, number of iterations, callback methods)
 5.  Power saving via entering IDLE sleep mode when tasks are not scheduled to run
 6.  Support for event-driven task invocation via Status Request object
 7.  Support for task IDs and Control Points for error handling and watchdog timer
-8.  Support for Local Task Storage pointer (allowing use of same callback code for multiple tasks)
+8.  Support for Local Task Storage pointer (allowing the use of same callback code for multiple tasks)
 9.  Support for layered task prioritization  
 10. Support for std::functions (ESP8266 only)
 11. Overall task timeout
@@ -43,11 +43,11 @@ For execution purposes **Tasks** are linked into execution **chains** , which ar
 
 **Starting with version 2.0.0 TaskScheduler supports task prioritization. Please refer to the specific chapter of this manual for details on layered prioritization.**
 
-Each task performs its function via a callback method. Scheduler calls Task's callback method periodically until task is disabled or runs out of iterations. In addition to "regular" callback method, two additional methods could be utilized for each task: a callback method invoked every time the task is enabled, and a callback method invoked once when the task is disabled. Those two special methods allow tasks to properly initiate themselves for execution, and clean-up after execution is over (E.g., setup pin modes on enable, and always bring pin level to LOW at the end).
+Each task performs its function via a callback method. Scheduler calls Task's callback method periodically until the task is disabled or runs out of iterations. In addition to "regular" callback method, two additional methods could be utilized for each task: a callback method invoked every time the task is enabled, and a callback method invoked once when the task is disabled. Those two special methods allow tasks to properly initiate themselves for execution, and clean-up after execution is over (E.g., setup pin modes on enable, and always bring pin level to LOW at the end).
 
-Tasks are responsible for supporting **cooperative**** multitasking** by being "good neighbors", i.e., running their callback methods quickly in a non-blocking way, and releasing control back to scheduler as soon as possible.
+Tasks are responsible for supporting **cooperative**** multitasking** by being "good neighbors", i.e., running their callback methods quickly in a non-blocking way, and releasing control back to the scheduler as soon as possible.
 
-**Scheduler** is executing Tasks' callback methods in the order the tasks were added to the chain, from first to last. Scheduler stops and exists after processing the chain once in order to allow other statements in the main code of **loop()** method to run.  This is referred to as a **"scheduling pass".**
+**Scheduler** is executing Tasks' callback methods in the order the tasks were added to the chain, from first to last. Scheduler stops and exits after processing the chain once in order to allow other statements in the main code of **loop()** method to run.  This is referred to as a **"scheduling pass".**
 
 (Normally, there is no need to have any other statements in the **loop** () method other than the Scheduler's **`execute`** () method).
 
@@ -55,17 +55,17 @@ Below is the flowchart of a Task lifecycle:
 ![Task lifecycle](https://github.com/arkhipenko/TaskScheduler/raw/master/extras/TaskScheduler_html.png)
 
 
-**TaskScheduler** library maybe compiled with different compilation controls enabled/disabled. This is a way to limit TaskScheduler functionality (and size) for specific purpose (sketch). This is achieved by defining specific **`#define`** parameters _before_ TaskScheduler.h header file. Specifically:
+**TaskScheduler** library may be compiled with different compilation controls enabled/disabled. This is a way to limit TaskScheduler functionality (and size) for a specific purpose (sketch). This is achieved by defining specific **`#define`** parameters _before_ TaskScheduler.h header file. Specifically:
 
-If compiled with `_TASK_SLEEP_ON_IDLE_RUN` enabled, the scheduler will place processor into IDLE sleep mode (for approximately 1 ms, as the timer interrupt will wake it up), after what is determined to be an "idle" pass. An Idle Pass is a pass through the task chain when no Tasks were scheduled to run their callback methods. This is done to avoid repetitive idle passes through the chain when no tasks need to be executed. If any of the tasks in the chain always requires immediate execution (aInterval = 0), then there will be no IDLE sleep between task's callback method execution.
+If compiled with `_TASK_SLEEP_ON_IDLE_RUN` enabled, the scheduler will place the processor into IDLE sleep mode (for approximately 1 ms, as the timer interrupt will wake it up), after what is determined to be an "idle" pass. An Idle Pass is a pass through the task chain when no Tasks were scheduled to run their callback methods. This is done to avoid repetitive idle passes through the chain when no tasks need to be executed. If any of the tasks in the chain always requires immediate execution (aInterval = 0), then there will be no IDLE sleep between the task's callback method execution.
 
-**NOTE:** Task Scheduler uses **``millis()``** (or **`micros()`**) to determine if tasks are ready to be invoked. Therefore, if you put your device to any "deep" sleep mode disabling timer interrupts, the **``millis()`/micros()`** count will be suspended, leading to effective suspension of scheduling. Upon wake up, active tasks need to be re-enabled, which will effectively reset their internal time scheduling variables to the new value of **``millis()`/micros().`** Time spent in deep sleep mode should be considered "frozen", i.e., if a task was scheduled to run in 1 second from now, and device was put to sleep for 5 minutes, upon wake up, the task will still be scheduled 1 second from the time of wake up. Executing **`enable()`** method on this tasks will make it run as soon as possible. This is a concern only for tasks which are required to run in a truly periodical manner (in absolute time terms).
+**NOTE:** Task Scheduler uses **``millis()``** (or **`micros()`**) to determine if tasks are ready to be invoked. Therefore, if you put your device to any "deep" sleep mode disabling timer interrupts, the **``millis()`/micros()`** count will be suspended, leading to an effective suspension of scheduling. Upon wake up, active tasks need to be re-enabled, which will effectively reset their internal time scheduling variables to the new value of **``millis()`/micros().`** Time spent in deep sleep mode should be considered "frozen", i.e., if a task was scheduled to run in 1 second from now, and the device was put to sleep for 5 minutes, upon wake up, the task will still be scheduled 1 second from the time of wake up. Executing **`enable()`** method on these tasks will make it run as soon as possible. This is a concern only for tasks that are required to run in a truly periodical manner (in absolute time terms).
 
 In addition to time-only (**``millis()`/micros()`** only)  invocation, tasks can be scheduled to wait on an event employing StatusRequest objects (more about Status Requests later).
 
-Consider a scenario when one task (t1) is performing a function which affects execution of many tasks (t2, t3). In this case the task t1 will "signal" completion of its function via Status Request object. Tasks t2 and t3 are "waiting" on the same Status Request object. As soon as status request completes, t2 and t3 are activated.
+Consider a scenario when one task (t1) is performing a function that affects the execution of many tasks (t2, t3). In this case, the task t1 will "signal" completion of its function via Status Request object. Tasks t2 and t3 are "waiting" on the same Status Request object. As soon as status request completes, t2 and t3 are activated.
 
-Alternative scenario is the ne task (t1) and waiting for the completion of a number of tasks (t2, t3). When done, t2 and t3 signal completion of their functions, t1 is invoked.
+An alternative scenario is the ne task (t1) and waiting for the completion of a number of tasks (t2, t3). When done, t2, and t3 signal completion of their functions, t1 is invoked.
 
 Please see the code examples at the end of this document, and included with the library package for details.
 
@@ -81,17 +81,17 @@ Parameters ( **`#define`**s) defining what functionality should or should not be
 ```
 ...will compile the library with microsecond scheduling resolution, instead of default millisecond resolution.
 
-All time parameters for execution interval, delay, etc. will be treated as **microseconds** , instead of milliseconds.
+All time-relevant parameters for execution interval, delay, etc. will be treated as **microseconds** , instead of milliseconds.
 
-**NOTE:** Sleep mode **`SLEEP_MODE_IDLE`** (see below) is automatically **`disabled`** for microsecond resolution. Time constants **`TASK_SECOND, TASK_MINUTE`** and **`TASK_HOUR`** are adjusted for microsecond duration.   
+**NOTE:** Sleep mode **`SLEEP_MODE_IDLE`** (see below) is automatically **`disabled`** for microsecond resolution. Time constants **`TASK_SECOND, TASK_MINUTE`**, and **`TASK_HOUR`** are adjusted for microsecond duration.   
 
 
 ```cpp
 #define _TASK_TIMECRITICAL
 ```
-...will compile the library with time critical tracking option enabled.
+...will compile the library with a time-critical tracking option enabled.
 
-Time critical option keeps track when current execution took place relative to when it was scheduled, and where next execution time of the task falls. Two methods provide this information.
+The time-critical option keeps track when the current execution took place relative to when it was scheduled, and where the next execution time of the task falls. Two methods provide this information.
 
 `Task::getStartDelay()` method: return number of milliseconds (or microseconds) between current system time (millis/micros) and point in time when the task was scheduled to start. A value of 0 (zero) indicates that task started right on time per schedule.
 
@@ -105,7 +105,7 @@ A positive value indicates that task is on schedule, and callback methods have e
 ```
 ...will compile the library with the **sleep** option enabled (AVR boards only).
 
-When enabled, scheduler will put the microcontroller into **`SLEEP_MODE_IDLE`** state if none of the tasks' callback methods were activated during execution pass. **IDLE** state is interrupted by timers once every 1 ms. Putting microcontroller to IDLE state helps conserve power.  Device in **`SLEEP_MODE_IDLE`** wakes up to all hardware and timer interrupts, so scheduling is kept current.
+When enabled, the scheduler will put the microcontroller into **`SLEEP_MODE_IDLE`** state if none of the tasks' callback methods were activated during execution pass. **IDLE** state is interrupted by timers once every 1 ms. Putting microcontroller to IDLE state helps conserve power.  A device in **`SLEEP_MODE_IDLE`** wakes up to all hardware and timer interrupts, so scheduling is kept current.
 
 **NOTE:** This compilation option is not available with the microsecond resolution option.
 
@@ -115,17 +115,17 @@ When enabled, scheduler will put the microcontroller into **`SLEEP_MODE_IDLE`** 
 ```
 …will compile TaskScheduler with support for StatusRequest object. Status Requests are objects allowing tasks to wait on an event, and signal event completion to each other.
 
-**NOTE:**  tas of version 2.2.1 each task has internal StatusRequest object, which triggered active at the moment Task is enabled, and triggered complete at the moment the task is disabled. These events could be used by other Tasks for event-driven execution
+**NOTE:**  tas of version 2.2.1 each task has an internal StatusRequest object, which triggered active at the moment Task is enabled, and triggered complete at the moment the task is disabled. These events could be used by other Tasks for event-driven execution
 
 
 ```cpp
 #define _TASK_WDT_IDS
 ```
-…will compile TaskScheduler with support for Task IDs and Control Points. Each task can be (and is by default) assigned an ID, which could be used to identify the task in case there is a problem with it. Furthermore within the task, Control Points could be defined to further help with pinpointing potential problem areas. For instance, the tasks which deal with external resources (sensors, serial communications, anything hardware dependent) can be blocked (or hung), by failed hardware. In this case, a watchdog timer could be employed to trap such a failed task, and identify which one (by task id) and where in the task (by a control point) the problem is likely located.
+…will compile TaskScheduler with support for Task IDs and Control Points. Each task can be (and is by default) assigned an ID, which could be used to identify the task in case there is a problem with it. Furthermore, within the task, Control Points could be defined to further help with pinpointing potential problem areas. For instance, the tasks which deal with external resources (sensors, serial communications, anything hardware dependent) can be blocked (or hung), by failed hardware. In this case, a watchdog timer could be employed to trap such a failed task, and identify which one (by task id) and where exactly within the task (by a control point) the problem is likely located.
 
-**NOTE:** by default, talk IDs are assigned sequentially (1, 2, 3, …) to the tasks as they are being created. Programmer can assign a specific task id. **Task ids are unsigned integers.**
+**NOTE:** by default, talk IDs are assigned sequentially (1, 2, 3, …) to the tasks as they are being created. The programmer can assign a specific task id. **Task ids are unsigned integers.**
 
-Control points provide a way to identify potential problem points within a task. Control points are **unsigned integers** as well. Please note that there is only one control point per task, and it is set to zero when the task's callback method is invoked (this is done to prevent "stray" control point from previous task(s) confusing the matters.
+Control points provide a way to identify potential problem points within a task. Control points are **unsigned integers** as well. Please note that there is only one control point per task, and it is set to zero when the task's callback method is invoked (this is done to prevent the "stray" control point from the previous task(s) confusing the matters.
 
 `Example #7` contains a test of task ID and control points functionality.
 
@@ -133,7 +133,7 @@ Control points provide a way to identify potential problem points within a task.
 ```cpp
 #define _TASK_LTS_POINTER
 ```
-…will compile TaskScheduler with support for Local Task Storage pointer (LTS). LTS is a generic (void\*) pointer which could be set to reference a variable or a structure specific to a particular task. A callback method can get access to specific variables by getting reference to a currently running task from the scheduler, and then casting (void\*) LTS pointer to the appropriate pointer type.
+…will compile TaskScheduler with support for Local Task Storage pointer (LTS). LTS is a generic (void\*) pointer that could be set to reference a variable or a structure specific to a particular task. A callback method can get access to specific variables by getting a reference to a currently running task from the scheduler, and then casting (void\*) LTS pointer to the appropriate pointer type.
 
 **NOTE:** above parameters are **DISABLED** by default, and need to be explicitly enabled by placing appropriate #define statements in front of the #include statement for the TaskScheduler header file.  
 
@@ -142,23 +142,23 @@ Control points provide a way to identify potential problem points within a task.
 ```cpp
 #define _TASK_PRIORITY
 ```
-…will compile TaskScheduler with support for layered task prioritization. Task prioritization is achieved by creating several schedulers, and organizing them in priority layers. Tasks are assigned to schedulers corresponding to their priority. Tasks assigned to the "higher" layers are evaluated for invocation more frequently, and are given priority in execution in case of the scheduling coincidence. More about layered prioritization in the API documentation and TaskScheduler examples.
+…will compile TaskScheduler with support for layered task prioritization. Task prioritization is achieved by creating several schedulers and organizing them in priority layers. Tasks are assigned to schedulers corresponding to their priority. Tasks assigned to the "higher" layers are evaluated for invocation more frequently and are given priority in execution in case of the scheduling coincidence. More about layered prioritization in the API documentation and TaskScheduler examples.
 
 
 
 
 ### TASK PRIORITY AND COOPERATIVE MULTITASKING:
-Starting with version 2.0.0 TaskScheduler supports task prioritization. Priority is associated with a **Scheduler** , not individual **Tasks** , hence the concept of priority layers. Tasks subsequently are assigned to schedulers corresponding to their desired priority. The lowest priority Scheduler is called " **base scheduler**" or " **base layer**". Let's call higher priority schedulers by their priority number, with larger number corresponding to higher priority of task execution.
+Starting with version 2.0.0 TaskScheduler supports task prioritization. Priority is associated with a **Scheduler** , not individual **Tasks** , hence the concept of priority layers. Tasks subsequently are assigned to schedulers corresponding to their desired priority. The lowest priority Scheduler is called " **base scheduler**" or " **base layer**". Let's call higher priority schedulers by their priority number, with a larger number corresponding to the higher priority of task execution.
 
-Task prioritization is achieved by executing the entire chain of tasks of the higher priority scheduler for every single step (task) of the lower priority chain. **Note** that actual callback method invocation depends on priority **and** the timing of task schedule. However, higher priority tasks are evaluated more frequently and are given priority in case of scheduling collision.
+Task prioritization is achieved by executing the entire chain of tasks of the higher priority scheduler for every single step (task) of the lower priority chain. **Note** that actual callback method invocation depends on priority **and** the timing of the task schedule. However, higher priority tasks are evaluated more frequently and are given priority in case of scheduling collision.
 
 
 
-For most tasks TaskScheduler **does not need** task priority functionality. Prioritization requires additional scheduling overhead, and should be used only for critical tasks.
+For most tasks, TaskScheduler **does not need** task priority functionality. Prioritization requires additional scheduling overhead and should be used only for critical tasks.
 
 A few points on that:
 
-1. Plain (non-layered) execution chain is simple and efficient. The main idea is to minimize scheduling overhead by Scheduler going through the chain. Each priority layer adds scheduling overhead to overall task chain execution. Let's review 3 scenarios:
+1. The plain (non-layered) execution chain is simple and efficient. The main idea is to minimize scheduling overhead by Scheduler going through the chain. Each priority layer adds scheduling overhead to overall task chain execution. Let's review 3 scenarios:
 
 **I. Flat chain of 7 tasks:**
 
@@ -228,7 +228,7 @@ Scheduling overhead of a 3 layer prioritization approach is 3 times higher than 
 
 
 
-2. `TaskScheduler` is **NOT** a pre-emptive multi-tasking library. Nor is it a Real-Time OS. There is no way to break execution of one task in favor of another. Therefore callback methods require careful programming for cooperative behavior.
+2. `TaskScheduler` is **NOT** a pre-emptive multitasking library. Nor is it a Real-Time OS. There is no way to break the execution of one task in favor of another. Therefore callback methods require careful programming for cooperative behavior.
 
 This has, however, significant benefits: you don't need to worry about concurrency inside the callback method, since only one callback method runs at a time, and could not be interrupted. All resources are yours for that period of time, no one can switch the value of variables (except interrupt functions of course...), etc. It is a stable and predictable environment, and it helps a lot with writing stable code.
 
@@ -275,7 +275,7 @@ What that means is:
 
 
 
-a) **DO NOT** use Arduino's   **`delay()`** function. It is blocking and will hold the entire chain. Instead break the callback method into two, switch the callback method of the task where delay is necessary and delay the task by that number of millis. You get your delay, and other tasks get a chance to run:
+a) **DO NOT** use Arduino's   **`delay()`** function. It is blocking and will hold the entire chain. Instead, break the callback method into two, switch the callback method of the task where a delay is necessary, and delay the task by that number of millis. You get your delay, and other tasks get a chance to run:
 
 
 
@@ -327,7 +327,7 @@ b) Same goes to **`pulseIn()`** function. If you have to use it, set the timeout
 
 
 
-c) Do don run long loops (`for` or `do/while`) in you callback methods. Make the main arduino loop be the loop driver for you:
+c) Do not run long loops (`for` or `do/while`) in your callback methods. Make the main Arduino loop be the loop driver for you:
 
 
 
@@ -401,7 +401,7 @@ or this:
 
                 **REMEMBER: you are already inside the loop - take advantage of it.**
 
-d) Break long running callback methods into several shorter ones, and pass control from one to the other via **`setCallback()`** method:
+d) Break long-running callback methods into several shorter ones, and pass control from one to the other via **`setCallback()`** method:
 
 
 ```cpp
@@ -437,9 +437,9 @@ d) Break long running callback methods into several shorter ones, and pass contr
 ```
 
 
-This will execute all parts of the callback function in three successive steps, scheduled immediately, but allowing other tasks in the chain to run. Notice that task is scheduled to run immediately, and 1 second period is achieved by delaying the task for 1000 millis at the last step.
+This will execute all parts of the callback function in three successive steps, scheduled immediately, but allowing other tasks in the chain to run. Notice that the task is scheduled to run immediately, and 1 second period is achieved by delaying the task for 1000 millis at the last step.
 
-Alternatively you could schedule the task to run every `1000 millis` and use `forceNextIteration()` method in steps 1 and 2 (but not 3!)
+Alternatively, you could schedule the task to run every `1000 millis` and use `forceNextIteration()` method in steps 1 and 2 (but not 3!)
 
 
 ```cpp
@@ -479,7 +479,7 @@ Alternatively you could schedule the task to run every `1000 millis` and use `fo
 
 
 
-e) Compile the library with **`_TASK_TIMECRITICAL`** enabled and check if your tasks are falling behind schedule. If they are - you need to optimize your code further (or maybe re-evaluate your schedule). If they are not - all is well and you don't need to do anything. E.g., I have a spider robot which needs to measure distance, control motors, and keep track of the angle via querying gyroscope and accelerometer every 10 ms. The idea was to flash onboard LED if any of the tasks fall behind. At 10 ms interval for the gyro the LED does not flash, which means none of the tasks are blocking the others from starting on time.
+e) Compile the library with **`_TASK_TIMECRITICAL`** enabled and check if your tasks are falling behind schedule. If they are - you need to optimize your code further (or maybe re-evaluate your schedule). If they are not - all is well and you don't need to do anything. E.g., I have a spider robot that needs to measure distance, control motors, and keep track of the angle via querying gyroscope and accelerometer every 10 ms. The idea was to flash onboard LED if any of the tasks fall behind. At 10 ms interval for the gyro the LED does not flash, which means none of the tasks are blocking the others from starting on time.
 
 
 
