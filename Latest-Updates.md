@@ -1,3 +1,8 @@
+## August 16, 2020
+### Version 3.2.0 pushed into **testing** branch. 
+Changes:
+* feature: scheduling options with priority for original schedule, original schedule without "catch-up", and interval (see Issue [#103](https://github.com/arkhipenko/TaskScheduler/issues/103)) for explanations.
+
 ## July 07, 2020
 ### Version 3.1.7 pushed into **testing** branch. 
 Changes:
