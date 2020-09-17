@@ -1,3 +1,14 @@
+## September 16, 2020
+### Commercial version 3.2.0 available from xs:code
+Changes:
+* update: starting from September 16, 2020, a separate commercial version of TaskScheduler is available from [xs:code](https://xscode.com/arkhipenko/TaskScheduler)
+
+## September 16, 2020
+### Version 3.2.0 pushed into **master** branch as a v3.2.0 release. 
+Changes:
+* feature: scheduling options with priority for original schedule, original schedule without "catch-up", and interval (see Issue [#103](https://github.com/arkhipenko/TaskScheduler/issues/103)) for explanations.
+* update: non-Avr power-saving features are now available with the premium license only via xs:code
+
 ## August 16, 2020
 ### Version 3.2.0 pushed into **testing** branch. 
 Changes:
