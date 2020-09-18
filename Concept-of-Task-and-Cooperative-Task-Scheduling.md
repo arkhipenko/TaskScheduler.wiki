@@ -132,6 +132,15 @@ which will deactivate it regardless of where in the execution cycle the task cur
 ```
 …will expose Task chain information so tasks on the chain and their order could be accessed and evaluated. 
 
+```cpp
+#define _TASK_SCHEDULING_OPTIONS
+```
+…will enable changing scheduling options per each task. Three scheduling options are supported:
+ * Schedule as a priority with catch-up - the scheduler will try to start a task as close to the original schedule as possible. Any missed invocations will be "caught up" to maintain accurate number of expected iterations.
+ * Schedule as a priority without catch-up - same as above, except all "missed" invocations will be ignored. The number of iterations per period of time will be different and overall runtime of the task is likely to increase. 
+ * Interval as a priority - the next invocation is scheduled from the point of previous one, not according to the original schedule. The overall runtime of the task is likely to increase. 
+
+
 ### Task priority and cooperative multitasking
 
 Starting with `version 2.0.0` `TaskScheduler` supports task prioritization. Priority is associated with a **Scheduler**, not individual **Tasks**, hence the concept of priority layers. Tasks subsequently are assigned to schedulers corresponding to their desired priority. The lowest priority Scheduler is called **“base scheduler”** or **“base layer”**. Let’s call higher priority schedulers by their priority number, with larger number corresponding to higher priority of task execution.  
