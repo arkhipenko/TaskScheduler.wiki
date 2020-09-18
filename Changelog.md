@@ -2,6 +2,11 @@
 ### Changelog:
 
 ---
+   * #### v3.2.0:
+     _2020-09-16:_
+     * feature: scheduling options with priority for original schedule, original schedule without "catch-up", and interval (see Issue #103) for explanations.
+     * update: non-Avr power-saving features are now available with the premium license only via [xs:code](https://xscode.com/arkhipenko/TaskScheduler)
+
    * #### v3.1.6:
      _2020-05-14:_
      * bug fix: deleteTask and addTask should check task ownership first (Issue #97)
