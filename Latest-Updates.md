@@ -1,3 +1,8 @@
+## October 04, 2020
+### Version 3.2.1 pushed into **testing** branch. 
+Changes:
+* feature: added method `abort()` to Task class - execution of the task stops without calling `OnDisable()` method. 
+
 ## September 16, 2020
 ### Commercial version 3.2.0 available from xs:code
 Changes:
