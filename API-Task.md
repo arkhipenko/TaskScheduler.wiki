@@ -7,6 +7,7 @@
 * [Task(void (*aCallback)(), Scheduler* aScheduler, bool (*aOnEnable)(), void (*aOnDisable)())](#taskvoid-acallback-scheduler-ascheduler-bool-aonenable-void-aondisable)
 #### [INFORMATION:](#information-1)
 * [bool isEnabled()](#bool-isenabled)
+* [bool canceled()](#bool-canceled)
 * [unsigned long getInterval()](#unsigned-long-getinterval)
 * [long getIterations()](#long-getiterations)
 * [long getStartDelay()](#long-getstartdelay)
