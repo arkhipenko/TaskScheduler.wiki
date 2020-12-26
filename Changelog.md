@@ -2,6 +2,12 @@
 ### Changelog:
 
 ---
+   * #### v3.2.2:
+     _2020-12-26:_
+     * feature: cancel() and abort() methods. 
+     * feature: enable(), restart() and waitFor() method varieities return **true** if task was actually enabled, and **false** otherwise. 
+     * various bug fixes.
+
    * #### v3.2.0:
      _2020-09-16:_
      * feature: scheduling options with priority for original schedule, original schedule without "catch-up", and interval (see Issue #103) for explanations.
