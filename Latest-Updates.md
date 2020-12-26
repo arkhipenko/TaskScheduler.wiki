@@ -2,9 +2,11 @@
 ### Version 3.2.2 pushed into **master** branch. 
 Changes:
 * feature: added method `cancel()` to Task class - execution of the task stops with setting a "canceled" flag.
+           
            NOTE: `onDisable()` is called after canceled flag is set.  
 * feature: added method `canceled()` - check if task was canceled during onDisable() or other subsequent processing.
 * feature: added method `abort()` to Task class - execution of the task stops with setting a "canceled" flag.
+          
            NOTE: `onDisable()` is **NOT** called by the `cancel()` method.
 
 ## December 17, 2020
