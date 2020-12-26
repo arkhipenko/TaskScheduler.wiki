@@ -44,8 +44,8 @@
 * [long untilTimeout()](#long-untiltimeout)
 * [bool timedOut()](#bool-timedout)
 #### [STATUS REQUEST METHODS:](#status-request-methods-1)
-* [void waitFor(StatusRequest* aStatusRequest, unsigned long aInterval = 0, long aIterations = 1)](#void-waitforstatusrequest-astatusrequest-unsigned-long-ainterval--0-long-aiterations--1)
-* [void waitForDelayed(StatusRequest* aStatusRequest, unsigned long aInterval = 0, long aIterations = 1)](#void-waitfordelayedstatusrequest-astatusrequest-unsigned-long-ainterval--0-long-aiterations--1)
+* [bool waitFor(StatusRequest* aStatusRequest, unsigned long aInterval = 0, long aIterations = 1)](#bool-waitforstatusrequest-astatusrequest-unsigned-long-ainterval--0-long-aiterations--1)
+* [bool waitForDelayed(StatusRequest* aStatusRequest, unsigned long aInterval = 0, long aIterations = 1)](#bool-waitfordelayedstatusrequest-astatusrequest-unsigned-long-ainterval--0-long-aiterations--1)
 * [StatusRequest* getStatusRequest()](#statusrequest-getstatusrequest)
 * [StatusRequest* getInternalStatusRequest()](#statusrequest-getinternalstatusrequest)
 #### [TASK ID, CONTROL POINTS METHODS:](#task-id-control-points-methods-1)
@@ -343,11 +343,11 @@ Returns `false` if a timeout has not occurred (either not yet, or the task deact
 
 
 #### STATUS REQUEST METHODS:
-* ##### void waitFor(StatusRequest* aStatusRequest, unsigned long aInterval = 0, long aIterations = 1)
-* ##### void waitForDelayed(StatusRequest* aStatusRequest, unsigned long aInterval = 0, long aIterations = 1)
+* ##### bool waitFor(StatusRequest* aStatusRequest, unsigned long aInterval = 0, long aIterations = 1)
+* ##### bool waitForDelayed(StatusRequest* aStatusRequest, unsigned long aInterval = 0, long aIterations = 1)
 ```cpp
-void waitFor(StatusRequest* aStatusRequest, unsigned long aInterval = 0, long aIterations = 1);
-void waitForDelayed(StatusRequest* aStatusRequest, unsigned long aInterval = 0, long aIterations = 1);
+bool waitFor(StatusRequest* aStatusRequest, unsigned long aInterval = 0, long aIterations = 1);
+bool waitForDelayed(StatusRequest* aStatusRequest, unsigned long aInterval = 0, long aIterations = 1);
 ```
 If compiled with support for Status Requests, these methods make task wait for the completion of `aStatusRequest` event. By default `waitFor()` sets tasks interval to `0` (zero) for immediate execution when event happens, and also sets the number of iterations to `1`. However, you can specify different interval and number of iterations.  
 By default `waitForDelayed()` sets tasks interval to a supplied value or (if omitted or zero) keeps the current interval, so delayed execution will take place when the event happens.  It also sets the number of iterations to `1` by default if not supplied.  
@@ -358,6 +358,8 @@ The sequence of events to use Status Request object is as follows:
 2. Activate status request object (calling its `setWaiting()` method)  
 3. Set up tasks to wait of the event completion  
 4. Signal completion of event(s)  
+
+Returns: **true** if task was enabled, **false** otherwise.
 
 * ##### StatusRequest* getStatusRequest()
 ```cpp
