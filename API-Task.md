@@ -21,11 +21,13 @@
 * [bool enableIfNot()](#bool-enableifnot)
 * [void delay()](#void-delay)
 * [void forceNextIteration()](#void-forcenextiteration)
-* [void enableDelayed()](#void-enabledelayed)
-* [void enableDelayed (unsigned long aDelay)](#void-enabledelayed-unsigned-long-adelay)
-* [void restart()](#void-restart)
-* [void restartDelayed (unsigned long aDelay)](#void-restartdelayed-unsigned-long-adelay)
+* [bool enableDelayed()](#bool-enabledelayed)
+* [bool enableDelayed (unsigned long aDelay)](#bool-enabledelayed-unsigned-long-adelay)
+* [bool restart()](#bool-restart)
+* [bool restartDelayed (unsigned long aDelay)](#bool-restartdelayed-unsigned-long-adelay)
 * [bool disable()](#bool-disable)
+* [void cancel()](#void-cancel)
+* [void abort()](#void-abort)
 * [void set(unsigned long aInterval, long aIterations, void (*aCallback)(), bool (*aOnEnable)(), void (*aOnDisable)())](#void-setunsigned-long-ainterval-long-aiterations-void-acallback--bool-aonenable--void-aondisable)
 * [void setInterval (unsigned long aInterval)](#void-setinterval-unsigned-long-ainterval)
 * [void setIterations (long aIterations)](#void-setiterations-long-aiterations)
@@ -96,12 +98,14 @@ If compiled with support for Status Request objects, this constructor creates a 
 
 #### INFORMATION
 * ##### bool isEnabled()
+* ##### bool canceled()
 * ##### unsigned long getInterval()
 * ##### long getIterations()
-The following 3 “getter” methods return task status (enabled/disabled), execution interval in milliseconds, number of remaining iterations.  
+The following 4 “getter” methods return task status (enabled/disabled), cancled flag (in case Task execution was canceled or aborted), execution interval in milliseconds, number of remaining iterations.  
 
 ```cpp
 bool isEnabled();
+bool canceled();
 unsigned long getInterval();
 long getIterations();
 ```
@@ -161,7 +165,7 @@ bool enable();
 ```
 Enables the task, and schedules it for immediate execution (without `delay`) at this or next scheduling pass depending on when the task was enabled. Scheduler will execute the next pass without any `delay` because there is a task that was enabled and requires execution.  
 
-Returns: **true** if task was enabled, and **false **otherwise
+Returns: **true** if task was enabled, and **false** otherwise
 
 **NOTE:** if task being enabled is not assigned to a scheduler and is not part of execution chain, then task **will not** be enabled.  
 
@@ -178,7 +182,12 @@ If you require immediate execution of the already enabled task, use `forceNextIt
 ```cpp
 bool enableIfNot();
 ```
-Enables the task only if it was previously disabled. Returns previous enable state: `true` if task was already enabled, and `false` if task was disabled. Since `enable()` schedules Task for execution immediately, this method provides a way to activate tasks and schedule them for immediate execution only if they are not active already.  
+Enables the task only if it was previously disabled. 
+
+Returns previous enable state: `true` if task was already enabled, and `false` if task was disabled. 
+
+Since `enable()` schedules Task for execution immediately, this method provides a way to activate tasks and schedule them for immediate execution only if they are not active already.
+
 **All NOTES** from the `enable()` method apply.
 
 * ##### void delay()
@@ -196,29 +205,37 @@ Schedules the task for execution during immediate next scheduling pass.
 The Task must be already *enabled* prior to this method.  
 **Note:** Task’s schedule is adjusted to run from this moment in time. For instance: if a task was running every 10 seconds: 10, 20, 30, .., calling `forceNextIteration` at 44th second of task execution will make subsequent schedule  look like: 44, 54, 64, 74,...  
 
-* ##### void enableDelayed()
+* ##### bool enableDelayed()
 ```cpp
-void enableDelayed();
+bool enableDelayed();
 ```
 Enables the task, and schedules it for execution after task's current scheduling interval (`aInterval`).  
 
-* ##### void enableDelayed (unsigned long aDelay)
+Returns: **true** if task was enabled, and **false** otherwise
+
+* ##### bool enableDelayed (unsigned long aDelay)
 ```cpp
-void enableDelayed (unsigned long aDelay);
+bool enableDelayed (unsigned long aDelay);
 ```
 Enables the task, and schedules it for execution after a specific delay (`aDelay`, which may be different from `aInterval`).  
 
-* ##### void restart()
+Returns: **true** if task was enabled, and **false** otherwise
+
+* ##### bool restart()
 ```cpp
-void restart();
+bool restart();
 ```
 For tasks with limited number of iterations only, `restart` method will re-enable the task, set the number of iterations back to last set value, and schedule task for execution as soon as possible.  
 
-* ##### void restartDelayed (unsigned long aDelay)
+Returns: **true** if task was enabled, and **false** otherwise
+
+* ##### bool restartDelayed (unsigned long aDelay)
 ```cpp
-void restartDelayed (unsigned long aDelay);
+bool restartDelayed (unsigned long aDelay);
 ```
 Same as `restart()` method, with the only difference being that Task is scheduled to run first iteration after a delay = `aDelay` milliseconds (or microseconds).  
+
+Returns: **true** if task was enabled, and **false** otherwise
 
 * ##### bool disable()
 ```cpp
@@ -229,6 +246,18 @@ Return previous enabled state: `true` if task was enabled prior to calling disab
 If not `NULL`, task’s `OnDisable` method is invoked immediately. `OnDisable` is invoked only if task was in enabled state.  Calling disable 3 times for instance will invoke `OnDisable` only once.  
 
 **NOTE:** internal `StatusRequest` object will signal completion of an event when Task is disabled (if `TaskScheduler` is compiled with support for `StatusRequests`). `StatusRequest` object is set complete **after** the call to `onDisable()` method of the Task (if defined). Consequently, the task which has to signal its completion to other Tasks could not restart itself. Do so will not ever set the internal `StatusRequest` object to a complete status, since the Task is never really disabled.  
+
+* ##### void cancel()
+```cpp
+void cancel();
+```
+Disables the task and sets `canceled` flag. Similarly to `disable()` method `cancel()` will call `OnDisable()` method (if provided), where the `canceled` flag could be examined and appropriate action taken. 
+
+* ##### void abort()
+```cpp
+void abort();
+```
+Similar to the `cancel()` - aborts task execution, however without calling `OnDisable()` method. The Task is just not scheduled for execution anymore. StatusRequest objects are not triggered. 
 
 * ##### void set(unsigned long aInterval, long aIterations, void (*aCallback)() , bool (*aOnEnable)() , void (*aOnDisable)())
 ```cpp
