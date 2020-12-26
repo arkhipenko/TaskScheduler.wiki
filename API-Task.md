@@ -160,6 +160,9 @@ If compiled with `_TASK_EXPOSE_CHAIN` option returns a pointer to the Task next 
 bool enable();
 ```
 Enables the task, and schedules it for immediate execution (without `delay`) at this or next scheduling pass depending on when the task was enabled. Scheduler will execute the next pass without any `delay` because there is a task that was enabled and requires execution.  
+
+Returns: **true** if task was enabled, and **false **otherwise
+
 **NOTE:** if task being enabled is not assigned to a scheduler and is not part of execution chain, then task **will not** be enabled.  
 
 **NOTE:** `enable()` invokes task’s `OnEnable` method (if not `NULL`) *immediately*, which can prepare task for execution. `OnEnable` must return a value of `true` for task to be enabled. If `OnEnable` returns `false`, task remains `disabled`.  `OnEnable` is invoked every time `enable` is called, regardless if task is already enabled or not. Alignment to current `millis()` is performed after `OnEnable` exits, so any changes to the interval inside `OnEnable` is taken into consideration.  
