@@ -40,8 +40,10 @@ Memory requirements: 46 bytes (plain vanilla), 57 bytes (IDLE sleep, WDT and LTS
 * Arduino Micro  
 * ATtiny85  
 * ESP8266 (Node MCU v2.0)  
+* ESP32 (various models)
 * Teensy (tested on Teensy 3.5)
 * STM32F1 (tested on Mini USB STM32F103RCBT6 ARM Cortex-M3 leaflabs Leaf maple mini module F)
+* MSP430 and MSP432 boards
 ---
 ![TaskScheduler process diagram](https://github.com/arkhipenko/TaskScheduler/raw/master/extras/TaskScheduler_html.png)
 ---
