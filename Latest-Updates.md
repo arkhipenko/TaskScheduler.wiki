@@ -1,3 +1,8 @@
+## May 13, 2021
+### Version 3.3.0 pushed into **testing** branch. 
+Changes:
+* feature: added `Timeout` methods for `StatusRequest` objects.
+
 ## December 26, 2020
 ### Version 3.2.2 pushed into **master** branch. 
 Changes:
