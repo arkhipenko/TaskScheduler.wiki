@@ -9,6 +9,10 @@
 * [bool completed()](#bool-completed)
 * [int getStatus()](#int-getstatus)
 * [int getCount()](#int-getcount)
+* [void setTimeout(unsigned long aTimeout)](#void-settimeoutunsigned-long-atimeout)
+* [unsigned long getTimeout()](#void-resettimeout)
+* [void resetTimeout()](#void-resettimeout)
+* [long untilTimeout()](#long-untiltimeout)
 
 
 ---
