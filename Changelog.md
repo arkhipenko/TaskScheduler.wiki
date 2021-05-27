@@ -2,6 +2,11 @@
 ### Changelog:
 
 ---
+   * #### v3.3.0:
+     _2021-05-27:_
+     * feature: timeout functionality extended to StatusRequest objects.
+     * various bug fixes.
+
    * #### v3.2.2:
      _2020-12-26:_
      * feature: cancel() and abort() methods. 
