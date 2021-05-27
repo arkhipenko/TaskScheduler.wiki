@@ -791,6 +791,8 @@ Default constructor.
 
 Takes no parameters. Creates Status Request object, which is assigned a status of "completed" on creation.
 
+#### CONTROL:
+
 ```cpp
 void setWaiting(unsigned int aCount = 1)
 ```
@@ -837,6 +839,31 @@ int getCount()
 ```
 Returns the count of events not yet completed. Typically by default a StatusRequest object only waits on 1 event. However, in the situations where a StatusRequest object is waiting on multiple events, a number of events **not yet completed** is returned by this method.
 
+#### TIMEOUT:
+
+* ##### `void setTimeout(unsigned long aTimeout)`
+```cpp
+void setTimeout(unsigned long aTimeout)
+```
+Sets the timeout for this StatusRequest object. When enabled the activated StatusRequest object with complete with the code `TASK_SR_TIMEOUT` if no other process calls its `signal()` or `signalComplete()` method. 
+
+* ##### `unsigned long getTimeout()`
+```cpp
+unsigned long getTimeout()
+```
+Returns the timeout interval for the current StatusRequest object. This is the full original interval, not the remaining time. 
+
+* ##### `void resetTimeout()`
+```cpp
+void resetTimeout()
+```
+Resets the current timeout counter to the original value. The timeout countdown starts from the beginning again. 
+
+* ##### `long untilTimeout()`
+```cpp
+long untilTimeout()
+```
+Returns the number of milliseconds (microseconds) until timeout. The value could be negative if the timeout has already occurred.  
 
 
 ### TASK SCHEDULER:
