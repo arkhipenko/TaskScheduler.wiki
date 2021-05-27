@@ -2,6 +2,7 @@
 ## STATUS REQUEST:
 #### CREATION:
 * [StatusRequest()](#statusrequest)
+#### CONTROL:
 * [void setWaiting(unsigned int aCount = 1)](#void-setwaitingunsigned-int-acount--1)
 * [bool signal(int aStatus)](#bool-signalint-astatus)
 * [bool signalComplete (int aStatus)](#bool-signalcomplete-int-astatus)
@@ -9,6 +10,7 @@
 * [bool completed()](#bool-completed)
 * [int getStatus()](#int-getstatus)
 * [int getCount()](#int-getcount)
+#### TIMEOUT:
 * [void setTimeout(unsigned long aTimeout)](#void-settimeoutunsigned-long-atimeout)
 * [unsigned long getTimeout()](#void-resettimeout)
 * [void resetTimeout()](#void-resettimeout)
