@@ -77,7 +77,7 @@ Returns the count of events not yet completed. Typically by default a StatusRequ
 ```cpp
 void setTimeout(unsigned long aTimeout)
 ```
-Sets the timeout for this StatusRequest object. When enabled the activated StatusRequest object with complete with the code `TASK_SR_TIMEOUT` if no other process calls its `signal()` or `signalComplete()` method. 
+Sets the timeout for this StatusRequest object. When enabled the activated StatusRequest object will complete with the code `TASK_SR_TIMEOUT` (-99) if no other process calls its `signal()` or `signalComplete()` method before the timeout occurs. 
 
 * ##### `unsigned long getTimeout()`
 ```cpp
