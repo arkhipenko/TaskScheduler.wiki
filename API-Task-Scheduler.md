@@ -17,6 +17,11 @@
 * [long timeUntilNextIteration (Task& aTask)](#long-timeuntilnextiteration-task-atask)
 * [bool execute()](#bool-execute)
 * [bool isOverrun()](#bool-isoverrun)
+#### [CONTROL:](#)
+* [void enable()](#)
+* [void disable()](#)
+* [void pause()](#)
+* [void resume()](#)
 #### [TASK PRIORITY:](#task-priority-1)
 * [void setHighPriorityScheduler(Scheduler* aScheduler)](#void-sethighpriorityschedulerscheduler-ascheduler)
 * [static Scheduler& currentScheduler()](#static-scheduler-currentscheduler)
@@ -173,6 +178,42 @@ Generally, base priority execute will perform the following steps:
 bool isOverrun();
 ```
 If library is compiled with `_TASK_TIMECRITICAL` enabled, this method returns true if currently invoked task has overrun its scheduled start time when it was invoked. Returns false if task has been invoked according to schedule.
+
+---
+#### CONTROL:
+* ##### void enable()
+```cpp
+void enable();
+```
+Starts scheduling (following the previous disable directive). 
+
+  ** NOTE: `enable`/`disable` completely stops scheduling of the tasks on this priority level and immediately returns from `execute` method without evaluating idle sleep conditions. 
+
+* ##### void disable()
+```cpp
+void disable();
+```
+Stops scheduling (following the previous enable directive). 
+
+  ** NOTE: `enable`/`disable` completely stops scheduling of the tasks on this priority level and immediately returns from `execute` method without evaluating idle sleep conditions. 
+
+  ** NOTE: Upon creation, a scheduler object is **enabled**. 
+
+* ##### void resume()
+```cpp
+void resume();
+```
+Resumes scheduling (following the previous pause directive). 
+
+  ** NOTE: `pause`/`resume` stop the execution of callback methods (and StatusRequest objects), but still evaluate sleep conditions and put microcontroller to sleep if this feature is enabled.
+
+* ##### void pause()
+```cpp
+void pause();
+```
+Pauses scheduling (following the previous resume directive). 
+
+  ** NOTE: `pause`/`resume` stop the execution of callback methods (and StatusRequest objects), but still evaluate sleep conditions and put microcontroller to sleep if this feature is enabled.
 
 ---
 #### TASK PRIORITY:
