@@ -1,8 +1,14 @@
+## September 24, 2021
+### Version 3.4.0 pushed into **master** branch. 
+Changes:
+* feature: added `enable`, `disable`, `pause` and `resume` methods to `Scheduler` object. `enable/disable` completely stops scheduling of the tasks on this priority level and immediately returns from `execute` method without evaluating idle sleep condition. `pause/resume` stop execution of callback methods (and StatusRequest objects), but still evaluates sleep conditions and puts microcontroller to sleep if this feature is enabled.
+* feature: added ability to provide `external_millis` and `external_micros` methods for alternative time calculations (in case native millis roll over too fast, or some other reason)
+
 ## July 27, 2021
 ### Version 3.4.0 pushed into **testing** branch. 
 Changes:
-* feature: added `enable`, `disable`, `pause` and `resume` methods to `Scheduler` object. `enable/disable` completely stops scheduling of the tasks on this priority level and immediately returns from `execute` method without evaluating idle sleep condition. `pause/resume` stop execution of callback methods (and StatusRequest objects), but still evaluates sleep conditions and puts microcontroller to sleep if this feature is enanbled.
-* feature: added ability to provide `external_millis` and `external_micros` methods for alternative time calcualtions (in case native millis roll over too fast, or some other reason)
+* feature: added `enable`, `disable`, `pause` and `resume` methods to `Scheduler` object. `enable/disable` completely stops scheduling of the tasks on this priority level and immediately returns from `execute` method without evaluating idle sleep condition. `pause/resume` stop execution of callback methods (and StatusRequest objects), but still evaluates sleep conditions and puts microcontroller to sleep if this feature is enabled.
+* feature: added ability to provide `external_millis` and `external_micros` methods for alternative time calculations (in case native millis roll over too fast, or some other reason)
 
 ## May 27, 2021
 ### Version 3.3.0 pushed into **master** branch. 
