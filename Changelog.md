@@ -2,6 +2,11 @@
 ### Changelog:
 
 ---
+   * #### v3.4.0:
+     _2021-09-24:_
+     * feature: `enable`, `disable`, `pause` and `resume` methods to `Scheduler` object.
+     * added ability to provide `external_millis` and `external_micros` methods for alternative time calculations
+
    * #### v3.3.0:
      _2021-05-27:_
      * feature: timeout functionality extended to StatusRequest objects.
