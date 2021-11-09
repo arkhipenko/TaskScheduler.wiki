@@ -1,3 +1,9 @@
+## November 8, 2021
+### Version 3.5.0 pushed into **testing** branch. 
+Changes:
+* feature: added `adjust` method to `Task` object. `adjust(int32_t delta)` moves the entire schedule forward (positive `delta`) or backward (negative `delta`) by that many milliseconds (microseconds). This is helpful if for some reason you need to adjust the "start" time of scheduling to align with RTC "zero" seconds (for instance) or postpone one task while the other task is running. 
+* feature: added example 27 demonstrating how to use TaskScheduler in PlatformIO projects. 
+
 ## September 24, 2021
 ### Version 3.4.0 pushed into **master** branch. 
 Changes:
