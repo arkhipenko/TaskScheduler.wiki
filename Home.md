@@ -29,6 +29,9 @@ A lightweight implementation of cooperative multitasking (task scheduling) suppo
 11. Support for overall task timeouts
 12. Static and dynamic callback method binding
 13. CPU load / idle statistics for time critical applications
+14. Scheduling options with priority for original schedule (with and without catchup) and interval
+15. Ability to pause/resume and enable/disable scheduling
+16. Thread-safe scheduling while running under preemptive scheduler (i. e., FreeRTOS)
 
 Scheduling overhead: between `15` and `18` microseconds per scheduling pass (Arduino UNO rev 3 @ `16MHz` clock, single scheduler w/o prioritization) 
  
