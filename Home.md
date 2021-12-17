@@ -38,16 +38,18 @@ Scheduling overhead: between `15` and `18` microseconds per scheduling pass (Ard
 Memory requirements: 46 bytes (plain vanilla), 57 bytes (IDLE sleep, WDT and LTS pointer support). Other options have similar memory footprints. 
 
 **TaskScheduler** was tested on the following platforms:  
-* Arduino Uno R3  
-* Arduino Nano  
-* Arduino Micro  
-* ATtiny85  
-* ESP8266 (Node MCU v2.0)  
-* ESP32 (various models)
+* Arduino Uno R3
+* Arduino Nano
+* Arduino Micro
+* ATtiny85
+* ESP8266 (Node MCU v2.0)
+* ESP32
 * Teensy (tested on Teensy 3.5)
-* STM32Fx (tested on Mini USB STM32F103RCBT6 ARM Cortex-M3 leaflabs Leaf maple mini module F)
+* nRF52 (tested on nRF52832)
+* STM32 (tested on Mini USB STM32F103RCBT6 ARM Cortex-M3 leaflabs Leaf maple mini module F)
 * MSP430 and MSP432 boards
-* nRF52 (tested on nRF52883)
+* Raspberry Pi (requires external `Arduino.h` and `millis()` implementation)
+
 ---
 ![TaskScheduler process diagram](https://github.com/arkhipenko/TaskScheduler/raw/master/extras/TaskScheduler_html.png)
 ---
