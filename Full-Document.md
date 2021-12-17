@@ -146,6 +146,78 @@ Control points provide a way to identify potential problem points within a task.
 
 
 
+```cpp
+#define _TASK_STD_FUNCTION
+```
+…will compile TaskScheduler with support for standard functions (esp8266, esp32 and some other frameworks support those).
+
+
+
+```cpp
+#define _TASK_DEBUG
+```
+…will compile TaskScheduler with all private and protected methods and variables exposed as public. Should not be used in production. 
+
+
+
+```cpp
+#define _TASK_INLINE
+```
+…will compile TaskScheduler with all methods declared `inline` letting compiler optimize
+
+
+
+```cpp
+#define _TASK_TIMEOUT
+```
+…will compile TaskScheduler with support for overall task timeouts. Any task can be set to time out after a certain period of time, and timeout could be reset (so timeout could be used as an individual Task's watchdog timer of sorts)
+
+
+
+```cpp
+#define _TASK_OO_CALLBACKS
+```
+…will compile TaskScheduler with support for dynamic binding. This is useful if you prefer to implement Tasks as classes derived from the `class Task`.
+An example of such an approach is here: [painlessMesh library](https://gitlab.com/painlessMesh/painlessMesh/-/wikis/home)
+
+
+
+```cpp
+#define _TASK_EXPOSE_CHAIN
+```
+…will compile TaskScheduler with support for access to scheduling chain methods and tasks on the chain. 
+
+
+
+```cpp
+#define _TASK_SCHEDULING_OPTIONS
+```
+…will compile TaskScheduler with support for different task scheduling options. By default, tasks are invoked to maintain the original schedule. For instance, if a task is scheduled to run every 10 seconds and starts at 9:00:00, the scheduler will try to invoke tasks as close to 9:00:10, 9:00:20 as possible regardless of when the previous task invocation actually happened. This means that the interval between task invocations could be less than10 seconds. This is a `TASK_SCHEDULE` option. For the same reason, the task may need to "catch up" to the original schedule if a task was delayed beyond one or a few invocation points, so you can see rapid-fire invocations until the task is "caught up" on the schedule. This is usually caused by blocking methods (e.g. `delay()`) or bad behaving long-running callback methods. `TASK_SCHEDULE` is a default scheduling option. 
+Another option is `TASK_SCHEDULE_NC` - which is similar in behavior to `TASK_SCHEDULE`, but without "catch up". In this scenario, a task is invoked at the next scheduled point, but the number of iterations may not be correct. For example, a task scheduled to run every 6 seconds should have 10 iterations in 1 minute. If such a task is blocked for 20 seconds, it will not be able to achieve all 10 iterations in 1 minute. 
+The last option, `TASK_INTERVAL`, schedules the next invocation with priority to a "period". For instance, a task scheduled for 9:00:00 with a 10-second interval that was actually invoked at 9:00:06 will be scheduled for the next invocation at 9:00:16.
+
+
+
+```cpp
+#define _TASK_DEFINE_MILLIS
+```
+…will force forward declaration of millis() and micros() "C" style.
+
+
+
+```cpp
+#define _TASK_EXTERNAL_TIME
+```
+…will force the use of external millis() and micros() methods as a source of clock. Developer needs to provide `_task_millis()` and `_task_micros()` methods
+
+
+
+```cpp
+#define _TASK_THREAD_SAFE
+```
+…will use an internal mutex to protect task scheduling methods from preemption and unexpected behavior. This is a recommended option for esp32 and/or other MCU's running TaskScheduler under preemptive scheduler like FreeRTOS. 
+
+
 
 ### TASK PRIORITY AND COOPERATIVE MULTITASKING:
 Starting with version 2.0.0 TaskScheduler supports task prioritization. Priority is associated with a **Scheduler** , not individual **Tasks** , hence the concept of priority layers. Tasks subsequently are assigned to schedulers corresponding to their desired priority. The lowest priority Scheduler is called " **base scheduler**" or " **base layer**". Let's call higher priority schedulers by their priority number, with a larger number corresponding to the higher priority of task execution.
