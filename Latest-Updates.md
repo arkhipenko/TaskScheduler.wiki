@@ -1,4 +1,9 @@
 ## December 17, 2021
+### Version 3.6.0 pushed into **main** branch. 
+Changes:
+* this push includes versions 3.5.0 and 3.6.0 (described below). 
+
+## December 17, 2021
 ### Version 3.6.0 pushed into **testing** branch. 
 Changes:
 * feature: added `_TASK_THREAD_SAFE` compile option for instances of TaskScheduler running under preemptive schedulers like FreeRTOS. Under certain conditions, task scheduling was adversely affected and led to unexpected results. Enabling `_TASK_THREAD_SAFE` compile option eliminates such occurrences. 
