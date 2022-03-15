@@ -77,8 +77,8 @@ Task(unsigned long aInterval, long aIterations, TaskCallback aCallback, Schedule
 ```
 Constructor with parameters.  
 Creates a task that is scheduled to run every <`aInterval`> milliseconds, <`aIterations`> times, executing <`aCallback`> method on every pass.  
-1. `aInterval` is in `milliseconds` (or `microseconds`) (`default = 0`)  
-2. `aIteration` in number of times, `-1` for indefinite execution (`default = -1`)  
+1. `aInterval` is in `milliseconds` (or `microseconds`) (`default = 0 or TASK_IMMEDIATE`)  
+2. `aIteration` in number of times, `-1` for indefinite execution (`default = 0`)  
 **Note:** Tasks remember the number of iteration set initially, and could be restarted. After the iterations are done, the internal iteration counter is `0`. If you need to perform a different set of iterations, you need to set the number of iterations explicitly.  
 **Note:** Tasks which performed all their iterations will be disabled during next scheduling run.   
 3. `aCallback` is a pointer to a void callback method without parameters (`default = NULL`)  
