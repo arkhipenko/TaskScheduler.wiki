@@ -1,3 +1,10 @@
+## June 28, 2022
+### Version 3.6.1 pushed into **testing** branch. 
+Changes:
+* bug fix: Internal Status Request object completes with TASK_SR_CANCEL status if the task was canceled.
+* bug fix: Internal Status Request object completes with TASK_SR_ABORT status if the task was aborted.
+* feature: Status Requests with TASK_SR_ABORT status also abort dependent tasks
+
 ## December 17, 2021
 ### Version 3.6.0 pushed into **main** branch. 
 Changes:
