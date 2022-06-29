@@ -4,9 +4,9 @@
 ---
    * #### v3.6.0:
      _2021-12-17:_
-    * feature: added `_TASK_THREAD_SAFE` compile option for instances of TaskScheduler running under preemptive schedulers like FreeRTOS. Under certain conditions, task scheduling was adversely affected and led to unexpected results. Enabling `_TASK_THREAD_SAFE` compile option eliminates such occurrences. 
-   * feature: added `adjust` method to `Task` object. `adjust(int32_t delta)` moves the entire schedule forward (positive `delta`) or backward (negative `delta`) by that many milliseconds (microseconds). This is helpful if for some reason you need to adjust the "start" time of scheduling to align with RTC "zero" seconds (for instance) or postpone one task while the other task is running. 
-   * feature: added example 27 demonstrating how to use TaskScheduler in PlatformIO projects. 
+     * feature: added `_TASK_THREAD_SAFE` compile option for instances of TaskScheduler running under preemptive schedulers like FreeRTOS. Under certain conditions, task scheduling was adversely affected and led to unexpected results. Enabling `_TASK_THREAD_SAFE` compile option eliminates such occurrences. 
+     * feature: added `adjust` method to `Task` object. `adjust(int32_t delta)` moves the entire schedule forward (positive `delta`) or backward (negative `delta`) by that many milliseconds (microseconds). This is helpful if for some reason you need to adjust the "start" time of scheduling to align with RTC "zero" seconds (for instance) or postpone one task while the other task is running. 
+     * feature: added example 27 demonstrating how to use TaskScheduler in PlatformIO projects. 
 
    * #### v3.4.0:
      _2021-09-24:_
