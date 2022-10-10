@@ -274,13 +274,14 @@ Allows dynamic control of task execution parameters in one method call.
 ```cpp
 void void setSelfDestruct(bool aSelfDestruct=true);
 ```
-Requests Task to be deleted after `disable()` method is invoked (if aSelfDestruct == true) or not to be deleted (if aSelfDestruct == false)
+If compiled with `_TASK_SELF_DESTRUCT` option, requests Task to be deleted after `disable()` method is invoked (if aSelfDestruct == true) or not to be deleted (if aSelfDestruct == false)
 
 * ##### bool getSelfDestruct()
 ```cpp
 void bool getSelfDestruct();
 ```
-Returns current state of the self-destruct request (true: self-destruct on `disable()`, false: keep task after `disable()`)
+If compiled with `_TASK_SELF_DESTRUCT` option, returns current state of the self-destruct request (true: self-destruct on `disable()`, false: keep task after `disable()`)
+
 **NOTE** Default behavior is not to delete task after `disable()` is invoked. 
 
 * ##### void setInterval (unsigned long aInterval)
