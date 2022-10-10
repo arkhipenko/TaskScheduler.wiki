@@ -2,7 +2,20 @@
 ### Changelog:
 
 ---
-   * #### v3.6.0:
+   * #### v3.7.0 (testing branch):
+     _2022-10-04:_
+     * feature: added ability for Task to "self-destruct" on disable. Useful for dynamic task management. Added updated example 19 for this functionality. Updated the Sketch Template. (Thanks, https://github.com/vortigont for the idea).
+
+    * #### v3.6.2 (testing branch):
+     _2022-10-04:_
+     * feature: added TScheduler.hpp and TSchedulerDeclarations.hpp - a workaround for conflicting declarations (e.g., nRF52840 using Adafruit Core) using namespace TS (credit: https://github.com/vortigont)
+
+    * #### v3.6.1 (testing branch):
+     _2022-06-28:_
+     * bug fix: Internal Status Request of the canceled and aborted tasks complete with respective error code 
+     * feature: TASK_SR_ABORT code causes Tasks waiting on this Status Request to be aborted as well
+
+    * #### v3.6.0:
      _2021-12-17:_
      * feature: added `_TASK_THREAD_SAFE` compile option for instances of TaskScheduler running under preemptive schedulers like FreeRTOS. Under certain conditions, task scheduling was adversely affected and led to unexpected results. Enabling `_TASK_THREAD_SAFE` compile option eliminates such occurrences. 
      * feature: added `adjust` method to `Task` object. `adjust(int32_t delta)` moves the entire schedule forward (positive `delta`) or backward (negative `delta`) by that many milliseconds (microseconds). This is helpful if for some reason you need to adjust the "start" time of scheduling to align with RTC "zero" seconds (for instance) or postpone one task while the other task is running. 
