@@ -2,15 +2,15 @@
 ### Changelog:
 
 ---
-    * #### v3.7.0 (testing branch):
+   * #### v3.7.0 (testing branch):
      _2022-10-04:_
      * feature: added ability for Task to "self-destruct" on disable. Useful for dynamic task management. Added updated example 19 for this functionality. Updated the Sketch Template. (Thanks, https://github.com/vortigont for the idea).
 
-    * #### v3.6.2 (testing branch):
+   * #### v3.6.2 (testing branch):
      _2022-10-04:_
      * feature: added TScheduler.hpp and TSchedulerDeclarations.hpp - a workaround for conflicting declarations (e.g., nRF52840 using Adafruit Core) using namespace TS (credit: https://github.com/vortigont)
 
-    * #### v3.6.1 (testing branch):
+   * #### v3.6.1 (testing branch):
      _2022-06-28:_
      * bug fix: Internal Status Request of the canceled and aborted tasks complete with respective error code 
      * feature: TASK_SR_ABORT code causes Tasks waiting on this Status Request to be aborted as well
