@@ -268,6 +268,19 @@ void set(unsigned long aInterval, long aIterations, void (*aCallback)() , bool (
 Allows dynamic control of task execution parameters in one method call.  
 **NOTE:** `OnEnable` and `OnDisable` parameters can be omitted. In that case they will be assigned to NULL and respective methods will no longer be called. Therefore it is advisable to use either all five parameters explicitly, or employ individual “setter” methods below instead.    
 
+* ##### void setSelfDestruct(bool aSelfDestruct=true)
+```cpp
+void void setSelfDestruct(bool aSelfDestruct=true);
+```
+Requests Task to be deleted after `disable()` method is invoked (if aSelfDestruct == true) or not to be deleted (if aSelfDestruct == false)
+
+* ##### bool getSelfDestruct()
+```cpp
+void bool getSelfDestruct();
+```
+Returns current state of the self-destruct request (true: self-destruct on `disable()`, false: keep task after `disable()`)
+**NOTE** Default behavior is not to delete task after `disable()` is invoked. 
+
 * ##### void setInterval (unsigned long aInterval)
 * ##### void setIterations (long aIterations)
 * ##### void setCallback (void (*aCallback)())
