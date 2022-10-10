@@ -2,7 +2,7 @@
 ### Changelog:
 
 ---
-   * #### v3.7.0 (testing branch):
+    * #### v3.7.0 (testing branch):
      _2022-10-04:_
      * feature: added ability for Task to "self-destruct" on disable. Useful for dynamic task management. Added updated example 19 for this functionality. Updated the Sketch Template. (Thanks, https://github.com/vortigont for the idea).
 
