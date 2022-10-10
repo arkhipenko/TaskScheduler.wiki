@@ -30,6 +30,8 @@
 * [void cancel()](#void-cancel)
 * [void abort()](#void-abort)
 * [void set(unsigned long aInterval, long aIterations, void (*aCallback)(), bool (*aOnEnable)(), void (*aOnDisable)())](#void-setunsigned-long-ainterval-long-aiterations-void-acallback--bool-aonenable--void-aondisable)
+* [void setSelfDestruct(bool aSelfDestruct=true)](#void-setselfdestructbool-aselfdestructtrue)
+* [bool getSelfDestruct()](#bool-getselfdestruct)
 * [void setInterval (unsigned long aInterval)](#void-setinterval-unsigned-long-ainterval)
 * [void setIterations (long aIterations)](#void-setiterations-long-aiterations)
 * [void setCallback (void (*aCallback)())](#void-setcallback-void-acallback)
