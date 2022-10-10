@@ -140,6 +140,11 @@ which will deactivate it regardless of where in the execution cycle the task cur
  * Schedule as a priority without catch-up - same as above, except all "missed" invocations will be ignored. The number of iterations per period of time will be different and overall runtime of the task is likely to increase. 
  * Interval as a priority - the next invocation is scheduled from the point of previous one, not according to the original schedule. The overall runtime of the task is likely to increase. 
 
+```cpp
+#define _TASK_SELF_DESTRUCT
+```
+…will enable optional deletion of a task upon `disable()` event. 
+
 
 ### Task priority and cooperative multitasking
 
