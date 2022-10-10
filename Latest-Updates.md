@@ -1,3 +1,14 @@
+## October 10, 2022
+### Version 3.7.0 pushed into **testing** branch. 
+Changes:
+* feature: added ability for Task to "self-destruct" on disable. Useful for dynamic task management. 
+* Added updated example 19 for this functionality. Updated the Sketch Template. (Thanks, https://github.com/vortigont for the idea).
+
+## October 4, 2022
+### Version 3.6.2 pushed into **testing** branch. 
+Changes:
+* feature: added TScheduler.hpp and TSchedulerDeclarations.hpp - a workaround for conflicting declarations (e.g., nRF52840 using Adafruit Core) using namespace TS (credit: https://github.com/vortigont)
+
 ## June 28, 2022
 ### Version 3.6.1 pushed into **testing** branch. 
 Changes:
