@@ -1,4 +1,7 @@
 ## October 10, 2022
+### Version 3.7.0 pushed into **main** branch. 
+
+## October 10, 2022
 ### Version 3.7.0 pushed into **testing** branch. 
 Changes:
 * feature: added ability for Task to "self-destruct" on disable. Useful for dynamic task management. 
