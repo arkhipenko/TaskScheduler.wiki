@@ -68,12 +68,12 @@ Default constructor.
 Takes no parameters and creates a task that needs to be scheduled to run explicitly. There is no callback method defined, and the number of iterations is set to zero by default, so no code execution will take place.  
 All tasks are created `disabled` by default.
 
-* ##### Task(unsigned long aInterval, long aIterations, void (*aCallback)(), Scheduler* aScheduler, bool aEnable, bool (*aOnEnable)(), void (*aOnDisable)())
-* ##### Task(unsigned long aInterval, long aIterations, TaskCallback aCallback, Scheduler* aScheduler, bool aEnable, TaskOnEnable aOnEnable, TaskOnDisable aOnDisable)
+* ##### Task(unsigned long aInterval, long aIterations, void (*aCallback)(), Scheduler* aScheduler, bool aEnable, bool (*aOnEnable)(), void (*aOnDisable)(), bool aSelfdestruct)
+* ##### Task(unsigned long aInterval, long aIterations, TaskCallback aCallback, Scheduler* aScheduler, bool aEnable, TaskOnEnable aOnEnable, TaskOnDisable aOnDisable, bool aSelfdestruct)
 ```cpp
-Task(unsigned long aInterval, long aIterations, void (*aCallback)(), Scheduler* aScheduler, bool aEnable, bool (*aOnEnable)(), void (*aOnDisable)());
+Task(unsigned long aInterval, long aIterations, void (*aCallback)(), Scheduler* aScheduler, bool aEnable, bool (*aOnEnable)(), void (*aOnDisable)(), bool aSelfdestruct);
 // OR
-Task(unsigned long aInterval, long aIterations, TaskCallback aCallback, Scheduler* aScheduler, bool aEnable, TaskOnEnable aOnEnable, TaskOnDisable aOnDisable);
+Task(unsigned long aInterval, long aIterations, TaskCallback aCallback, Scheduler* aScheduler, bool aEnable, TaskOnEnable aOnEnable, TaskOnDisable aOnDisable, bool aSelfdestruct);
 ```
 Constructor with parameters.  
 Creates a task that is scheduled to run every <`aInterval`> milliseconds, <`aIterations`> times, executing <`aCallback`> method on every pass.  
@@ -87,6 +87,7 @@ Creates a task that is scheduled to run every <`aInterval`> milliseconds, <`aIte
 6. `aOnEnable` is a pointer to a bool callback method without parameters, invoked when task is `enabled`. If `OnEnable` method returns `true`, task is `enabled`. If `OnEnable` method return `false`, task remains `disabled` (`default = NULL`)  
 7. `aOnDisable` is a pointer to a void callback method without parameters, invoked when task is `disabled` (`default = NULL`)  
 All tasks are created disabled by default (unless `aEnable = true`). You have to explicitly `enable` the task for execution.
+8. Enables/disables self-destruct on disable event. (`default = false`). Only if compiled with `_TASK_SELF_DESTRUCT` option. 
 
 **NOTE:** `OnEnable` callback method is called immediately when task is `enabled`, which could be well ahead of the scheduled execution time of the task. Please bear that in mind – other tasks, hardware, serial interface may not even be initialized yet. It is always advisable to explicitly `enable` tasks with `OnEnable` methods after all initialization methods completed (e.g., at the end of `setup()` method)   
 Enabled task is scheduled for execution as soon as the Scheduler's `execute()` methods gets control. In order to delay first run of the task, use `enableDelayed` or delay method (for enabled tasks) method.
