@@ -2,8 +2,8 @@
 ## TASKS
 #### [CREATION:](#creation-1)
 * [Task()](#task)
-* [Task(unsigned long aInterval, long aIterations, void (*aCallback)(), Scheduler* aScheduler, bool aEnable, bool (*aOnEnable)(), void (*aOnDisable)())](#taskunsigned-long-ainterval-long-aiterations-void-acallback-scheduler-ascheduler-bool-aenable-bool-aonenable-void-aondisable)
-* [Task(unsigned long aInterval, long aIterations, TaskCallback aCallback, Scheduler* aScheduler, bool aEnable, TaskOnEnable aOnEnable, TaskOnDisable aOnDisable)](#taskunsigned-long-ainterval-long-aiterations-taskcallback-acallback-scheduler-ascheduler-bool-aenable-taskonenable-aonenable-taskondisable-aondisable)
+* [Task(unsigned long aInterval, long aIterations, void (*aCallback)(), Scheduler* aScheduler, bool aEnable, bool (*aOnEnable)(), void (*aOnDisable)())](#taskunsigned-long-ainterval-long-aiterations-void-acallback-scheduler-ascheduler-bool-aenable-bool-aonenable-void-aondisable-bool-aselfdestruct)
+* [Task(unsigned long aInterval, long aIterations, TaskCallback aCallback, Scheduler* aScheduler, bool aEnable, TaskOnEnable aOnEnable, TaskOnDisable aOnDisable)](#taskunsigned-long-ainterval-long-aiterations-taskcallback-acallback-scheduler-ascheduler-bool-aenable-taskonenable-aonenable-taskondisable-aondisable-bool-aselfdestruct)
 * [Task(void (*aCallback)(), Scheduler* aScheduler, bool (*aOnEnable)(), void (*aOnDisable)())](#taskvoid-acallback-scheduler-ascheduler-bool-aonenable-void-aondisable)
 #### [INFORMATION:](#information-1)
 * [bool isEnabled()](#bool-isenabled)
