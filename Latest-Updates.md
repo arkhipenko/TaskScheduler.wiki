@@ -1,3 +1,11 @@
+## September 27, 2023
+### Version 3.8.2 pushed into **testing** branch. 
+Changes:
+* feature: added setIntervalNodelay() method to dynamically adjust current interval
+* bug: conditional compile options missing from *.hpp files (Adafruit support)
+* feature: _TASK_TICKLESS - support for tickless execution under FreeRTOS
+* feature: _TASK_DO_NOT_YIELD - ability to disable yield() in execute() method
+
 ## October 10, 2022
 ### Version 3.7.0 pushed into **main** branch. 
 
