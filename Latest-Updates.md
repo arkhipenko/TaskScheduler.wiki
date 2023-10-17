@@ -3,7 +3,7 @@
 Changes:
 * feature: `_TASK_TICKLESS` - different approach to support tickless execution under FreeRTOS (fully backwards compatible with 3.7.x). See [example 28](https://github.com/arkhipenko/TaskScheduler/tree/testing/examples/Scheduler_example28_Tickless)
 
-Tickless support could be enabled under PlatformIO using arduino and idf cores simultaneously
+Tickless support could be enabled under PlatformIO using arduino and espidf frameworks simultaneously
 
 
 ## September 27, 2023
