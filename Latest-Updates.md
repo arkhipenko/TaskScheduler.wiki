@@ -1,3 +1,9 @@
+## September 29, 2023
+### Version 3.8.3 pushed into **testing** branch. 
+Changes:
+* feature: _TASK_TICKLESS - different approach to support tickless execution under FreeRTOS (fully backwards compatible with 3.7.x). See [example 28](https://github.com/arkhipenko/TaskScheduler/tree/testing/examples/Scheduler_example28_Tickless)
+
+
 ## September 27, 2023
 ### Version 3.8.2 pushed into **testing** branch. 
 Changes:
