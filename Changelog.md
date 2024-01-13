@@ -2,27 +2,27 @@
 ### Changelog:
 
 ---
-   * #### v3.8.4:
+   * #### v3.8.4: (testing branch)
      _2024-01-13:_
      * bug: (git PR #180): the variables tStart and tFinish are required if sleep support is enabled, independent of `_TASK_TIMECRITICAL`. however, they were guarded by `_TASK_TIMECRITICAL` as well.
      * bug: (git PR #181): delete manually disable tasks with self-destruct flag
      * bug: (git PR #182): correct deletion of self-destruct 'current' task in `disableAll()`
 
-   * #### v3.8.3:
+   * #### v3.8.3: (testing branch)
      _2023-09-29:_
      * feature: `_TASK_TICKLESS` - change in approach for backwards compatibility
      * feature: added scheduler stats for total/active/invoked tasks per each pass
 
-   * #### v3.8.2:
+   * #### v3.8.2: (testing branch)
      _2023-09-27:_
      * feature: `_TASK_TICKLESS` - support for tickless execution under FreeRTOS
      * feature: `_TASK_DO_NOT_YIELD` - ability to disable yield() in execute() method
 
-   * #### v3.8.1:
+   * #### v3.8.1: (testing branch)
      _2023-05-11:_
      * bug: conditional compile options missing from *.hpp files (Adafruit support) 
 
-   * #### v3.8.0:
+   * #### v3.8.0: (testing branch)
      _2023-01-24:_
      * feature: added `setIntervalNodelay()` method to dynamically adjust current interval 
 
