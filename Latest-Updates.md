@@ -1,3 +1,11 @@
+## January 13, 2024
+### Version 3.8.4 pushed into **testing** branch. 
+Changes:
+* bug: (git PR #180): the variables tStart and tFinish are required if sleep support is enabled, independent of _TASK_TIMECRITICAL. however, they were guarded by _TASK_TIMECRITICAL as well.
+* bug: (git PR #181): delete manually disable tasks with self-destruct flag
+* bug: (git PR #182): correct deletion of self-destruct 'current' task in disableAll()
+
+
 ## September 29, 2023
 ### Version 3.8.3 pushed into **testing** branch. 
 Changes:
