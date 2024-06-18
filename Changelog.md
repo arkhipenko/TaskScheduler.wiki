@@ -2,6 +2,10 @@
 ### Changelog:
 
 ---
+   * #### v3.8.5: (testing branch)
+     _2024-06-17:_
+     * updated volatile compound statements after C++20 deprecated compound assignment on volatiles
+
    * #### v3.8.4: (testing branch)
      _2024-01-13:_
      * bug: (git PR #180): the variables tStart and tFinish are required if sleep support is enabled, independent of `_TASK_TIMECRITICAL`. however, they were guarded by `_TASK_TIMECRITICAL` as well.
