@@ -1,7 +1,8 @@
 ## June 17, 2024
-### Version 3.8.5 pushed into **testing** branch. 
+### Version 3.8.5 released 
 Changes:
 * updated volatile compound statements after C++20 deprecated compound assignment on volatiles
+* all updates from 3.7.0 to 3.8.5
 
 
 ## January 13, 2024
