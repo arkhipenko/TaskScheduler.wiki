@@ -2,9 +2,10 @@
 ### Changelog:
 
 ---
-   * #### v3.8.5: (testing branch)
+   * #### v3.8.5:
      _2024-06-17:_
      * updated volatile compound statements after C++20 deprecated compound assignment on volatiles
+     * v3.8.5 released
 
    * #### v3.8.4: (testing branch)
      _2024-01-13:_
