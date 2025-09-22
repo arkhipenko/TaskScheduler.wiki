@@ -2,6 +2,31 @@
 ### Changelog:
 
 ---
+   * #### v4.0.0:
+     _2025-09-21:_
+     * feature: added `setIntervalNodelay()` method to dynamically adjust current interval
+     * bug: conditional compile options missing from *.hpp files (Adafruit support)
+     * feature: `_TASK_TICKLESS` - support for tickless execution under FreeRTOS
+     * feature: `_TASK_DO_NOT_YIELD` - ability to disable yield() in execute() method
+     * feature: `_TASK_TICKLES`S - change in approach for backward compatibility
+     * feature: added scheduler stats for total/active/invoked tasks for each pass
+     * bug: (git PR #180): the variables tStart and tFinish are required if sleep support is enabled, independent of `_TASK_TIMECRITICAL`. However, they were guarded by `_TASK_TIMECRITICAL` as well
+     * bug: (git PR #181): delete manually disabled tasks with self-destruct flag
+     * bug: (git PR #182): correct deletion of self-destruct 'current' task in `disableAll()`
+     * updated volatile compound statements after C++20 deprecated compound assignment on volatiles
+     * `_TASK_ISR_SUPPORT` compile option (espressif chips only) - allow placing a few control methods into IRAM to be used in ISRs
+     * **MAJOR UPDATE for use in pre-emptive environments (FreeRTOS or Zephyr)**
+     * `_TASK_DEFINE_MILLIS` - deprecated
+     * `_TASK_EXTERNAL_TIME` - deprecated
+     * New `_TASK_NON_ARDUINO` - does not include "Arduino.h"
+     * New `_TASK_HEADER_AND_CPP` - enables compilation of `TaskScheduler.cpp` (non Arduino IDE use)
+     * Major rework of the `_TASK_THREAD_SAFE` approach.
+     * feature: allow `_TASK_STD_FUNCTION` for all platforms
+     * feature: allow `_TASK_DO_NOT_YIELD` for all platforms
+     * bug: incorrect behavior of the `StatusRequest` timeout functionality due toan  uninitialized timeout variable
+     * update: added Doxygen comments to all methods and variables
+     * update: added a number of compile and unit tests for CI/CD
+
    * #### v3.8.5:
      _2024-06-17:_
      * updated volatile compound statements after C++20 deprecated compound assignment on volatiles
