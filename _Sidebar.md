@@ -8,12 +8,6 @@
 # API Documentation
 ### [API Documentation](API-Documentation)
 
-### [API Task](API-Task)
-
-### [API Task Scheduler](API-Task-Scheduler)
-
-### [API Status Request](API-Status-Request)
-
 # Concepts and ideas
 ### [Implementation scenarios and ideas](Implementation-scenarios-and-ideas)
 
@@ -21,6 +15,4 @@
 
 ### [Creating TaskScheduler friendly libraries](Creating-TaskScheduler---friendly-libraries)
 
-# Full Document
-### [Full Document](Full-Document)
 
