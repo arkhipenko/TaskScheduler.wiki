@@ -23,7 +23,7 @@ A lightweight implementation of cooperative multitasking (task scheduling) suppo
 7. Support for task IDs and Control Points for error handling and watchdog timer  
 8. Support for Local Task Storage pointer (allowing use of same callback code for multiple tasks)  
 9. Support for layered task prioritization  
-10. Support for `std::functions` (`ESP8266` only)  
+10. Support for `std::functions`  
 11. Support for overall task timeouts
 12. Static and dynamic callback method binding
 13. CPU load / idle statistics for time critical applications
