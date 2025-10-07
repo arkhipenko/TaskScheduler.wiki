@@ -262,15 +262,6 @@ Queue Memory = TS_QUEUE_LEN × sizeof(_task_request_t)
 
 ## Debugging
 
-### Enable Logging
-
-When debugging thread safety issues:
-
-```cpp
-// Enable verbose logging
-#define LOG_LEVEL 6
-```
-
 ### Check Queue Status
 
 Monitor for:
