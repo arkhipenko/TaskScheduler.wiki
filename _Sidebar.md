@@ -15,4 +15,6 @@
 
 ### [Creating TaskScheduler friendly libraries](Creating-TaskScheduler---friendly-libraries)
 
+### [Using _TASK_THREAD_SAFE Compile Option](Using-_TASK_THREAD_SAFE-Compile-Option)
+
 
