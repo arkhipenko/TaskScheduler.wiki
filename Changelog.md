@@ -2,6 +2,15 @@
 ### Changelog:
 
 ---
+   * #### v4.0.2:
+     _2025-10-00:_
+      * added unit test for _TASK_THREAD_SAFE functionalit
+
+   * #### v4.0.1:
+     _2025-10-07:_
+      * bug: removed leftover iMutex variable
+      * added example30: _TASK_THREAD_SAFE
+
    * #### v4.0.0:
      _2025-09-21:_
      * feature: added `setIntervalNodelay()` method to dynamically adjust current interval
