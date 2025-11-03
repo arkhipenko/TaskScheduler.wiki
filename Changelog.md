@@ -4,7 +4,7 @@
 ---
    * #### v4.0.3:
      _2025-11-02:_
-      * bug: next execution time with _TASK_TICKLESS did not take task timeout into account
+      * bug: next execution time with `_TASK_TICKLESS` did not take task timeout into account
 
    * #### v4.0.2:
      _2025-10-00:_
