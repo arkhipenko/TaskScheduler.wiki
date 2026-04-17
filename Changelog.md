@@ -2,6 +2,25 @@
 ### Changelog:
 
 ---
+   * #### v4.0.6:
+     _2026-04-17:_
+      * bug fix: thread-safe `setSelfDestruct` request called wrong function (`setSchedulingOption` instead of `setSelfDestruct`)
+      * bug fix: NULL pointer dereference in `disable()` when `iScheduler` is NULL (triggered when a still-enabled task is removed via `deleteTask` then destroyed)
+      * bug fix: dangling pointer in `disableAll()` and `enableAll()` -- applied the same `iNextExecute` pattern used in `execute()` to protect against callbacks that destroy the next task in the chain
+      * bug fix: missing NULL check on `iStatusRequest` in `execute()` status request handling -- could crash if waiting flag was set but no `StatusRequest` assigned
+      * added NULL safety to `currentLts()` and `isOverrun()` public API methods
+      * initialized `iActiveTasks`/`iTotalTasks`/`iInvokedTasks` in `Scheduler::init()`
+      * clarified assignment-in-condition in `StatusRequest::signal()`
+      * added documentation comments for known limitations: thread-safe request pointer lifetime, `millis()` rollover in tickless mode, signed overflow in overrun calculations, `execute()` re-entrancy, pointer truncation on >32-bit targets
+
+   * #### v4.0.5:
+     _2026-04-16:_
+      * bug fix: use-after-free in `Scheduler::execute()` when a callback destroys the next task in the chain (e.g. painlessMesh `BufferedConnection` teardown). Promoted `nextTask` to scheduler member `iNextExecute` so `deleteTask()` can advance it before the memory is freed.
+
+   * #### v4.0.4:
+     _2025-11-15:_
+      * bug: set callbacks should not be available for `_TASK_OO_CALLBACKS` mode
+
    * #### v4.0.3:
      _2025-11-02:_
       * bug: next execution time with `_TASK_TICKLESS` did not take task timeout into account
