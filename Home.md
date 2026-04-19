@@ -64,7 +64,7 @@ Check the changes [here](https://github.com/arkhipenko/TaskScheduler/wiki/Change
    * [Compile parameters.](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling#compile-parameters-1)
    * [Task priority and cooperative multitasking.](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling#task-priority-and-cooperative-multitasking-1)  
 
-2. [**API documentation**](https://arkhipenko.github.io/ts)
+2. **API documentation** - [wiki reference](https://github.com/arkhipenko/TaskScheduler/wiki/API-Documentation) (the canonical source) or [Doxygen-generated reference](https://arkhipenko.github.io/ts) (parallel auto-generated view)
 3. [**Implementation scenarios and ideas**](https://github.com/arkhipenko/TaskScheduler/wiki/Implementation-scenarios-and-ideas)  
    [1. Event driven programming](https://github.com/arkhipenko/TaskScheduler/wiki/Implementation-scenarios-and-ideas/#1-event-driven-programming)  
    [2. **"Native"** support for finite state machine](https://github.com/arkhipenko/TaskScheduler/wiki/Implementation-scenarios-and-ideas/#2-native-support-for-finite-state-machine)  

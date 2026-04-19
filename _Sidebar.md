@@ -4,7 +4,10 @@
 ### [Changelog](Changelog)
 
 # API Documentation
-### [API Documentation](API-Documentation)
+### [API Documentation (index)](API-Documentation)
+### [Task API](API-Task)
+### [Scheduler API](API-Task-Scheduler)
+### [StatusRequest API](API-Status-Request)
 
 # Concepts and ideas
 ### [Implementation scenarios and ideas](Implementation-scenarios-and-ideas)

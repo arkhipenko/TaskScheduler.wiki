@@ -550,8 +550,8 @@ Obtain reference to specific `sensor_data` structure inside the common callback 
 ```cpp
 void Measure() 
 {
-    Task& T = ts.currentTask();
-    Sensor_data& V = *((sensor_data*) T.getLtsPointer()); 
+    Task* T = ts.getCurrentTask();
+    Sensor_data& V = *((sensor_data*) T->getLtsPointer()); 
     // For t1, V will be pointing at s1
     // For t2, V will be pointing at s2
 
