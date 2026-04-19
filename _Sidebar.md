@@ -1,8 +1,6 @@
 # Overview
 ### [Home](Home)
 
-### [Latest Updates](Latest-Updates)
-
 ### [Changelog](Changelog)
 
 # API Documentation
