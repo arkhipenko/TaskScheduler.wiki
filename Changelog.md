@@ -1,7 +1,10 @@
 # TaskScheduler
 ### Changelog:
+   * #### v4.0.7:
+     _2026-04-17:_
+      * feature: deprecated `currentTask()` now returns a safe sentinel instead of crashing when called outside a task callback (`iCurrent == NULL`)
+      * feature: added `getChainLength()` method to Scheduler -- returns the number of tasks in the chain at any time, without requiring an `execute()` pass. Maintained via O(1) counter in `addTask`/`deleteTask`.
 
----
    * #### v4.0.6:
      _2026-04-17:_
       * bug fix: thread-safe `setSelfDestruct` request called wrong function (`setSchedulingOption` instead of `setSelfDestruct`)
