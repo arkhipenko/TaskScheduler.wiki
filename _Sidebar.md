@@ -8,6 +8,7 @@
 ### [Task API](API-Task)
 ### [Scheduler API](API-Task-Scheduler)
 ### [StatusRequest API](API-Status-Request)
+### [Doxygen reference](https://arkhipenko.github.io/ts)
 
 # Concepts and ideas
 ### [Implementation scenarios and ideas](Implementation-scenarios-and-ideas)
