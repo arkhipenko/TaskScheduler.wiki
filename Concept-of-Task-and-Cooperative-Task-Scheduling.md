@@ -83,7 +83,7 @@ When enabled, scheduler will put the microcontroller into **`SLEEP_MODE_IDLE`** 
 #define _TASK_STATUS_REQUEST
 ```
 …will compile `TaskScheduler` with support for `StatusRequest` object. Status Requests are objects allowing tasks to wait on an event, and signal event completion to each other.  
-**NOTE:** task of version 2.2.1 each task has internal `StatusRequest` object, which triggered active at the moment Task is enabled, and triggered complete at the moment the task is disabled. These events could be used by other Tasks for event-driven execution  
+**NOTE:** starting with version 2.2.1, each task has an internal `StatusRequest` object, which is triggered "active" at the moment the Task is enabled, and triggered "complete" at the moment the task is disabled. These events could be used by other Tasks for event-driven execution.  
 
 ```cpp
 #define _TASK_WDT_IDS
@@ -109,7 +109,7 @@ Control points provide a way to identify potential problem points within a task.
 ```cpp 
 #define _TASK_STD_FUNCTION
 ```
-…will compile `TaskScheduler` with support for `std::functions`. This is available for **ESP8266 only**, since standard Arduino toolchain does not include necessary support for `std::functions`. More on `std::functions` here: http://en.cppreference.com/w/cpp/utility/functional/function  
+…will compile `TaskScheduler` with support for `std::function`. Starting with version 4.0.0 this option is available on **all platforms** (previously it was restricted to ESP8266/ESP32). It allows the use of lambda captures and bound member functions as task callbacks. More on `std::function` here: http://en.cppreference.com/w/cpp/utility/functional/function  
 
 ```cpp
 #define _TASK_DEBUG
@@ -125,7 +125,48 @@ which will deactivate it regardless of where in the execution cycle the task cur
 ```cpp
 #define _TASK_DEFINE_MILLIS
 ```
-…will add forward definition of millis() and micros() methods for non-Arduino systems. 
+…will add forward definition of millis() and micros() methods for non-Arduino systems.   
+**DEPRECATED in v4.0.0.** Use `_TASK_NON_ARDUINO` instead (see below). Retained only for backward compatibility.
+
+```cpp
+#define _TASK_INLINE
+```
+…will declare every Task/Scheduler method as `inline`. Useful when the header file is included in more than one translation unit (multi-tab sketches, shared helper headers).
+
+```cpp
+#define _TASK_OO_CALLBACKS
+```
+…will compile `TaskScheduler` in object-oriented callback mode. Instead of assigning C-style function pointers, you subclass `Task` and override virtual `Callback()`, `OnEnable()` and `OnDisable()` methods. See example 21 for details. Note that the plain `setCallback()`/`setOnEnable()`/`setOnDisable()` setters are NOT available in this mode.
+
+```cpp
+#define _TASK_TICKLESS
+```
+…will compile `TaskScheduler` with tickless execution support, intended for FreeRTOS (or similar) environments. After `execute()`, the scheduler exposes `getNextRun()` - the absolute time of the next scheduled task - so the calling thread can request an RTOS sleep of the exact remaining duration instead of busy-looping. See example 28.
+
+```cpp
+#define _TASK_DO_NOT_YIELD
+```
+…will disable the internal call to `yield()` inside the scheduler's `execute()` loop. Previously restricted to a few platforms, from v4.0.0 this option is available everywhere. Useful when you need full control over cooperative handoff (for instance, when `yield()` is provided by an RTOS and you want it called explicitly by your own code).
+
+```cpp
+#define _TASK_ISR_SUPPORT
+```
+…will place a few Task control methods into IRAM on **espressif chips (ESP8266 / ESP32)** so they can be safely called from interrupt service routines. Combine with `_TASK_THREAD_SAFE` to queue requests from an ISR for later processing by the scheduler.
+
+```cpp
+#define _TASK_THREAD_SAFE
+```
+…will compile `TaskScheduler` with a request-queue front-end for use under preemptive schedulers (FreeRTOS, Zephyr, or multi-core systems). Direct Task/Scheduler method calls should only happen from the thread running `execute()`; cross-thread calls (and ISR calls if `_TASK_ISR_SUPPORT` is enabled) go through `Scheduler::requestAction()`. Introduced in v3.6.0 and significantly reworked in v4.0.0. See [Using `_TASK_THREAD_SAFE` Compile Option](https://github.com/arkhipenko/TaskScheduler/wiki/Using-_TASK_THREAD_SAFE-Compile-Option) for the full contract and a FreeRTOS example.
+
+```cpp
+#define _TASK_NON_ARDUINO
+```
+…will compile `TaskScheduler` without `Arduino.h`. You must supply `_task_millis()`, `_task_micros()` and `_task_yield()` (and `_task_delay()` if `_TASK_SLEEP_ON_IDLE_RUN` is also enabled) yourself. Introduced in v4.0.0; supersedes the deprecated `_TASK_DEFINE_MILLIS` / `_TASK_EXTERNAL_TIME`.
+
+```cpp
+#define _TASK_HEADER_AND_CPP
+```
+…will split the implementation so that `TaskScheduler.cpp` is compiled as a separate translation unit rather than being fully inlined from the header. Use this when building outside the Arduino IDE (PlatformIO, CMake, bare Makefile) and you do NOT want the whole library pulled into every compilation unit. Introduced in v4.0.0.
 
 ```cpp
 #define _TASK_EXPOSE_CHAIN

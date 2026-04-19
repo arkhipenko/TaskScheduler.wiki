@@ -29,7 +29,11 @@ A lightweight implementation of cooperative multitasking (task scheduling) suppo
 13. CPU load / idle statistics for time critical applications
 14. Scheduling options with priority for original schedule (with and without catchup) and interval
 15. Ability to pause/resume and enable/disable scheduling
-16. Thread-safe scheduling while running under preemptive scheduler (i. e., FreeRTOS)
+16. Thread-safe scheduling while running under preemptive scheduler (i. e., FreeRTOS or Zephyr) via `_TASK_THREAD_SAFE` request queue
+17. Tickless execution under FreeRTOS (`_TASK_TICKLESS`) - scheduler reports the next wake time so the RTOS can sleep until then
+18. Optional placement of a few control methods in IRAM so they can be called from ISRs on espressif chips (`_TASK_ISR_SUPPORT`)
+19. Non-Arduino builds (`_TASK_NON_ARDUINO`) and separate `.cpp` compilation (`_TASK_HEADER_AND_CPP`) for use outside the Arduino IDE
+20. Per-pass scheduler statistics: total/active/invoked task counts, plus O(1) chain length
 
 Scheduling overhead: between `15` and `18` microseconds per scheduling pass (Arduino UNO rev 3 @ `16MHz` clock, single scheduler w/o prioritization) 
  

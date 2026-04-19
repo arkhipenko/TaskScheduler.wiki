@@ -17,6 +17,15 @@
 * [long timeUntilNextIteration (Task& aTask)](#long-timeuntilnextiteration-task-atask)
 * [bool execute()](#bool-execute)
 * [bool isOverrun()](#bool-isoverrun)
+#### [SCHEDULER STATISTICS:](#scheduler-statistics-1)
+* [unsigned long getActiveTasks()](#unsigned-long-getactivetasks)
+* [unsigned long getTotalTasks()](#unsigned-long-gettotaltasks)
+* [unsigned long getInvokedTasks()](#unsigned-long-getinvokedtasks)
+* [unsigned long getChainLength()](#unsigned-long-getchainlength)
+#### [TICKLESS OPERATION:](#tickless-operation-1)
+* [unsigned long getNextRun()](#unsigned-long-getnextrun)
+#### [THREAD SAFE OPERATION:](#thread-safe-operation-1)
+* [bool requestAction(...)](#bool-requestaction)
 #### [CONTROL:](#control-1)
 * [void enable()](#void-enable)
 * [void disable()](#void-disable)
@@ -116,7 +125,7 @@ Returns a pointer to the task, currently executing via `execute()` loop **OR** f
 This distinction is important because one task can activate the other, and `OnEnable` should be referring to the task being enabled, not being executed.   
 Could be used by callback methods to identify which Task actually invoked this callback method.
 
-**Please NOTE:** The use of the previous form `Task& currentTask()` is deprecated (but still supported for backward compatibility)
+**Please NOTE:** The use of the previous form `Task& currentTask()` is **deprecated** (but still supported for backward compatibility). Starting with v4.0.7 the deprecated `currentTask()` returns a safe sentinel when called outside of a task callback (previously it would dereference a NULL `iCurrent` pointer and crash). New code should use `getCurrentTask()` and check for a `NULL` return.
 
 * ##### Task* getFirstTask()
 ```cpp
@@ -180,6 +189,60 @@ bool isOverrun();
 If library is compiled with `_TASK_TIMECRITICAL` enabled, this method returns true if currently invoked task has overrun its scheduled start time when it was invoked. Returns false if task has been invoked according to schedule.
 
 ---
+#### SCHEDULER STATISTICS:
+Starting with v4.0.0 the scheduler maintains per-pass counters that let a sketch observe how busy the scheduler has been. These counters are always available (no compile-time guard). The active/total/invoked counters are updated during each `execute()` pass; `getChainLength()` is updated in O(1) inside `addTask()`/`deleteTask()` so it is accurate even before the first `execute()` call (v4.0.7).
+
+* ##### unsigned long getActiveTasks()
+```cpp
+unsigned long getActiveTasks();
+```
+Returns the number of *enabled* tasks counted during the most recent scheduling pass. A fresh scheduler (before `execute()` has been called) returns 0.
+
+* ##### unsigned long getTotalTasks()
+```cpp
+unsigned long getTotalTasks();
+```
+Returns the number of tasks walked during the most recent scheduling pass (enabled or not). Before the first `execute()` call this returns 0 - use `getChainLength()` if you need an accurate count at construction time.
+
+* ##### unsigned long getInvokedTasks()
+```cpp
+unsigned long getInvokedTasks();
+```
+Returns the number of task callbacks that were actually invoked during the most recent scheduling pass. A value of 0 means the pass was idle and (if `_TASK_SLEEP_ON_IDLE_RUN` is enabled) the scheduler invoked its sleep callback.
+
+* ##### unsigned long getChainLength()
+```cpp
+unsigned long getChainLength();
+```
+Introduced in v4.0.7. Returns the current number of tasks in this scheduler's chain. Unlike `getTotalTasks()`, this counter is updated inside `addTask()` and `deleteTask()` in O(1) time, so it is correct immediately after chain construction and does not require an `execute()` pass to become valid.
+
+---
+#### TICKLESS OPERATION:
+* ##### unsigned long getNextRun()
+```cpp
+unsigned long getNextRun();
+```
+Available when compiled with `_TASK_TICKLESS`. After a scheduling pass, returns information about when the scheduler should next be invoked. The value encodes one of three states (see `_TASK_NEXTRUN_*` constants in `TaskSchedulerDeclarations.h`): *undefined* (no active tasks), *immediate* (a task is ready now) or *timed* (a specific next-run time is set). The RTOS wrapper running `execute()` in its own thread can use this value to block on a queue / event group with a precise timeout rather than polling.
+
+See example 28 (`Scheduler_example28_Tickless`) for a FreeRTOS integration template.
+
+**Note:** under `_TASK_TICKLESS`, the next-run time takes task `_TASK_TIMEOUT` into account (fix in v4.0.3).
+
+---
+#### THREAD SAFE OPERATION:
+* ##### bool requestAction(...)
+```cpp
+bool requestAction(_task_request_t* aRequest);
+bool requestAction(void* aObject, _task_request_type_t aType,
+                   unsigned long aParam1, unsigned long aParam2,
+                   unsigned long aParam3, unsigned long aParam4,
+                   unsigned long aParam5);
+```
+Available when compiled with `_TASK_THREAD_SAFE`. Queues a Task or StatusRequest method invocation for the scheduler thread to process during its next `execute()` pass, instead of calling the method directly. Returns `true` if the request was successfully enqueued.
+
+The full list of supported request types (`TASK_REQUEST_*` and `TASK_SR_REQUEST_*`), the queue contract you must implement (`_task_enqueue_request` / `_task_dequeue_request`) and a FreeRTOS example are documented in [Using `_TASK_THREAD_SAFE` Compile Option](https://github.com/arkhipenko/TaskScheduler/wiki/Using-_TASK_THREAD_SAFE-Compile-Option). See also example 30 (`Scheduler_example30_THREAD_SAFE`).
+
+---
 #### CONTROL:
 * ##### void enable()
 ```cpp
@@ -235,7 +298,7 @@ If library is compiled with `_TASK_PRIORITY` enabled, this method returns refere
 
 ---
 #### CPU LOAD MONITORING:
-CPU load monitoring methods are available only when the library is compiled with `_TASK_PRIORITY` option. It allows assessing how much CPU time is spent scheduling the tasks and how much time is spent in IDLE sleep mode. Compared to a total CPU time since the last reset of the statistics engine, you can assess how much processing power you still have available (or not) for your tasks. 
+CPU load monitoring methods are available only when the library is compiled with `_TASK_TIMECRITICAL` option. It allows assessing how much CPU time is spent scheduling the tasks and how much time is spent in IDLE sleep mode. Compared to a total CPU time since the last reset of the statistics engine, you can assess how much processing power you still have available (or not) for your tasks. 
 
 Generally **CPU Load Total = CPU Load Cycle + CPU Load Idle + Other productive work**
 

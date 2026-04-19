@@ -149,7 +149,7 @@ Control points provide a way to identify potential problem points within a task.
 ```cpp
 #define _TASK_STD_FUNCTION
 ```
-…will compile TaskScheduler with support for standard functions (esp8266, esp32 and some other frameworks support those).
+…will compile TaskScheduler with support for `std::function` callbacks (lambdas, bound member functions). Starting with v4.0.0 this option is available on **all platforms** (previously restricted to ESP8266/ESP32).
 
 
 
@@ -201,21 +201,58 @@ The last option, `TASK_INTERVAL`, schedules the next invocation with priority to
 ```cpp
 #define _TASK_DEFINE_MILLIS
 ```
-…will force forward declaration of millis() and micros() "C" style.
+…will force forward declaration of millis() and micros() "C" style.   
+**DEPRECATED in v4.0.0.** Use `_TASK_NON_ARDUINO` instead (see below). Retained only for backward compatibility.
 
 
 
 ```cpp
 #define _TASK_EXTERNAL_TIME
 ```
-…will force the use of external millis() and micros() methods as a source of clock. Developer needs to provide `_task_millis()` and `_task_micros()` methods
+…will force the use of external millis() and micros() methods as a source of clock. Developer needs to provide `_task_millis()` and `_task_micros()` methods.   
+**DEPRECATED in v4.0.0.** Use `_TASK_NON_ARDUINO` instead.
 
 
 
 ```cpp
 #define _TASK_THREAD_SAFE
 ```
-…will use an internal mutex to protect task scheduling methods from preemption and unexpected behavior. This is a recommended option for esp32 and/or other MCU's running TaskScheduler under preemptive scheduler like FreeRTOS. 
+…will compile TaskScheduler with a request-queue front-end for use under preemptive schedulers (FreeRTOS, Zephyr, or multi-core systems). Direct Task/Scheduler method calls should only happen from the thread running `execute()`; cross-thread calls (and ISR calls if `_TASK_ISR_SUPPORT` is enabled) go through `Scheduler::requestAction()`. Introduced in v3.6.0 and significantly reworked in v4.0.0. See [Using `_TASK_THREAD_SAFE` Compile Option](https://github.com/arkhipenko/TaskScheduler/wiki/Using-_TASK_THREAD_SAFE-Compile-Option) for the full contract and a FreeRTOS example.
+
+
+
+```cpp
+#define _TASK_TICKLESS
+```
+…will compile TaskScheduler with tickless execution support for FreeRTOS-style environments. After each `execute()` the scheduler exposes `getNextRun()`, the absolute time of the next scheduled task, so the caller can block on an RTOS primitive for the exact remaining duration instead of polling. See example 28. Introduced in v3.8.2.
+
+
+
+```cpp
+#define _TASK_DO_NOT_YIELD
+```
+…will disable the internal `yield()` call inside the scheduler's `execute()` loop. Available on all platforms from v4.0.0. Useful when cooperative handoff is handled by your own code or an RTOS primitive.
+
+
+
+```cpp
+#define _TASK_ISR_SUPPORT
+```
+…will place a few Task control methods into IRAM on **espressif chips (ESP8266 / ESP32)** so they can be safely called from interrupt service routines. Combine with `_TASK_THREAD_SAFE` to queue requests from an ISR for later processing by the scheduler. Introduced in v4.0.0.
+
+
+
+```cpp
+#define _TASK_NON_ARDUINO
+```
+…will compile TaskScheduler without `Arduino.h`. You must supply `_task_millis()`, `_task_micros()` and `_task_yield()` (and `_task_delay()` if `_TASK_SLEEP_ON_IDLE_RUN` is also enabled). Introduced in v4.0.0; supersedes the deprecated `_TASK_DEFINE_MILLIS` and `_TASK_EXTERNAL_TIME`.
+
+
+
+```cpp
+#define _TASK_HEADER_AND_CPP
+```
+…will split the implementation so that `TaskScheduler.cpp` is compiled as a separate translation unit rather than being fully inlined from the header. Use this when building outside the Arduino IDE (PlatformIO, CMake, bare Makefile) and you do not want the whole library pulled into every compilation unit. Introduced in v4.0.0.
 
 
 
@@ -755,6 +792,22 @@ void setOnDisable (void (*aCallback)())
 Please note that as a result execution of the taks is **`delayed`** by the provided interval. If immediate invocation is required, call **`forceNextIteration()`** method after setting a new interval.
 
 ```cpp
+void setIntervalNodelay(unsigned long aInterval, unsigned int aOption = TASK_INTERVAL_KEEP);
+```
+Introduced in v3.8.0 / v4.0.0. Updates the Task's interval *without* the implicit `delay()` that `setInterval()` performs, so the Task keeps running on its current schedule. `aOption` reconciles the pending next run with the new interval: `TASK_INTERVAL_KEEP` (keep current next-run), `TASK_INTERVAL_RECALC` (recompute from previous actual run), `TASK_INTERVAL_RESET` (next run = now + new interval).
+
+```cpp
+void adjust(long aInterval);
+```
+Introduced in v3.6.0. Shifts the entire schedule by `aInterval` milliseconds (or microseconds) forward (positive) or backward (negative). Interval and iteration count are unchanged; only the phase moves. Useful for aligning a task with an external reference such as the RTC's "zero" second.
+
+```cpp
+unsigned int getSchedulingOption();
+void setSchedulingOption(unsigned int aOption);
+```
+Available with `_TASK_SCHEDULING_OPTIONS`. Values: `TASK_SCHEDULE` (original schedule with catch-up, default), `TASK_SCHEDULE_NC` (original schedule, no catch-up), `TASK_INTERVAL` (next run scheduled from the last actual invocation). See example 26.
+
+```cpp
 void yield(void (*aCallback)())
 ```
 
@@ -916,7 +969,7 @@ Returns the count of events not yet completed. Typically by default a StatusRequ
 ```cpp
 void setTimeout(unsigned long aTimeout)
 ```
-Sets the timeout for this StatusRequest object. When enabled the activated StatusRequest object with complete with the code `TASK_SR_TIMEOUT` if no other process calls its `signal()` or `signalComplete()` method. 
+Sets the timeout for this StatusRequest object. When enabled, the activated StatusRequest object will complete with the code `TASK_SR_TIMEOUT` (-32768) if no other process calls its `signal()` or `signalComplete()` method before the timeout elapses. 
 
 ```cpp
 unsigned long getTimeout()
@@ -932,6 +985,21 @@ Resets the current timeout counter to the original value. The timeout countdown 
 long untilTimeout()
 ```
 Returns the number of milliseconds (microseconds) until timeout. The value could be negative if the timeout has already occurred.  
+
+
+#### STATUS CODES:
+
+StatusRequest completion codes are passed to `signal()` / `signalComplete()` and retrieved via `getStatus()`. Any positive value is a successful completion. The library reserves the following negative codes (see `TaskSchedulerDeclarations.h`):
+
+| Constant | Value | Meaning |
+| --- | ---: | --- |
+| `TASK_SR_OK` | `0` | Default successful completion |
+| `TASK_SR_ERROR` | `-1` | Generic error condition |
+| `TASK_SR_CANCEL` | `-32766` | Completion triggered by `Task::cancel()` (v3.6.1) |
+| `TASK_SR_ABORT` | `-32767` | Completion triggered by `Task::abort()`. Tasks waiting on this StatusRequest are themselves aborted. (v3.6.1) |
+| `TASK_SR_TIMEOUT` | `-32768` | Completion forced by the StatusRequest's own timeout |
+
+Application code should stay clear of this reserved range for its own status codes.
 
 
 ### TASK SCHEDULER:
@@ -989,13 +1057,16 @@ enables and disables (respectively) all tasks in the chain. Convenient if your n
 If support for layered task priority is enabled, supplying **aRecursive** parameter will enable/disable higher priority tasks as well ( **`true`** , default), or tasks only on this priority layer ( **`false`** ).
 
 ```cpp
-Task& currentTask()
+Task* getCurrentTask();
+Task& currentTask();  // DEPRECATED
 ```
-Returns reference to the task, currently executing via **`execute()`** loop **OR** for OnEnable and OnDisable methods, reference to the task being enabled or disabled.
+`getCurrentTask()` returns a pointer to the task currently executing via **`execute()`** loop **OR** for `OnEnable` / `OnDisable` methods, the task being enabled or disabled.
 
-This distinction is important because one task can activate the other, and OnEnable should be referring to the task being enabled, not being executed.
+This distinction is important because one task can activate the other, and `OnEnable` should be referring to the task being enabled, not being executed.
 
 Could be used by callback methods to identify which Task actually invoked this callback method.
+
+**NOTE:** the older form `Task& currentTask()` is **deprecated** but still supported for backward compatibility. Starting with v4.0.7 the deprecated `currentTask()` returns a safe sentinel when called outside a task callback (previously it would dereference a NULL `iCurrent` pointer and crash). New code should use `getCurrentTask()` and check for a `NULL` return.
 
 ```cpp
 void* currentLts()
@@ -1047,6 +1118,50 @@ Generally, base priority execute will perform the following steps:
 bool isOverrun()
 ```
 If library is compiled with `_TASK_TIMECRITICAL` enabled, this method returns **`true`** if currently invoked task has overrun its scheduled start time when it was invoked. Returns **`false`** if task has been invoked according to schedule.
+
+
+
+### SCHEDULER STATISTICS:
+
+Starting with v4.0.0 the scheduler maintains per-pass counters that let a sketch observe how busy the scheduler has been. These counters are always available (no compile-time guard). `active`/`total`/`invoked` are updated during each `execute()` pass; `getChainLength()` is kept up to date in O(1) inside `addTask()`/`deleteTask()` so it is correct even before the first `execute()` call (v4.0.7).
+
+```cpp
+unsigned long getActiveTasks();
+unsigned long getTotalTasks();
+unsigned long getInvokedTasks();
+unsigned long getChainLength();
+```
+
+* `getActiveTasks()` - number of *enabled* tasks counted during the most recent scheduling pass.
+* `getTotalTasks()` - number of tasks walked during the most recent scheduling pass.
+* `getInvokedTasks()` - number of task callbacks actually invoked during the most recent scheduling pass. Zero means the pass was idle.
+* `getChainLength()` - **new in v4.0.7.** Current count of tasks in this scheduler's chain, updated immediately by `addTask()` / `deleteTask()`.
+
+
+
+### TICKLESS OPERATION:
+
+```cpp
+unsigned long getNextRun();
+```
+Available when compiled with `_TASK_TICKLESS`. After a scheduling pass, returns information about when the scheduler should next be invoked (undefined / immediate / timed). The RTOS wrapper running `execute()` can use this value to block on a queue or event group with a precise timeout. See example 28.
+
+**Note:** from v4.0.3, the tickless next-run time takes task `_TASK_TIMEOUT` into account.
+
+
+
+### THREAD SAFE OPERATION:
+
+```cpp
+bool requestAction(_task_request_t* aRequest);
+bool requestAction(void* aObject, _task_request_type_t aType,
+                   unsigned long aParam1, unsigned long aParam2,
+                   unsigned long aParam3, unsigned long aParam4,
+                   unsigned long aParam5);
+```
+Available when compiled with `_TASK_THREAD_SAFE`. Queues a Task or StatusRequest method call for the scheduler thread to process during its next `execute()` pass instead of invoking it directly. Returns `true` if the request was successfully enqueued.
+
+See [Using `_TASK_THREAD_SAFE` Compile Option](https://github.com/arkhipenko/TaskScheduler/wiki/Using-_TASK_THREAD_SAFE-Compile-Option) for the full list of `TASK_REQUEST_*` / `TASK_SR_REQUEST_*` types, the queue contract (`_task_enqueue_request` / `_task_dequeue_request`) and a FreeRTOS example. See also example 30.
 
 
 

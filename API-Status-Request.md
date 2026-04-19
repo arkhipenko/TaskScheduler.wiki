@@ -12,9 +12,10 @@
 * [int getCount()](#int-getcount)
 #### TIMEOUT:
 * [void setTimeout(unsigned long aTimeout)](#void-settimeoutunsigned-long-atimeout)
-* [unsigned long getTimeout()](#void-resettimeout)
+* [unsigned long getTimeout()](#unsigned-long-gettimeout)
 * [void resetTimeout()](#void-resettimeout)
 * [long untilTimeout()](#long-untiltimeout)
+#### [STATUS CODES:](#status-codes-1)
 
 
 ---
@@ -77,7 +78,7 @@ Returns the count of events not yet completed. Typically by default a StatusRequ
 ```cpp
 void setTimeout(unsigned long aTimeout)
 ```
-Sets the timeout for this StatusRequest object. When enabled the activated StatusRequest object will complete with the code `TASK_SR_TIMEOUT` (-99) if no other process calls its `signal()` or `signalComplete()` method before the timeout occurs. 
+Sets the timeout for this StatusRequest object. When enabled the activated StatusRequest object will complete with the code `TASK_SR_TIMEOUT` (-32768) if no other process calls its `signal()` or `signalComplete()` method before the timeout occurs. 
 
 * ##### `unsigned long getTimeout()`
 ```cpp
@@ -98,4 +99,16 @@ long untilTimeout()
 Returns the number of milliseconds (microseconds) until timeout. The value could be negative if the timeout has already occurred.  
 
 
- 
+---
+#### STATUS CODES:
+StatusRequest completion codes are passed to `signal()` / `signalComplete()` and retrieved via `getStatus()`. Any positive value is treated as successful. The library defines the following reserved negative codes (see `TaskSchedulerDeclarations.h`):
+
+| Constant | Value | Meaning |
+| --- | ---: | --- |
+| `TASK_SR_OK` | `0` | Default successful completion |
+| `TASK_SR_ERROR` | `-1` | Generic error condition |
+| `TASK_SR_CANCEL` | `-32766` | Completion triggered by `Task::cancel()` (v3.6.1) |
+| `TASK_SR_ABORT` | `-32767` | Completion triggered by `Task::abort()`. Tasks waiting on this StatusRequest are themselves aborted. (v3.6.1) |
+| `TASK_SR_TIMEOUT` | `-32768` | Completion forced by the StatusRequest's own timeout |
+
+Application code should stay clear of this reserved range for its own status codes.

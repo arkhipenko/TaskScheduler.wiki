@@ -33,6 +33,10 @@
 * [void setSelfDestruct(bool aSelfDestruct=true)](#void-setselfdestructbool-aselfdestructtrue)
 * [bool getSelfDestruct()](#bool-getselfdestruct)
 * [void setInterval (unsigned long aInterval)](#void-setinterval-unsigned-long-ainterval)
+* [void setIntervalNodelay (unsigned long aInterval, unsigned int aOption = TASK_INTERVAL_KEEP)](#void-setintervalnodelay-unsigned-long-ainterval-unsigned-int-aoption--task_interval_keep)
+* [void adjust (long aInterval)](#void-adjust-long-ainterval)
+* [unsigned int getSchedulingOption()](#unsigned-int-getschedulingoption)
+* [void setSchedulingOption (unsigned int aOption)](#void-setschedulingoption-unsigned-int-aoption)
 * [void setIterations (long aIterations)](#void-setiterations-long-aiterations)
 * [void setCallback (void (*aCallback)())](#void-setcallback-void-acallback)
 * [void setOnEnable (bool (*aCallback)())](#void-setonenable-bool-acallback)
@@ -300,6 +304,36 @@ void setOnDisable (void (*aCallback)());
 **NOTE:** Next execution time calculation takes place **after** the callback method is called, so new interval will be used immediately by the scheduler. For the situations when one task is changing the interval parameter for the other, `setInterval` method calls `delay` explicitly to guarantee schedule change, however it **does not** enable the task if task is disabled.  
 **NOTE:** Tasks that ran through all their allocated iterations are disabled. `SetIterations()` method **DOES NOT** enable the task. Either `enable` explicitly, or use `restart` methods.  
 Please note that as a result execution of the tasks is **delayed** by the provided interval. If immediate invocation is required, call `forceNextIteration()` method after setting a new interval.  
+
+* ##### void setIntervalNodelay (unsigned long aInterval, unsigned int aOption = TASK_INTERVAL_KEEP)
+```cpp
+void setIntervalNodelay(unsigned long aInterval, unsigned int aOption = TASK_INTERVAL_KEEP);
+```
+Introduced in v3.8.0 / v4.0.0. Updates the Task's interval *without* implicitly calling `delay()` the way `setInterval()` does, so the Task can continue running on its current schedule while the new interval takes effect. `aOption` controls how the pending next-run time is reconciled with the new interval:
+* `TASK_INTERVAL_KEEP` (default) - the currently scheduled next-run time is preserved; the new interval applies from the run after that.
+* `TASK_INTERVAL_RECALC` - recompute the next-run time from the *previous* actual run using the new interval.
+* `TASK_INTERVAL_RESET` - treat "now" as the previous run; the next invocation is one new interval from now.
+
+Useful when a task adapts its own cadence (for example, a sensor poll that speeds up or slows down based on its readings) and you don't want to skip or collapse the current cycle.
+
+* ##### void adjust (long aInterval)
+```cpp
+void adjust(long aInterval);
+```
+Introduced in v3.6.0. Shifts the entire schedule of this Task forward (positive `aInterval`) or backward (negative `aInterval`) by that many milliseconds (or microseconds if compiled with `_TASK_MICRO_RES`). Neither the interval itself nor the iteration count is changed - only the phase. Useful for aligning a periodic task with an external time reference (e.g., the RTC's "zero" seconds) or deliberately staggering two tasks relative to each other.
+
+* ##### unsigned int getSchedulingOption()
+* ##### void setSchedulingOption (unsigned int aOption)
+```cpp
+unsigned int getSchedulingOption();
+void setSchedulingOption(unsigned int aOption);
+```
+Available when compiled with `_TASK_SCHEDULING_OPTIONS`. Control how the scheduler reconciles the Task's schedule with real elapsed time:
+* `TASK_SCHEDULE` (0, default) - priority goes to the original schedule; missed iterations are caught up (the task may fire back-to-back to make up for lost time).
+* `TASK_SCHEDULE_NC` (1) - original schedule, *no catch-up*. Missed iterations are dropped; the fixed cadence is preserved but the total iteration count will be smaller over long intervals.
+* `TASK_INTERVAL` (2) - next run is scheduled from the point at which the previous one actually fired, not from the original schedule. Overall runtime is likely to increase, but the interval between two successive runs is stable.
+
+See example 26 and the v3.2.0 changelog entry for the motivation.
 
 * ##### void yield(void (*aCallback)())
 ```cpp
