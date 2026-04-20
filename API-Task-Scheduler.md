@@ -125,7 +125,7 @@ Returns a pointer to the task, currently executing via `execute()` loop **OR** f
 This distinction is important because one task can activate the other, and `OnEnable` should be referring to the task being enabled, not being executed.   
 Could be used by callback methods to identify which Task actually invoked this callback method.
 
-**Please NOTE:** The use of the previous form `Task& currentTask()` is **deprecated** (but still supported for backward compatibility). Starting with v4.0.7 the deprecated `currentTask()` returns a safe sentinel when called outside of a task callback (previously it would dereference a NULL `iCurrent` pointer and crash). New code should use `getCurrentTask()` and check for a `NULL` return.
+**Please NOTE:** The use of the previous form `Task& currentTask()` is **deprecated** (but still supported for backward compatibility). Starting with v4.0.7 the deprecated `currentTask()` returns a safe sentinel when called outside of a task callback (previously it would dereference a NULL `iCurrent` pointer and crash). As of v4.0.8 the sentinel is also available under `_TASK_OO_CALLBACKS` (where `Task` is abstract because `Callback()` is pure virtual) -- a local concrete subclass stubs it out. New code should use `getCurrentTask()` and check for a `NULL` return.
 
 * ##### Task* getFirstTask()
 ```cpp

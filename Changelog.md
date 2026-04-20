@@ -1,5 +1,10 @@
 # TaskScheduler
 ### Changelog:
+   * #### v4.0.8:
+     _2026-04-20:_
+      * bug fix: `Scheduler::currentTask()` failed to compile under `_TASK_OO_CALLBACKS` because the static `Task sDummy` sentinel introduced in v4.0.7 cannot be instantiated (`Task` is abstract when OO callbacks are enabled -- `Callback()` is pure virtual). Replaced with a local concrete subclass that stubs out `Callback()` in OO mode; function-pointer mode path is unchanged.
+      * example: `Scheduler_example21_OO_Callbacks` -- silenced signed/unsigned compare warning in `SuperSensor::measurementReady()` by casting `iDelay` to `unsigned long`.
+
    * #### v4.0.7:
      _2026-04-17:_
       * feature: deprecated `currentTask()` now returns a safe sentinel instead of crashing when called outside a task callback (`iCurrent == NULL`)
