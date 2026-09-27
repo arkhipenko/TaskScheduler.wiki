@@ -1,5 +1,23 @@
 # TaskScheduler
 ### Changelog:
+   * #### v4.1.0:
+     _2026-04-18:_
+      * breaking: the Scheduler's private `iEnabled` boolean lock is replaced by a three-valued state enum `_task_scheduler_state_t` (`TASK_SCHED_IDLE` / `TASK_SCHED_RUNNING` / `TASK_SCHED_MODIFYING`) plus a separate `iUserDisabled` flag. Code that read `scheduler.iEnabled` directly (only possible under `_TASK_DEBUG`) must switch to `isEnabled()` or `getState()`.
+      * feature: added public `Scheduler::isEnabled()` and `Scheduler::getState()` introspection methods.
+      * feature (`_TASK_THREAD_SAFE`): Task and StatusRequest carry a 16-bit generation counter that is stamped into each queued `_task_request_t`. `processRequests()` skips requests whose target was destroyed between enqueue and dequeue. This is a best-effort guard: the target's memory must still be readable at dequeue time.
+      * breaking (`_TASK_THREAD_SAFE`): `_task_request_t` gains a `generation` field. User-supplied queue implementations that serialize the struct must be recompiled.
+
+     _2026-09-26:_
+      * bug fix (`_TASK_OO_CALLBACKS`): a scheduling pass is idle only if no `Callback()` returned `true` (previously the last invoked task decided). `getInvokedTasks()` now counts OO callbacks (it always returned 0).
+      * bug fix (`_TASK_STATUS_REQUEST`): `cancel()` completes the internal StatusRequest with `TASK_SR_CANCEL`, as documented (it used `TASK_SR_ABORT`). Tasks waiting on a canceled task now run instead of being aborted.
+      * bug fix (`_TASK_SELF_DESTRUCT`): the StatusRequest-only Task constructor left the self-destruct flag uninitialized.
+      * bug fix: `setIntervalNodelay(..., TASK_INTERVAL_RECALC)` could wrap the pending delay and stall the task for about 49.7 days. The pending delay is now clamped at 0, which makes the task due immediately.
+      * bug fix (`_TASK_TICKLESS` + `_TASK_TIMEOUT`): a task without a timeout made `getNextRun()` return 0. The timeout-aware estimate is corrected, and the next-run calculation now survives a `millis()`/`micros()` rollover.
+      * bug fix (`_TASK_SLEEP_ON_IDLE_RUN` + `_TASK_PRIORITY`): no scheduler slept when a higher priority scheduler was constructed after the base scheduler (as in examples 11 and 12). The base scheduler now takes over the sleep role from its higher priority layers.
+      * bug fix: deleting a task inside its own `OnDisable` method caused a use-after-free.
+      * bug fix: added a `Scheduler` destructor. It detaches the remaining tasks, so their destructors no longer use a destroyed scheduler. `Scheduler` objects are no longer copyable.
+      * bug fix: `setIntervalNodelay()` options now behave as documented. `TASK_INTERVAL_KEEP` keeps the already scheduled next run and applies the new interval from the run after that (it used to move the next run as well). `TASK_INTERVAL_RESET` restarts the schedule from now (it used to keep the previous run as the reference point).
+
    * #### v4.0.8:
      _2026-04-20:_
       * bug fix: `Scheduler::currentTask()` failed to compile under `_TASK_OO_CALLBACKS` because the static `Task sDummy` sentinel introduced in v4.0.7 cannot be instantiated (`Task` is abstract when OO callbacks are enabled -- `Callback()` is pure virtual). Replaced with a local concrete subclass that stubs out `Callback()` in OO mode; function-pointer mode path is unchanged.

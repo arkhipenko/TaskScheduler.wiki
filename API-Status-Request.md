@@ -107,7 +107,7 @@ StatusRequest completion codes are passed to `signal()` / `signalComplete()` and
 | --- | ---: | --- |
 | `TASK_SR_OK` | `0` | Default successful completion |
 | `TASK_SR_ERROR` | `-1` | Generic error condition |
-| `TASK_SR_CANCEL` | `-32766` | Completion triggered by `Task::cancel()` (v3.6.1) |
+| `TASK_SR_CANCEL` | `-32766` | Completion triggered by `Task::cancel()`. Tasks waiting on this StatusRequest run and can examine the code. (v3.6.1; versions before v4.1.0 reported `TASK_SR_ABORT` instead) |
 | `TASK_SR_ABORT` | `-32767` | Completion triggered by `Task::abort()`. Tasks waiting on this StatusRequest are themselves aborted. (v3.6.1) |
 | `TASK_SR_TIMEOUT` | `-32768` | Completion forced by the StatusRequest's own timeout |
 

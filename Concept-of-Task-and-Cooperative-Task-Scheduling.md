@@ -136,12 +136,12 @@ which will deactivate it regardless of where in the execution cycle the task cur
 ```cpp
 #define _TASK_OO_CALLBACKS
 ```
-…will compile `TaskScheduler` in object-oriented callback mode. Instead of assigning C-style function pointers, you subclass `Task` and override virtual `Callback()`, `OnEnable()` and `OnDisable()` methods. See example 21 for details. Note that the plain `setCallback()`/`setOnEnable()`/`setOnDisable()` setters are NOT available in this mode.
+…will compile `TaskScheduler` in object-oriented callback mode. Instead of assigning C-style function pointers, you subclass `Task` and override virtual `Callback()`, `OnEnable()` and `OnDisable()` methods. `Callback()` returns `true` when it did useful work; a scheduling pass counts as idle (and may lead to IDLE sleep) only if no `Callback()` returned `true`. See example 21 for details. Note that the plain `setCallback()`/`setOnEnable()`/`setOnDisable()` setters are NOT available in this mode.
 
 ```cpp
 #define _TASK_TICKLESS
 ```
-…will compile `TaskScheduler` with tickless execution support, intended for FreeRTOS (or similar) environments. After `execute()`, the scheduler exposes `getNextRun()` - the absolute time of the next scheduled task - so the calling thread can request an RTOS sleep of the exact remaining duration instead of busy-looping. See example 28.
+…will compile `TaskScheduler` with tickless execution support, intended for FreeRTOS (or similar) environments. After `execute()`, the scheduler exposes `getNextRun()` - the time remaining until the next scheduling pass is needed, or 0 if `execute()` should be called again right away - so the calling thread can request an RTOS sleep of the exact remaining duration instead of busy-looping. See example 28.
 
 ```cpp
 #define _TASK_DO_NOT_YIELD

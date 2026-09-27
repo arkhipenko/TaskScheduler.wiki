@@ -102,7 +102,7 @@ Enabled task is scheduled for execution as soon as the Scheduler's `execute()` m
 ```cpp
 Task(void (*aCallback)(), Scheduler* aScheduler, bool (*aOnEnable)(), void (*aOnDisable)());
 ```
-If compiled with support for Status Request objects, this constructor creates a Task for activation on event (since such tasks must run `waitFor()` method, their interval, iteration and enabled status will be set by that method (to `0`, `1` and `false` respectively).
+If compiled with support for Status Request objects, this constructor creates a Task for activation on event (since such tasks must run `waitFor()` method, their interval, iteration and enabled status will be set by that method (to `0`, `1` and `false` respectively). Self-destruct is off (before v4.1.0 this constructor left the self-destruct flag uninitialized).
 
 #### INFORMATION
 * ##### bool isEnabled()
@@ -255,17 +255,20 @@ If not `NULL`, task’s `OnDisable` method is invoked immediately. `OnDisable` i
 
 **NOTE:** internal `StatusRequest` object will signal completion of an event when Task is disabled (if `TaskScheduler` is compiled with support for `StatusRequests`). `StatusRequest` object is set complete **after** the call to `onDisable()` method of the Task (if defined). Consequently, the task which has to signal its completion to other Tasks could not restart itself. Do so will not ever set the internal `StatusRequest` object to a complete status, since the Task is never really disabled.  
 
+**NOTE:** starting with v4.1.0 a dynamically created task may `delete` itself inside its own `OnDisable` method. The scheduler detects this and does not touch the deleted task afterwards (earlier versions caused a use-after-free). Deleting a task inside its own `OnEnable` method is still not supported.  
+
 * ##### void cancel()
 ```cpp
 void cancel();
 ```
 Disables the task and sets `canceled` flag. Similarly to `disable()` method `cancel()` will call `OnDisable()` method (if provided), where the `canceled` flag could be examined and appropriate action taken. 
+The internal `StatusRequest` object completes with `TASK_SR_CANCEL`. Tasks waiting on it run and can examine the code (versions before v4.1.0 reported `TASK_SR_ABORT`, which aborted the waiting tasks).
 
 * ##### void abort()
 ```cpp
 void abort();
 ```
-Similar to the `cancel()` - aborts task execution, however without calling `OnDisable()` method. The Task is just not scheduled for execution anymore. StatusRequest objects are not triggered. 
+Similar to the `cancel()` - aborts task execution, however without calling `OnDisable()` method. The Task is just not scheduled for execution anymore. The internal `StatusRequest` object completes with `TASK_SR_ABORT`, and tasks waiting on it are aborted as well (v3.6.1). 
 
 * ##### void set(unsigned long aInterval, long aIterations, void (*aCallback)() , bool (*aOnEnable)() , void (*aOnDisable)())
 ```cpp
@@ -287,6 +290,8 @@ void bool getSelfDestruct();
 If compiled with `_TASK_SELF_DESTRUCT` option, returns current state of the self-destruct request (true: self-destruct on `disable()`, false: keep task after `disable()`)
 
 **NOTE** Default behavior is not to delete task after `disable()` is invoked. 
+
+**NOTE** A self-destructing task is deleted with `delete`, so it must be created with `new`. If its `OnDisable` method deletes the task itself, the scheduler does not delete it a second time (v4.1.0). 
 
 * ##### void setInterval (unsigned long aInterval)
 * ##### void setIterations (long aIterations)
@@ -311,8 +316,14 @@ void setIntervalNodelay(unsigned long aInterval, unsigned int aOption = TASK_INT
 ```
 Introduced in v3.8.0 / v4.0.0. Updates the Task's interval *without* implicitly calling `delay()` the way `setInterval()` does, so the Task can continue running on its current schedule while the new interval takes effect. `aOption` controls how the pending next-run time is reconciled with the new interval:
 * `TASK_INTERVAL_KEEP` (default) - the currently scheduled next-run time is preserved; the new interval applies from the run after that.
-* `TASK_INTERVAL_RECALC` - recompute the next-run time from the *previous* actual run using the new interval.
+* `TASK_INTERVAL_RECALC` - shift the pending next-run time by the difference between the new and the old interval (normally this gives the *previous* run plus the new interval). If the interval shrinks by more than the time still pending, the task runs at the next scheduling pass (since v4.1.0; earlier versions could stall the task for about 49.7 days in that case).
 * `TASK_INTERVAL_RESET` - treat "now" as the previous run; the next invocation is one new interval from now.
+
+Example: a task with a 1000 ms interval last ran at time 0. At time 300 the interval is changed to 500 ms. The next run then happens at 1000 with `TASK_INTERVAL_KEEP` (and every 500 ms after that), at 500 with `TASK_INTERVAL_RECALC`, and at 800 with `TASK_INTERVAL_RESET`.
+
+**NOTE:** a task that changes its own interval from its callback with `TASK_INTERVAL_KEEP` runs once more at the old interval before switching. Use `TASK_INTERVAL_RECALC` to apply the new interval to the very next run.
+
+**NOTE:** before v4.1.0, `TASK_INTERVAL_KEEP` and `TASK_INTERVAL_RESET` did not behave as described above. Unless a delay was pending, all three options scheduled the next run at the previous run plus the new interval (in the example: 500 for all three).
 
 Useful when a task adapts its own cadence (for example, a sensor poll that speeds up or slows down based on its readings) and you don't want to skip or collapse the current cycle.
 

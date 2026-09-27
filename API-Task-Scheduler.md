@@ -2,6 +2,7 @@
 ## TASK SCHEDULER:
 #### [CREATION:](#creation)
 * [Scheduler()](#scheduler)
+* [~Scheduler()](#scheduler-1)
 * [void init()](#void-init)
 * [void addTask(Task& aTask)](#void-addtasktask-atask)
 * [void deleteTask(Task& aTask)](#void-deletetasktask-atask)
@@ -49,6 +50,13 @@ Scheduler();
 ```
 Default constructor. 
 Takes no parameters. Creates task scheduler with default parameters and an empty task queue. 
+**NOTE:** a Scheduler must be constructed before any Task that is constructed with a pointer to it (declare the scheduler first). Starting with v4.1.0 Scheduler objects are not copyable - pass them by reference or pointer.
+
+* ##### ~Scheduler()
+```cpp
+~Scheduler();
+```
+Introduced in v4.1.0. Detaches every task still in the chain, exactly as `deleteTask()` would, so tasks that outlive the scheduler never reference it. Tasks keep their enabled state and their `OnDisable` methods are not called. A detached task can be added to another scheduler. (Earlier versions had no destructor: destroying a scheduler before its tasks made the task destructors use freed memory.)
 
 * ##### void init()
 ```cpp
@@ -81,6 +89,8 @@ Available in the API only if compiled with `_TASK_SLEEP_ON_IDLE_RUN` enabled.
 
 Controls whether scheduler is allowed (`aState = true`), or not (`aState = false`) to put processor into IDLE sleep mode in case not tasks are scheduled to run.  
 The `default` behavior of scheduler upon creation is to allow sleep mode. 
+
+**NOTE:** only one scheduler puts the processor to sleep: the most recently constructed one, or the one that called `setSleepMethod()` last. With layered priority (`_TASK_PRIORITY`), `setHighPriorityScheduler()` turns sleep off on the higher priority scheduler, and starting with v4.1.0 the base scheduler takes the sleep role over from its higher priority schedulers. Before v4.1.0, declaring `Scheduler r, hpr;` (base first, as in examples 11 and 12) meant that no scheduler ever slept. 
 
 * ##### void setSleepMethod(SleepCallback aCallback)
 ```cpp
@@ -180,6 +190,8 @@ Generally, base priority execute will perform the following steps:
 6. Invoke task's callback method, if it is time to do so, and one is provided. 
 7. Put microcontroller to sleep (if requested and supported) if none of the tasks were invoked.   
 
+Returns `true` if the pass was idle: no callback was invoked. With `_TASK_OO_CALLBACKS`, a pass is idle when no `Callback()` returned `true` (v4.1.0; earlier versions used the return value of the last invoked task only).
+
 **Please NOTE:** schedule-related calculations are performed prior to task's callback method invocation. This allows tasks to manipulate their runtime parameters (like execution interval) directly.
 
 * ##### bool isOverrun()
@@ -208,7 +220,8 @@ Returns the number of tasks walked during the most recent scheduling pass (enabl
 ```cpp
 unsigned long getInvokedTasks();
 ```
-Returns the number of task callbacks that were actually invoked during the most recent scheduling pass. A value of 0 means the pass was idle and (if `_TASK_SLEEP_ON_IDLE_RUN` is enabled) the scheduler invoked its sleep callback.
+Returns the number of task callbacks that were actually invoked during the most recent scheduling pass. A value of 0 means the pass was idle and (if `_TASK_SLEEP_ON_IDLE_RUN` is enabled) the scheduler invoked its sleep callback.  
+With `_TASK_OO_CALLBACKS` every `Callback()` invocation is counted, including those that return `false`, so an idle pass can have a non-zero count. Before v4.1.0 this counter was always 0 in OO mode.
 
 * ##### unsigned long getChainLength()
 ```cpp
@@ -222,11 +235,15 @@ Introduced in v4.0.7. Returns the current number of tasks in this scheduler's ch
 ```cpp
 unsigned long getNextRun();
 ```
-Available when compiled with `_TASK_TICKLESS`. After a scheduling pass, returns information about when the scheduler should next be invoked. The value encodes one of three states (see `_TASK_NEXTRUN_*` constants in `TaskSchedulerDeclarations.h`): *undefined* (no active tasks), *immediate* (a task is ready now) or *timed* (a specific next-run time is set). The RTOS wrapper running `execute()` in its own thread can use this value to block on a queue / event group with a precise timeout rather than polling.
+Available when compiled with `_TASK_TICKLESS`. After a scheduling pass, returns how long the scheduler can wait before its next pass, in milliseconds (or microseconds with `_TASK_MICRO_RES`):
+* `0` - call `execute()` again without waiting. This is returned after a pass that invoked a callback, when a task is already due, when any task is waiting on a StatusRequest (the event can occur at any time), and when no task is enabled.
+* a non-zero value - the time until the earliest task needs a scheduling pass.
+
+The RTOS wrapper running `execute()` in its own thread can use this value to block on a queue / event group with a precise timeout rather than polling. The wrapper must also wake up when another thread or an ISR requests work; the scheduler does not do that by itself.
 
 See example 28 (`Scheduler_example28_Tickless`) for a FreeRTOS integration template.
 
-**Note:** under `_TASK_TICKLESS`, the next-run time takes task `_TASK_TIMEOUT` into account (fix in v4.0.3).
+**Note:** with `_TASK_TIMEOUT`, a task's timeout counts when it expires before the task's next run (fix in v4.0.3; corrected in v4.1.0, where a task without a timeout made the value 0). Starting with v4.1.0 the value is also correct across a `millis()`/`micros()` rollover, as long as task intervals stay below about 24.8 days (2^31 time units).
 
 ---
 #### THREAD SAFE OPERATION:
@@ -285,6 +302,7 @@ Pauses scheduling (following the previous resume directive).
 void setHighPriorityScheduler(Scheduler* aScheduler);
 ```
 If library is compiled with `_TASK_PRIORITY` enabled, this method associates current scheduler with a higher priority scheduler.     
+If compiled with `_TASK_SLEEP_ON_IDLE_RUN`, the higher priority scheduler is not allowed to sleep; the base scheduler performs the idle sleep (see `allowSleep()`).
 
 **NOTE: **Only one `execute()` method needs to be explicitly called in the main `loop()`. That is the execute method of base priority scheduler. All higher priority schedulers are called by the base priority scheduler.
 
