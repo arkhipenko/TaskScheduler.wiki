@@ -1,5 +1,14 @@
 # TaskScheduler
 ### Changelog:
+   * #### v4.1.1:
+     _2026-10-21:_
+      * bug fix: `_TASK_NON_ARDUINO` in a split build (`_TASK_HEADER_AND_CPP`). The time and yield hooks were declared `static`, so `TaskScheduler.cpp` could not use the user's definitions, and newer compilers (GCC 14, PlatformIO `espressif32` 8.0.0) fail to link example 29. In a split build the hooks now have external linkage: define them, not `static`, in any one source file. Header-only builds are unchanged.
+      * documentation: corrected the doxygen of both `requestAction()` overloads: field and constant names, initialization of the `generation` field, return values and request lifetime. Comments only, no code change.
+      * examples: tasks enabled when they are created no longer "catch up" on the time spent in a long `setup()`. Examples 00, 07, 27, 29, 30 and the template now call `startNow()` at the end of `setup()` ([#214](https://github.com/arkhipenko/TaskScheduler/issues/214)).
+      * examples: Blink "Approach 5" renamed "Time-Offset Autonomous Tasks" ([#215](https://github.com/arkhipenko/TaskScheduler/issues/215)).
+      * examples: example 30 builds with Arduino-ESP32 core 3.x (new hardware timer API) as well as core 2.x.
+      * tests: startup catch-up regression tests, and a non-Arduino split build test.
+
    * #### v4.1.0:
      _2026-04-18:_
       * breaking: the Scheduler's private `iEnabled` boolean lock is replaced by a three-valued state enum `_task_scheduler_state_t` (`TASK_SCHED_IDLE` / `TASK_SCHED_RUNNING` / `TASK_SCHED_MODIFYING`) plus a separate `iUserDisabled` flag. Code that read `scheduler.iEnabled` directly (only possible under `_TASK_DEBUG`) must switch to `isEnabled()` or `getState()`.

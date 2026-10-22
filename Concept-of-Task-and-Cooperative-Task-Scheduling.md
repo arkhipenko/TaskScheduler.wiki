@@ -161,7 +161,12 @@ which will deactivate it regardless of where in the execution cycle the task cur
 ```cpp
 #define _TASK_NON_ARDUINO
 ```
-…will compile `TaskScheduler` without `Arduino.h`. You must supply `_task_millis()`, `_task_micros()` and `_task_yield()` (and `_task_delay()` if `_TASK_SLEEP_ON_IDLE_RUN` is also enabled) yourself. Introduced in v4.0.0; supersedes the deprecated `_TASK_DEFINE_MILLIS` / `_TASK_EXTERNAL_TIME`.
+…will compile `TaskScheduler` without `Arduino.h`. You must supply these functions yourself:
+* `unsigned long _task_millis()` - unless `_TASK_MICRO_RES` is enabled
+* `unsigned long _task_micros()` - with `_TASK_MICRO_RES`, `_TASK_TIMECRITICAL` or `_TASK_SLEEP_ON_IDLE_RUN`
+* `void _task_yield()` - unless `_TASK_DO_NOT_YIELD` is enabled
+
+In a header-only build, define them in the source file that includes `TaskScheduler.h`. In a split build (`_TASK_HEADER_AND_CPP`), define them, not `static`, in any one source file (supported from v4.1.1; see example 29). Introduced in v4.0.0; supersedes the deprecated `_TASK_DEFINE_MILLIS` / `_TASK_EXTERNAL_TIME`.
 
 ```cpp
 #define _TASK_HEADER_AND_CPP
