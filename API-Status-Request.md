@@ -5,7 +5,7 @@
 #### CONTROL:
 * [void setWaiting(unsigned int aCount = 1)](#void-setwaitingunsigned-int-acount--1)
 * [bool signal(int aStatus)](#bool-signalint-astatus)
-* [bool signalComplete (int aStatus)](#bool-signalcomplete-int-astatus)
+* [void signalComplete (int aStatus)](#void-signalcomplete-int-astatus)
 * [bool pending()](#bool-pending)
 * [bool completed()](#bool-completed)
 * [int getStatus()](#int-getstatus)
@@ -41,9 +41,9 @@ Signals completion of the event to the Status Request object, and passes a compl
 **Note:** only the latest status code is kept.
 
 
-* ##### `bool signalComplete (int aStatus)`
+* ##### `void signalComplete (int aStatus)`
 ```cpp
-bool signalComplete (int aStatus)
+void signalComplete (int aStatus)
 ```
 Signals completion of **ALL** events to the Status Request object, and passes a completion code, which could be interrogated later. The status request completes regardless of how many events it is still waiting on. 
 

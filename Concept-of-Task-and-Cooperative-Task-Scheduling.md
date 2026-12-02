@@ -75,8 +75,9 @@ A positive value indicates that task is on schedule, and callback methods have e
 ```cpp
 #define _TASK_SLEEP_ON_IDLE_RUN
 ```
-...will compile the library with the **sleep** option enabled (*AVR boards only*).  
-When enabled, scheduler will put the microcontroller into **`SLEEP_MODE_IDLE`** state if none of the tasks’ callback methods were activated during execution pass. IDLE state is interrupted by timers once every `1` ms. Putting microcontroller to IDLE state helps conserve power. Device in **`SLEEP_MODE_IDLE`** wakes up to all hardware and timer interrupts, so scheduling is kept current.  
+...will compile the library with the **sleep** option enabled.  
+The library has built-in sleep methods for AVR, Teensy, ESP8266, ESP32, STM32F1 (libmaple core), MSP430 and MSP432 boards. On other platforms the built-in method does nothing: supply your own with [`setSleepMethod()`](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task-Scheduler#void-setsleepmethodsleepcallback-acallback).  
+On AVR boards, when enabled, scheduler will put the microcontroller into **`SLEEP_MODE_IDLE`** state if none of the tasks' callback methods were activated during execution pass. IDLE state is interrupted by timers once every `1` ms. Putting microcontroller to IDLE state helps conserve power. Device in **`SLEEP_MODE_IDLE`** wakes up to all hardware and timer interrupts, so scheduling is kept current.  
 **NOTE:** This compilation option is not available with the microsecond resolution option.  
 
 ```cpp
@@ -151,7 +152,7 @@ which will deactivate it regardless of where in the execution cycle the task cur
 ```cpp
 #define _TASK_ISR_SUPPORT
 ```
-…will place a few Task control methods into IRAM on **espressif chips (ESP8266 / ESP32)** so they can be safely called from interrupt service routines. Combine with `_TASK_THREAD_SAFE` to queue requests from an ISR for later processing by the scheduler. On ESP32 it can be combined with `_TASK_NON_ARDUINO` from v4.1.2 (earlier versions also needed `_TASK_SLEEP_ON_IDLE_RUN` to compile).
+…will place a few Task control methods into IRAM on **espressif chips (ESP8266 / ESP32)** so they can be safely called from interrupt service routines. Combine with `_TASK_THREAD_SAFE` to queue requests from an ISR for later processing by the scheduler. On ESP32 it can be combined with `_TASK_NON_ARDUINO` from v4.1.2 (earlier versions also needed `_TASK_SLEEP_ON_IDLE_RUN` to compile). On AVR boards this option has no effect and is not needed: an interrupt handler can call Task methods directly.
 
 ```cpp
 #define _TASK_THREAD_SAFE
@@ -316,7 +317,7 @@ do this:
 ```
 or this:
 ```cpp
-    Task t1(TASK_IMMEDIATE, 1000, &callback, true, &t1On);
+    Task t1(TASK_IMMEDIATE, 1000, &callback, &ts, true, &t1On);
   
     int i;
     bool t1On() {
@@ -333,7 +334,7 @@ or this:
 
 d) Break long running callback methods into several shorter ones, and pass control from one to the other via [`setCallback()`](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#void-setcallback-void-acallback) method:  
 ```cpp
-    Task t1(TASK_IMMEDIATE, TASK_FAREVER, &callback);
+    Task t1(TASK_IMMEDIATE, TASK_FOREVER, &callback);
     
     void callback() {
       ... do some stuf

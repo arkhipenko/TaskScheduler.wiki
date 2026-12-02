@@ -17,16 +17,16 @@ Each of the processes of your application becomes a separate and distinct progra
 Example:  
 In a plant watering system you need to measure soil humidity, control pump and display the results Each of the areas becomes a task:  
 ```cpp
-Task tMeasure (TMEASURE_INTERVAL*SECOND, TASK_FOREVER, &measureCallback);
-Task tWater   (TWATER_INTERVAL*SECOND, RETRIES, &waterCallback);
-Task tDisplay (TDISPLAY_INTERVAL*SECOND, TASK_FOREVER, &displayCallback);
+Task tMeasure (TMEASURE_INTERVAL*TASK_SECOND, TASK_FOREVER, &measureCallback);
+Task tWater   (TWATER_INTERVAL*TASK_SECOND, RETRIES, &waterCallback);
+Task tDisplay (TDISPLAY_INTERVAL*TASK_SECOND, TASK_FOREVER, &displayCallback);
 
 Scheduler taskManager; 
 ```
 
 Further, once you turn on the pump, you keep it running for `TWATER_INTERVAL` interval and then turn it off. Turning off a pump is also a task which only needs to run once for every time the pump is turned on:  
 ```cpp
-Task tWaterOff (WATERTIME*SECOND, TASK_ONCE, &waterOffCallback);
+Task tWaterOff (WATERTIME*TASK_SECOND, TASK_ONCE, &waterOffCallback);
 ```
 Example of the callback method:  
 ```cpp
@@ -41,14 +41,14 @@ or
 void waterCallback()
 {
     if(tWater.getIterations()) {
-    // If this is not the last iteration = turn the pump on
-    motorOn();
-    tWaterOff.set(parameters.watertime * TASK_SECOND, TASK_ONCE, &waterOffCallback);
-    tWaterOff.enableDelayed();
-    return;
-}
-// We could not reach target humidity – something is wrong
-    motorOff;
+        // If this is not the last iteration = turn the pump on
+        motorOn();
+        tWaterOff.set(parameters.watertime * TASK_SECOND, TASK_ONCE, &waterOffCallback);
+        tWaterOff.enableDelayed();
+        return;
+    }
+    // We could not reach target humidity - something is wrong
+    motorOff();
     taskManager.disableAll();
     tError.enable();
 }
@@ -61,7 +61,7 @@ void setup()
 {
     // ...
     tWater.setIterations(parameters.retries);
-    tWaterOff.setInterval(parameters.watertime * SECOND);
+    tWaterOff.setInterval(parameters.watertime * TASK_SECOND);
 
     taskManager.init();
     taskManager.addTask(tMeasure);
@@ -102,8 +102,8 @@ void  ledOffCallback()
     tLedBlinker.setCallback(&ledOnCallback);
 }
 
-setup(){}
-loop ()
+void setup() {}
+void loop()
 {
     ts.execute();
 }
@@ -148,6 +148,9 @@ The task will run initialization first, then immediately second pass, and then s
 In case of interrupt-driven program flow, tasks could be scheduled to run once to request asynchronous execution (request), and then re-enabled (restarted) again with a different callback method to process the results.  
 
 **Example:** event driven distance calculation for ultrasonic pulses. `EchoPin #6` triggers pin change interrupts on rising and falling edges to determine the length of ultrasonic pulse.
+
+**Note:** the interrupt handlers in this example do not call Task methods. They only store time stamps and flags, and the tasks act on them. This keeps the handlers short. On AVR boards an interrupt handler can also call Task methods directly, for example `restartDelayed()` or `disable()`.  
+
 ```cpp
 #include <DirectIO.h>
 #include <TaskScheduler.h>
@@ -162,23 +165,27 @@ Input<ECHOPIN>      pEcho;
 Scheduler r;
 
 void measureCallback();
+void measureCallbackWait();
 void displayCallback();
 void pingCalcCallback();
+void pingStartClock();
+void pingStopClock();
 
 Task  tMeasure(TASK_SECOND, TASK_FOREVER, &measureCallback, &r, true);
 Task  tDisplay(TASK_SECOND, TASK_FOREVER, &displayCallback, &r, true);
 Task  tPing(TASK_IMMEDIATE, TASK_ONCE, &pingCalcCallback, &r, false);
 
+// Shared with the interrupt handlers
 volatile bool          pulseBusy    = false;
 volatile bool          pulseTimeout = false;
-volatile unsigned long pulseStart   = 0; 
-volatile unsigned long pulseStop    = 0; 
+volatile unsigned long pulseStart   = 0;
+volatile unsigned long pulseStop    = 0;
 volatile unsigned long pingDistance = 0;
 
 void pingTrigger(unsigned long aTimeout)
 {
     if(pulseBusy) return;  // do not trigger if in the middle of a pulse
-    if(pEcho == HIGH) return; // do not trigger if ECHO pin is high    
+    if(pEcho == HIGH) return; // do not trigger if ECHO pin is high
 
     pulseBusy = true;
     pulseTimeout = false;
@@ -198,79 +205,92 @@ void pingTrigger(unsigned long aTimeout)
     enableInterrupt(ECHOPIN, &pingStartClock, RISING);
 }
 
-// Start clock on the rising edge of the ultrasonic pulse
-void pingStartClock() 
+// Interrupt handler: start clock on the rising edge of the ultrasonic pulse
+// The interrupt handlers only store time stamps and flags. They do not call Task methods
+void pingStartClock()
 {
     pulseStart = micros();
     disableInterrupt(ECHOPIN); // not sure this is necessary
     enableInterrupt(ECHOPIN, &pingStopClock, FALLING);
-    tPing.restartDelayed();
-} 
+}
 
-// Stop clock on the falling edge of the ultrasonic pulse 
-void pingStopClock() 
+// Interrupt handler: stop clock on the falling edge of the ultrasonic pulse
+void pingStopClock()
 {
     pulseStop = micros();
     disableInterrupt(ECHOPIN);
     pingDistance = pulseStop - pulseStart;
     pulseBusy = false;
-    tPing.disable(); // disable timeout 
 }
 
-// Stop clock because of the timeout – the wave did not return 
-void pingCalcCallback() 
+// Timeout task: runs once, aTimeout after the trigger
+void pingCalcCallback()
 {
-    if (pulseBusy)
+    disableInterrupt(ECHOPIN); // the interrupt handlers cannot run after this line
+    if (pulseBusy)             // the wave did not return in time
     {
-        pingStopClock();
+        pulseBusy = false;
+        pulseTimeout = true;
     }
-    pulseTimeout = true;
 }
 
-// Initial measure callback sets the trigger 
-void measureCallback() 
+// Initial measure callback sets the trigger
+void measureCallback()
 {
     if (pulseBusy) // already measuring, try again
-    {  
+    {
         tMeasure.enable();
         return;
     }
     pingTrigger(30); // 30 milliseconds or max range of ~5.1 meters
-    tMeasure.setCallback(&measureCallbackWait); 
+    tMeasure.setCallback(&measureCallbackWait);
 }
 
-// Wait for the measurement to 
-void measureCallbackWait() 
+// Wait for the measurement to complete
+void measureCallbackWait()
 {
     if (pulseBusy) return;
     tMeasure.setCallback(&measureCallback);
 }
 
-bool state = true;
-
-void displayCallback() 
+void displayCallback()
 {
     char d[256];
-    unsigned long cm = pingDistance * 17 / 100; // cm
-    snprintf(d, 256, "pulseStart = %8lu\tpulseStop=%8lu\tdistance, cm=%8lu", pulseStart, pulseStop, cm);
+
+    // Copy the values shared with the interrupt handlers with interrupts off,
+    // so that an interrupt cannot change a value while it is read
+    noInterrupts();
+    unsigned long start    = pulseStart;
+    unsigned long stop     = pulseStop;
+    unsigned long distance = pingDistance;
+    bool          timeout  = pulseTimeout;
+    interrupts();
+
+    if (timeout)
+    {
+        Serial.println("no echo (timeout)");
+        return;
+    }
+    unsigned long cm = distance * 17 / 100; // cm
+    snprintf(d, 256, "pulseStart = %8lu\tpulseStop=%8lu\tdistance, cm=%8lu", start, stop, cm);
     Serial.println(d);
 }
 
 void setup()
 {
-// put your setup code here, to run once:
+    // put your setup code here, to run once:
 
     Serial.begin(115200);
 
     pTrigger = LOW;
-    pEcho = LOW;  
-} 
+    pEcho = LOW;
+}
 
 void loop()
-{  
-    // put your main code here, to run repeatedly:  
-    r.execute(); 
-} 
+{
+    // put your main code here, to run repeatedly:
+    r.execute();
+}
 ```
 ### 5. Using `onEnable` and `onDisable` methods
 Consider a task to flash onboard LED for `5 second`s with random frequency. Task should be repeated every `30 seconds` indefinitely. Since frequency is random, there are two challenges:  
@@ -551,12 +571,12 @@ Obtain reference to specific `sensor_data` structure inside the common callback 
 void Measure() 
 {
     Task* T = ts.getCurrentTask();
-    Sensor_data& V = *((sensor_data*) T->getLtsPointer()); 
+    sensor_data& V = *((sensor_data*) T->getLtsPointer()); 
     // For t1, V will be pointing at s1
     // For t2, V will be pointing at s2
 
     // Alternatively use the Scheduler method:
-    Sensor_data& V1 = *((sensor_data*) ts.currentLts());
+    sensor_data& V1 = *((sensor_data*) ts.currentLts());
     … 
     V.distance = <calculate your values here>; 
 }
@@ -587,4 +607,5 @@ void setup ()
     …
     r.setHighPriorityScheduler(&hpr);
     r.enableAll(true); // this will recursively enable the higher priority tasks as well
-} 
+}
+```

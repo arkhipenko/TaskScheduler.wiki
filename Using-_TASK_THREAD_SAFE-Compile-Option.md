@@ -71,7 +71,7 @@ bool _task_dequeue_request(_task_request_t* req);
 
 // Define queue parameters
 #define TS_QUEUE_LEN 16
-#define TS_ENQUEUE_WAIT_MS 10  // Max wait time for enqueue
+#define TS_ENQUEUE_WAIT_MS 10  // Max wait time for enqueue (ms)
 #define TS_DEQUEUE_WAIT_MS 0   // No wait for dequeue
 
 // Queue variables
@@ -96,11 +96,11 @@ bool _task_enqueue_request(_task_request_t* req) {
     BaseType_t xHigherPriorityTaskWokenByPost = pdFALSE;
     BaseType_t rc = xQueueSendFromISR(tsQueue, req, &xHigherPriorityTaskWokenByPost);
     if (xHigherPriorityTaskWokenByPost) portYIELD_FROM_ISR();
-    return rc;
+    return (rc == pdTRUE);
   }
   else {
     // Called from normal task context
-    return xQueueSend(tsQueue, req, TS_ENQUEUE_WAIT_MS);
+    return (xQueueSend(tsQueue, req, pdMS_TO_TICKS(TS_ENQUEUE_WAIT_MS)) == pdTRUE);
   }
 }
 
@@ -111,11 +111,11 @@ bool _task_dequeue_request(_task_request_t* req) {
     BaseType_t xHigherPriorityTaskWokenByPost = pdFALSE;
     BaseType_t rc = xQueueReceiveFromISR(tsQueue, req, &xHigherPriorityTaskWokenByPost);
     if (xHigherPriorityTaskWokenByPost) portYIELD_FROM_ISR();
-    return rc;
+    return (rc == pdTRUE);
   }
   else {
     // Called from normal task context
-    return xQueueReceive(tsQueue, req, TS_DEQUEUE_WAIT_MS);
+    return (xQueueReceive(tsQueue, req, TS_DEQUEUE_WAIT_MS) == pdTRUE);
   }
 }
 ```
@@ -242,10 +242,10 @@ if (!success) {
 
 Request queue size calculation:
 ```
-Queue Memory = TS_QUEUE_LEN × sizeof(_task_request_t)
-             = TS_QUEUE_LEN × ~40 bytes
-             = 640 bytes (for TS_QUEUE_LEN=16)
+Queue Memory = TS_QUEUE_LEN * sizeof(_task_request_t)
+             = 16 * 32 bytes = 512 bytes (32-bit MCU, TS_QUEUE_LEN=16)
 ```
+`sizeof(_task_request_t)` depends on the platform. The structure holds the request type, one pointer, five `unsigned long` parameters and a 16-bit stamp. With 4-byte pointers and 4-byte `unsigned long` (ESP32, for example) it takes 32 bytes.
 
 ### 5. Thread Safety Guidelines
 
@@ -264,9 +264,8 @@ Queue Memory = TS_QUEUE_LEN × sizeof(_task_request_t)
 
 ### Check Queue Status
 
-Monitor for:
-- Queue overflow messages
-- Failed enqueue operations
+The library prints no diagnostic messages. Monitor for:
+- `requestAction()` returning `false` (the queue is full, or the queue functions are not defined)
 - Request processing delays
 
 ### Common Issues
@@ -278,30 +277,24 @@ Monitor for:
 
 ## Performance Considerations
 
-- Request processing adds minimal overhead (~microseconds per request)
-- Queue access is lock-free in most RTOS implementations
-- ISR-safe operations use optimized queue functions
-- Bulk request processing is efficient (all processed in one pass)
+- `execute()` calls your `_task_dequeue_request()` at the start of each pass and before each task, also when the queue is empty. Keep this function short and do not let it wait (see `TS_DEQUEUE_WAIT_MS` above).
+- All queued requests are processed together, in the order they were received.
+- The time one request takes depends on your queue functions. The library does not measure it.
 
 ## Platform Support
 
-### Tested Platforms
-- ESP32 (FreeRTOS)
-- ESP8266 (RTOS SDK)
-- STM32 (FreeRTOS)
-- Generic FreeRTOS implementations
-- Zephyr RTOS
+### Built and tested by the project
+- ESP32 with FreeRTOS (Arduino core): example 30 (`Scheduler_example30_THREAD_SAFE`) is compiled by the automated builds of the project.
+- Linux host: the unit tests run the request path with a queue from the C++ standard library.
+
+### Other systems
+The two queue functions are the only part that depends on the operating system. On other systems (ESP8266 RTOS SDK, STM32 with FreeRTOS, Zephyr) write them with the queue functions of that system. The automated builds of the project do not cover these systems.
 
 ### Platform-Specific Notes
 
-**ESP32/ESP8266:**
+**ESP32:**
 - Use `IRAM_ATTR` for ISR functions
-- Queue functions automatically handle ISR context
-- Built-in `xPortInIsrContext()` detection
-
-**STM32:**
-- Ensure FreeRTOS is properly configured
-- May need CMSIS wrapper functions
+- The example queue functions above detect interrupt context with `xPortInIsrContext()`. The Espressif FreeRTOS port provides this function; another port can use a different name
 
 ## Reference
 

@@ -2,7 +2,7 @@
 
 This page previously held a single monolithic copy of every other wiki page. With the v4.0.7 refresh, the wiki is now maintained exclusively on the individual topic pages below. Keeping a duplicate long-form version in sync was producing drift: the same fact was stated in two places with different wording, and updates landed on one page but not the other.
 
-If you want a single printable / searchable document, grab `code/extras/wiki.pdf` from the repository - that file is regenerated periodically from the topic pages.
+There is no current single-file version of the documentation. The PDF in the `extras` folder of the repository is out of date: the offline documents were retired in May 2020.
 
 ---
 
@@ -28,7 +28,7 @@ If you want a single printable / searchable document, grab `code/extras/wiki.pdf
 ## External references
 
 - Doxygen-generated reference: https://arkhipenko.github.io/ts - auto-generated from source comments; useful for a flat searchable view of every method with its full signature.
-- Source of truth for compile-time constants and method signatures: [`code/src/TaskSchedulerDeclarations.h`](https://github.com/arkhipenko/TaskScheduler/blob/master/src/TaskSchedulerDeclarations.h) in the repository.
+- Source of truth for compile-time constants and method signatures: [`src/TaskSchedulerDeclarations.h`](https://github.com/arkhipenko/TaskScheduler/blob/master/src/TaskSchedulerDeclarations.h) in the repository.
 
 ---
 

@@ -8,13 +8,13 @@
 * [void deleteTask(Task& aTask)](#void-deletetasktask-atask)
 * [void allowSleep(bool aState)](#void-allowsleepbool-astate)
 * [void setSleepMethod(SleepCallback aCallback)](#void-setsleepmethodsleepcallback-acallback)
-* [void enableAll(bool aRecursive = true)](#void-enableallbool-arecursive-true)
-* [void disableAll(bool aRecursive = true)](#void-disableallbool-arecursive-true)
+* [void enableAll(bool aRecursive = true)](#void-enableallbool-arecursive--true)
+* [void disableAll(bool aRecursive = true)](#void-disableallbool-arecursive--true)
 * [Task* getCurrentTask()](#task-getcurrenttask)
 * [Task* getFirstTask()](#task-getfirsttask)
 * [Task* getLastTask()](#task-getlasttask)
 * [void* currentLts()](#void-currentlts)
-* [void startNow (bool aRecursive = true)](#void-startnow-bool-arecursive-true)
+* [void startNow (bool aRecursive = true)](#void-startnow-bool-arecursive--true)
 * [long timeUntilNextIteration (Task& aTask)](#long-timeuntilnextiteration-task-atask)
 * [bool execute()](#bool-execute)
 * [bool isOverrun()](#bool-isoverrun)
@@ -32,14 +32,16 @@
 * [void disable()](#void-disable)
 * [void resume()](#void-resume)
 * [void pause()](#void-pause)
+* [bool isEnabled()](#bool-isenabled)
+* [_task_scheduler_state_t getState()](#_task_scheduler_state_t-getstate)
 #### [TASK PRIORITY:](#task-priority-1)
 * [void setHighPriorityScheduler(Scheduler* aScheduler)](#void-sethighpriorityschedulerscheduler-ascheduler)
 * [static Scheduler& currentScheduler()](#static-scheduler-currentscheduler)
 #### [CPU LOAD MONITORING:](#cpu-load-monitoring-1)
 * [void cpuLoadReset()](#void-cpuloadreset)
-* [void getCpuLoadCycle()](#void-getcpuloadcycle)
-* [void getCpuLoadIdle()](#void-getcpuloadidle)
-* [void getCpuLoadTotal()](#void-getcpuloadtotal)
+* [unsigned long getCpuLoadCycle()](#unsigned-long-getcpuloadcycle)
+* [unsigned long getCpuLoadIdle()](#unsigned-long-getcpuloadidle)
+* [unsigned long getCpuLoadTotal()](#unsigned-long-getcpuloadtotal)
 #### [CONSTANTS](#constants-1)
 
 ---
@@ -295,6 +297,22 @@ Pauses scheduling (following the previous resume directive).
 
   ** NOTE: `pause`/`resume` stop the execution of callback methods (and StatusRequest objects), but still evaluate sleep conditions and put microcontroller to sleep if this feature is enabled.
 
+* ##### bool isEnabled()
+```cpp
+bool isEnabled();
+```
+Returns `true` if the scheduler is enabled, and `false` after `disable()`. Only `enable()` and `disable()` change this value. `pause()`, `resume()` and the internal state returned by `getState()` do not. Available from v4.1.0.
+
+* ##### _task_scheduler_state_t getState()
+```cpp
+_task_scheduler_state_t getState();
+```
+Returns the internal state of the scheduler. Use it for diagnostics. Available from v4.1.0. The values are:
+
+  * `TASK_SCHED_IDLE` - the scheduler is not inside `execute()` and no change of the task chain is in progress
+  * `TASK_SCHED_RUNNING` - the scheduler is inside `execute()`
+  * `TASK_SCHED_MODIFYING` - `addTask()`, `deleteTask()`, `enableAll()`, `disableAll()` or `startNow()` is changing the task chain
+
 ---
 #### TASK PRIORITY:
 * ##### void setHighPriorityScheduler(Scheduler* aScheduler)
@@ -330,21 +348,21 @@ This method resets the CPU monitoring variables to their initial values and rest
 
 **NOTE:**  All statistics are presented in microseconds using `micros()` method. Because `micros()` is `unsigned long`, it rolls over (resets to 0) approximately every 72 minutes. It is necessary to call `cpuLoadReset()` once every hour or so to reset statistics collection. Otherwise, after 72 minutes, the statistics will change drastically and will present incorrect information. 
 
-* ##### void getCpuLoadCycle()
+* ##### unsigned long getCpuLoadCycle()
 ```cpp
-void getCpuLoadCycle();
+unsigned long getCpuLoadCycle();
 ```
 This method returns a number of microseconds spent in _scheduling overhead_ since the last reset of CPU load statistics. This number does not include the runtime of the callback methods - just the time spent by a scheduler in preparation and post-processing of the task scheduling. 
 
-* ##### void getCpuLoadIdle()
+* ##### unsigned long getCpuLoadIdle()
 ```cpp
-void getCpuLoadIdle();
+unsigned long getCpuLoadIdle();
 ```
 This method returns a number of microseconds spent in _IDLE Sleep_ mode since the last reset of CPU load statistics. If IDLE sleep is not supported (i.e., esp8266 or esp32) then a number of microseconds in the delay method is used (delay while yielding to the WiFi stack processing). 
 
-* ##### void getCpuLoadTotal()
+* ##### unsigned long getCpuLoadTotal()
 ```cpp
-void getCpuLoadTotal();
+unsigned long getCpuLoadTotal();
 ```
 This method returns a total number of microseconds since the last reset of CPU load statistics. This number is important for detemination of relative time spent in idle vs. processing mode.  
 
