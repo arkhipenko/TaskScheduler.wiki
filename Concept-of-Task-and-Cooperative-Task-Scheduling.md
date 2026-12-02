@@ -151,7 +151,7 @@ which will deactivate it regardless of where in the execution cycle the task cur
 ```cpp
 #define _TASK_ISR_SUPPORT
 ```
-…will place a few Task control methods into IRAM on **espressif chips (ESP8266 / ESP32)** so they can be safely called from interrupt service routines. Combine with `_TASK_THREAD_SAFE` to queue requests from an ISR for later processing by the scheduler.
+…will place a few Task control methods into IRAM on **espressif chips (ESP8266 / ESP32)** so they can be safely called from interrupt service routines. Combine with `_TASK_THREAD_SAFE` to queue requests from an ISR for later processing by the scheduler. On ESP32 it can be combined with `_TASK_NON_ARDUINO` from v4.1.2 (earlier versions also needed `_TASK_SLEEP_ON_IDLE_RUN` to compile).
 
 ```cpp
 #define _TASK_THREAD_SAFE

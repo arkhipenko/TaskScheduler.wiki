@@ -1,5 +1,10 @@
 # TaskScheduler
 ### Changelog:
+   * #### v4.1.2:
+     _2026-12-02:_
+      * bug fix: on ESP32, `_TASK_NON_ARDUINO` with `_TASK_ISR_SUPPORT` did not compile (`IRAM_ATTR` was undefined) unless `_TASK_SLEEP_ON_IDLE_RUN` was also set. `IRAM_ATTR` is defined in `esp_attr.h`, which `Arduino.h` includes. The library now includes `esp_attr.h` itself.
+      * examples: example 29 has a second build environment, `esp32dev_isr`, with `_TASK_ISR_SUPPORT` and without `_TASK_SLEEP_ON_IDLE_RUN`. CI builds it.
+
    * #### v4.1.1:
      _2026-10-21:_
       * bug fix: `_TASK_NON_ARDUINO` in a split build (`_TASK_HEADER_AND_CPP`). The time and yield hooks were declared `static`, so `TaskScheduler.cpp` could not use the user's definitions, and newer compilers (GCC 14, PlatformIO `espressif32` 8.0.0) fail to link example 29. In a split build the hooks now have external linkage: define them, not `static`, in any one source file. Header-only builds are unchanged.
