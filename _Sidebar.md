@@ -1,6 +1,8 @@
 # Overview
 ### [Home](Home)
 
+### [Tutorials](Tutorials)
+
 ### [Changelog](Changelog)
 
 # API Documentation

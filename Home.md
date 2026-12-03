@@ -52,6 +52,9 @@ Memory requirements: 46 bytes (plain vanilla), 57 bytes (IDLE sleep, WDT and LTS
 ---
 ![TaskScheduler process diagram](https://github.com/arkhipenko/TaskScheduler/raw/master/extras/TaskScheduler_html.png)
 ---
+### New to TaskScheduler?
+Start with the [**Tutorials**](https://github.com/arkhipenko/TaskScheduler/wiki/Tutorials): common jobs, the usual solution and where it fails, and the same job with tasks.
+
 ### Change log
 Check the changes [here](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog)
 

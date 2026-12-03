@@ -11,6 +11,10 @@ There is no current single-file version of the documentation. The PDF in the `ex
 - [Home](https://github.com/arkhipenko/TaskScheduler/wiki/Home) - feature list, supported platforms, top-level table of contents.
 - [Changelog](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog) - release notes from v1.0.0 through the current release.
 
+## Tutorials
+
+- [Tutorials](https://github.com/arkhipenko/TaskScheduler/wiki/Tutorials) - common jobs solved first in the usual way and then with tasks. The sketches are in the `examples/Tutorials` folder of the repository.
+
 ## Concepts
 
 - [Concept of Task and Cooperative Task Scheduling](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling) - what a Task is, what a Scheduler is, the full list of `_TASK_*` compile-time options, and task priority / cooperative multitasking guidance.

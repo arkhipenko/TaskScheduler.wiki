@@ -149,7 +149,7 @@ In case of interrupt-driven program flow, tasks could be scheduled to run once t
 
 **Example:** event driven distance calculation for ultrasonic pulses. `EchoPin #6` triggers pin change interrupts on rising and falling edges to determine the length of ultrasonic pulse.
 
-**Note:** the interrupt handlers in this example do not call Task methods. They only store time stamps and flags, and the tasks act on them. This keeps the handlers short. On AVR boards an interrupt handler can also call Task methods directly, for example `restartDelayed()` or `disable()`.  
+**Note:** the interrupt handlers in this example do not call Task methods. They only store time stamps and flags, and the tasks act on them. This keeps the handlers short. On AVR boards an interrupt handler can also call Task methods directly, for example `restartDelayed()` or `disable()`. Keep such calls rare and prefer a flag that a task reads: the scheduler does not turn interrupts off while it updates a task, so a call can arrive in the middle of an update.  
 
 ```cpp
 #include <DirectIO.h>
