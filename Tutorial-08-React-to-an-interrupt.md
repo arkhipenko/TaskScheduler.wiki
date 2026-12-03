@@ -147,4 +147,4 @@ The sketch prints `reaction, us`: the time from the last pulse to the start of t
 - **Only the time of the last pulse is stored.** If you need the time of each pulse, the handler must store them in a small buffer.
 - **The rules for data shared with a handler stay.** Cooperative scheduling removes conflicts between tasks. It does not remove conflicts between a task and an interrupt handler.
 
-**Next:** [Tutorial 11: Share data without locks on ESP32](https://github.com/arkhipenko/TaskScheduler/wiki/Tutorial-11-Share-data-without-locks-on-ESP32)
+**Next:** [Tutorial 9: Find the slow task](https://github.com/arkhipenko/TaskScheduler/wiki/Tutorial-09-Find-the-slow-task)

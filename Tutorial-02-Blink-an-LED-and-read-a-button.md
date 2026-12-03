@@ -168,4 +168,4 @@ The library costs about 2300 bytes of flash and about 120 bytes of RAM in this s
 - **A press shorter than 20 ms can be lost.** Use a shorter interval, or an interrupt ([tutorial 8](https://github.com/arkhipenko/TaskScheduler/wiki/Tutorial-08-React-to-an-interrupt)).
 - **For two simple jobs, `millis()` is sufficient.** The scheduler helps more when there are many jobs, or when jobs start, stop and change their rate.
 
-**Next:** [Tutorial 5: Read a slow sensor without `delay()`](https://github.com/arkhipenko/TaskScheduler/wiki/Tutorial-05-Read-a-slow-sensor-without-delay)
+**Next:** [Tutorial 3: Beep three times and always end silent](https://github.com/arkhipenko/TaskScheduler/wiki/Tutorial-03-Beep-three-times-and-always-end-silent)

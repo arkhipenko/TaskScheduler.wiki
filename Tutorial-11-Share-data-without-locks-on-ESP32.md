@@ -137,3 +137,5 @@ The two sketches build for ESP32 (Arduino core 3.3.9), the first one with the tw
 - **Calls from other threads go through a queue.** To control a Task from a different RTOS task, see [Using `_TASK_THREAD_SAFE`](https://github.com/arkhipenko/TaskScheduler/wiki/Using-_TASK_THREAD_SAFE-Compile-Option).
 
 You can use the two together: RTOS tasks for the work that must run in parallel, and TaskScheduler tasks in one thread for the application logic.
+
+**Next:** [Tutorial 12: A complete irrigation controller](https://github.com/arkhipenko/TaskScheduler/wiki/Tutorial-12-A-complete-irrigation-controller)

@@ -131,4 +131,4 @@ Both sketches print this value with each reading. Run them on your board and com
 - **The read comes after 100 ms or a little later.** If a different callback runs when the time comes, the read waits until that callback returns. This is correct for a settle time. It is not sufficient where the time must be accurate.
 - **Short waits stay.** `analogRead()` takes about 100 microseconds on an Uno (Arduino reference). That is short enough for most sketches.
 
-**Next:** [Tutorial 8: React to an interrupt](https://github.com/arkhipenko/TaskScheduler/wiki/Tutorial-08-React-to-an-interrupt)
+**Next:** [Tutorial 6: Process many items without a long loop](https://github.com/arkhipenko/TaskScheduler/wiki/Tutorial-06-Process-many-items-without-a-long-loop)

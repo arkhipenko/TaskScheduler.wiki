@@ -1,16 +1,64 @@
 # Welcome to the TaskScheduler wiki!
-***  
-Big Thank you to:    
-   
-**Doanh Văn Lương** (aka [tarzan115](https://github.com/tarzan115)) for creating this wiki based on my documentation! (I always wanted to do it, and always did not find the time.)   
-   
-And to **Uri Shaked** for creating [Wokwi](https://wokwi.com/) - an online Arduino learning platform and [TaskScheduler playground](https://wokwi.com/playground/task-scheduler).   
-    
-Check out other libraries: [Dictionary](https://github.com/arkhipenko/Dictionary), [EspBootstrap](https://github.com/arkhipenko/EspBootstrap), [AverageFilter](https://github.com/arkhipenko/AverageFilter), and [other](https://github.com/arkhipenko?tab=repositories). 
-
 ***
 ## Task Scheduler
 **Cooperative multitasking for Arduino microcontrollers**   
+
+### New to TaskScheduler?
+TaskScheduler lets one sketch do several jobs at the same time, with no `delay()` and no RTOS.
+
+- Your program is a set of tasks. Each task has a callback function, an interval and a number of runs.
+- The scheduler calls one callback at a time. A callback runs to its end. The scheduler never stops one callback to run another.
+- What you get: data that tasks share cannot change in the middle of a callback. You need no locks and no separate stack for each task.
+- What you pay: one slow callback delays all the other tasks. Each callback must return quickly.
+
+### Quick start
+Install the library: in the Arduino IDE open the Library Manager and search for `TaskScheduler`. With PlatformIO add `arkhipenko/TaskScheduler` to `lib_deps`.
+
+```cpp
+#include <TaskScheduler.h>
+
+// Callback prototypes
+void blinkCallback();
+void printCallback();
+
+Scheduler ts;
+
+// A task: interval, number of runs, callback, scheduler, enabled
+Task tBlink(500 * TASK_MILLISECOND, TASK_FOREVER, &blinkCallback, &ts, true);
+Task tPrint(2 * TASK_SECOND,        TASK_FOREVER, &printCallback, &ts, true);
+
+bool ledOn = false;
+
+void blinkCallback() {
+  ledOn = !ledOn;
+  digitalWrite(LED_BUILTIN, ledOn ? HIGH : LOW);
+}
+
+void printCallback() {
+  Serial.print(F("seconds since start: "));
+  Serial.println(millis() / 1000);
+}
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(LED_BUILTIN, OUTPUT);
+  ts.startNow();                       // task timing starts here, at the end of setup()
+}
+
+void loop() {
+  ts.execute();                        // the scheduler runs the tasks that are due
+}
+```
+
+This sketch is in the library: [`Tutorial00_QuickStart`](https://github.com/arkhipenko/TaskScheduler/tree/master/examples/Tutorials/Tutorial00_QuickStart).
+
+### Learning path
+1. [**Tutorials**](https://github.com/arkhipenko/TaskScheduler/wiki/Tutorials) - 12 common jobs, from two LEDs to a complete controller. Each one shows the usual solution, where it fails, and the same job with tasks.
+2. [**Writing cooperative callbacks**](https://github.com/arkhipenko/TaskScheduler/wiki/Writing-cooperative-callbacks) - the rules for callbacks on one page.
+3. [**Common mistakes**](https://github.com/arkhipenko/TaskScheduler/wiki/Common-mistakes) - when a sketch does not do what you expect.
+4. [**Concept**](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling) and [**Compile options**](https://github.com/arkhipenko/TaskScheduler/wiki/Compile-options) - how the library works and which parts you can turn on.
+5. [**API documentation**](https://github.com/arkhipenko/TaskScheduler/wiki/API-Documentation) - all methods.
+6. [**TaskScheduler or an RTOS?**](https://github.com/arkhipenko/TaskScheduler/wiki/TaskScheduler-or-an-RTOS) - how to select the tool for a project.
 
 ### OVERVIEW:
 A lightweight implementation of cooperative multitasking (task scheduling) supporting:  
@@ -52,23 +100,24 @@ Memory requirements: 46 bytes (plain vanilla), 57 bytes (IDLE sleep, WDT and LTS
 ---
 ![TaskScheduler process diagram](https://github.com/arkhipenko/TaskScheduler/raw/master/extras/TaskScheduler_html.png)
 ---
-### New to TaskScheduler?
-Start with the [**Tutorials**](https://github.com/arkhipenko/TaskScheduler/wiki/Tutorials): common jobs, the usual solution and where it fails, and the same job with tasks.
-
 ### Change log
 Check the changes [here](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog)
 
 ### Table Of Content:
-1. [**Concept of Task and Cooperative Task Scheduling**](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling) 
+1. [**Tutorials**](https://github.com/arkhipenko/TaskScheduler/wiki/Tutorials) - 12 tutorials from simple jobs to complex ones
+2. [**Concept of Task and Cooperative Task Scheduling**](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling) 
    * [Task](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling#task)
       * [Tasks](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling#tasks)
       * [Schedulers](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling#schedulers)
       * [TaskScheduler](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling#taskscheduler)
-   * [Compile parameters.](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling#compile-parameters-1)
    * [Task priority and cooperative multitasking.](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling#task-priority-and-cooperative-multitasking-1)  
-
-2. **API documentation** - [wiki reference](https://github.com/arkhipenko/TaskScheduler/wiki/API-Documentation) (the canonical source) or [Doxygen-generated reference](https://arkhipenko.github.io/ts) (parallel auto-generated view)
-3. [**Implementation scenarios and ideas**](https://github.com/arkhipenko/TaskScheduler/wiki/Implementation-scenarios-and-ideas)  
+3. [**Compile options**](https://github.com/arkhipenko/TaskScheduler/wiki/Compile-options)
+4. [**Writing cooperative callbacks**](https://github.com/arkhipenko/TaskScheduler/wiki/Writing-cooperative-callbacks)
+5. [**Common mistakes**](https://github.com/arkhipenko/TaskScheduler/wiki/Common-mistakes)
+6. [**Examples index**](https://github.com/arkhipenko/TaskScheduler/wiki/Examples-index)
+7. [**TaskScheduler or an RTOS?**](https://github.com/arkhipenko/TaskScheduler/wiki/TaskScheduler-or-an-RTOS)
+8. **API documentation** - [wiki reference](https://github.com/arkhipenko/TaskScheduler/wiki/API-Documentation) (the canonical source) or [Doxygen-generated reference](https://arkhipenko.github.io/ts) (parallel auto-generated view)
+9. [**Implementation scenarios and ideas**](https://github.com/arkhipenko/TaskScheduler/wiki/Implementation-scenarios-and-ideas)  
    [1. Event driven programming](https://github.com/arkhipenko/TaskScheduler/wiki/Implementation-scenarios-and-ideas/#1-event-driven-programming)  
    [2. **"Native"** support for finite state machine](https://github.com/arkhipenko/TaskScheduler/wiki/Implementation-scenarios-and-ideas/#2-native-support-for-finite-state-machine)  
    [3. Multiple possible callbacks for task](https://github.com/arkhipenko/TaskScheduler/wiki/Implementation-scenarios-and-ideas/#3-multiple-possible-callbacks-for-task)  
@@ -77,7 +126,10 @@ Check the changes [here](https://github.com/arkhipenko/TaskScheduler/wiki/Change
    [6. Using status request objects](https://github.com/arkhipenko/TaskScheduler/wiki/Implementation-scenarios-and-ideas/#6-using-status-request-objects)  
    [7. Using local task storage pointer](https://github.com/arkhipenko/TaskScheduler/wiki/Implementation-scenarios-and-ideas/#7-using-local-task-storage-pointer)  
    [8. Enabling task prioritization](https://github.com/arkhipenko/TaskScheduler/wiki/Implementation-scenarios-and-ideas/#8-enabling-task-prioritization)  
-4. **Futher information**  
+10. [**Creating TaskScheduler friendly libraries**](https://github.com/arkhipenko/TaskScheduler/wiki/Creating-TaskScheduler---friendly-libraries)
+11. [**Using `_TASK_THREAD_SAFE` Compile Option**](https://github.com/arkhipenko/TaskScheduler/wiki/Using-_TASK_THREAD_SAFE-Compile-Option)
+12. [**Changelog**](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog)
+13. **Further information**  
    Please refer to examples, provided with `TaskScheduler` package for further information and implementation options.
 
    Real time examples of `TaskScheduler` are available here:
@@ -86,4 +138,13 @@ Check the changes [here](https://github.com/arkhipenko/TaskScheduler/wiki/Change
       3.	[http://www.instructables.com/id/Arduino-Nano-based-Hexbug-Scarab-Robotic-Spider](http://www.instructables.com/id/Arduino-Nano-based-Hexbug-Scarab-Robotic-Spider)
       4.	[http://www.instructables.com/id/Interactive-Predator-Costume-With-Head-Tracking-Pl/](http://www.instructables.com/id/Interactive-Predator-Costume-With-Head-Tracking-Pl/)
       5.	[https://www.instructables.com/id/Portable-Party-Lights/](https://www.instructables.com/id/Portable-Party-Lights/)
-  
+
+***
+### Thanks
+Big Thank you to:    
+   
+**Doanh Văn Lương** (aka [tarzan115](https://github.com/tarzan115)) for creating this wiki based on my documentation! (I always wanted to do it, and always did not find the time.)   
+   
+And to **Uri Shaked** for creating [Wokwi](https://wokwi.com/) - an online Arduino learning platform and [TaskScheduler playground](https://wokwi.com/playground/task-scheduler).   
+    
+Check out other libraries: [Dictionary](https://github.com/arkhipenko/Dictionary), [EspBootstrap](https://github.com/arkhipenko/EspBootstrap), [AverageFilter](https://github.com/arkhipenko/AverageFilter), and [other](https://github.com/arkhipenko?tab=repositories).

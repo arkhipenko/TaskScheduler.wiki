@@ -8,16 +8,24 @@ There is no current single-file version of the documentation. The PDF in the `ex
 
 ## Overview
 
-- [Home](https://github.com/arkhipenko/TaskScheduler/wiki/Home) - feature list, supported platforms, top-level table of contents.
+- [Home](https://github.com/arkhipenko/TaskScheduler/wiki/Home) - why cooperative multitasking, quick start, learning path, feature list, supported platforms, table of contents.
 - [Changelog](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog) - release notes from v1.0.0 through the current release.
 
 ## Tutorials
 
-- [Tutorials](https://github.com/arkhipenko/TaskScheduler/wiki/Tutorials) - common jobs solved first in the usual way and then with tasks. The sketches are in the `examples/Tutorials` folder of the repository.
+- [Tutorials](https://github.com/arkhipenko/TaskScheduler/wiki/Tutorials) - 12 common jobs solved first in the usual way and then with tasks. The sketches are in the `examples/Tutorials` folder of the repository.
+
+## Guides
+
+- [Writing cooperative callbacks](https://github.com/arkhipenko/TaskScheduler/wiki/Writing-cooperative-callbacks) - the rules for callbacks, with code for each rule.
+- [Common mistakes](https://github.com/arkhipenko/TaskScheduler/wiki/Common-mistakes) - signs, causes and corrections.
+- [TaskScheduler or an RTOS?](https://github.com/arkhipenko/TaskScheduler/wiki/TaskScheduler-or-an-RTOS) - cooperative and preemptive scheduling, how to select, how to use the two together.
+- [Examples index](https://github.com/arkhipenko/TaskScheduler/wiki/Examples-index) - all example sketches of the library with their compile options.
 
 ## Concepts
 
-- [Concept of Task and Cooperative Task Scheduling](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling) - what a Task is, what a Scheduler is, the full list of `_TASK_*` compile-time options, and task priority / cooperative multitasking guidance.
+- [Concept of Task and Cooperative Task Scheduling](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling) - what a Task is, what a Scheduler is, and task priority layers.
+- [Compile options](https://github.com/arkhipenko/TaskScheduler/wiki/Compile-options) - the full list of `_TASK_*` compile-time options.
 - [Implementation scenarios and ideas](https://github.com/arkhipenko/TaskScheduler/wiki/Implementation-scenarios-and-ideas) - eight worked scenarios (event-driven, FSM, multi-callback, ISR-driven, onEnable/onDisable, StatusRequest, LTS pointer, prioritization).
 - [Creating TaskScheduler-friendly libraries](https://github.com/arkhipenko/TaskScheduler/wiki/Creating-TaskScheduler---friendly-libraries) - how to design non-blocking library APIs that compose cleanly with cooperative scheduling.
 - [Using `_TASK_THREAD_SAFE` Compile Option](https://github.com/arkhipenko/TaskScheduler/wiki/Using-_TASK_THREAD_SAFE-Compile-Option) - the request-queue model for FreeRTOS / Zephyr / multi-core use, with a worked FreeRTOS queue example.
