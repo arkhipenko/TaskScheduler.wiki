@@ -4,7 +4,7 @@
 * `TaskCallback (former void *())`  
 * `TaskOnDisable (former void *())`  
 * `TaskOnEnable (former bool *())`  
-both variants (void/bool and Task… types are supported)
+both variants (void/bool and Task... types) are supported
 
 
 ## [TASKS](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task)
@@ -56,7 +56,8 @@ both variants (void/bool and Task… types are supported)
 * [void resetTimeout()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#void-resettimeout)
 * [unsigned long getTimeout()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#unsigned-long-gettimeout)
 * [long untilTimeout()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#long-untiltimeout)
-* [bool timedOut()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#bool-timedout)
+* [bool isTimedOut()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#bool-istimedout)
+* [bool timedOut()](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#bool-timedout) (deprecated)
 #### [STATUS REQUEST METHODS:](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#status-request-methods-1)
 * [bool waitFor(StatusRequest* aStatusRequest, unsigned long aInterval = 0, long aIterations = 1)](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#bool-waitforstatusrequest-astatusrequest-unsigned-long-ainterval--0-long-aiterations--1)
 * [bool waitForDelayed(StatusRequest* aStatusRequest, unsigned long aInterval = 0, long aIterations = 1)](https://github.com/arkhipenko/TaskScheduler/wiki/API-Task#bool-waitfordelayedstatusrequest-astatusrequest-unsigned-long-ainterval--0-long-aiterations--1)

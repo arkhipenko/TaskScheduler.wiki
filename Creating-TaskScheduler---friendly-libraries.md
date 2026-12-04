@@ -10,11 +10,11 @@ Example: libraries to read sensor values.
 Example: mesh network libraries.
 
 ## Typical issues 
-**Single operations** oriented libraries deal with I/O (hardware, telecommunications, measurements) very frequently require delays to "wait" for events, data, hardware to become ready, etc. Those libraries are often implemented in a synchronous way, i.e., the whole process stops until library finishes processing, while in many cases, library is just waiting for something to happen. Since most micro-controllers are single-processor/single thread devices, everything else stops as well.
+**Single operations** oriented libraries that deal with I/O (hardware, telecommunications, measurements) very frequently require delays to "wait" for events, data, hardware to become ready, etc. Those libraries are often implemented in a synchronous way, i.e., the whole process stops until library finishes processing, while in many cases, library is just waiting for something to happen. Since most micro-controllers are single-processor/single thread devices, everything else stops as well.
 
-**Repetitive process** oriented libraries often implement their own scheduling mechanism which is embedded and hidden from the developers, and does not play weell with external schedulers, like TaskScheduler.
+**Repetitive process** oriented libraries often implement their own scheduling mechanism which is embedded and hidden from the developers, and does not play well with external schedulers, like TaskScheduler.
 
-## How to re-write a library in a TaskScheduler-fiendly way
+## How to re-write a library in a TaskScheduler-friendly way
 ### Single operations oriented libraries
 
 The solution is quite simple - re-write the library in an asynchronous way. That means avoiding blocking operations (like `delay()` or `pulseIn()`), and splitting methods which require waiting into request/response pairs.  
@@ -57,7 +57,7 @@ uint16_t Weather::makeMeasurment(uint8_t command)
 	return mesurment;
 }
 ```
-Let see what we can do to make this library TaskScheduler friendly.   
+Let's see what we can do to make this library TaskScheduler friendly.   
 I would split the method into two separate ones: request measurement, and respond with a value.
 ```c++
 void Weather::requestMeasurment(uint8_t command)
@@ -126,11 +126,11 @@ Now to initiate measurement you need to do this:
 tMeasure.restartDelayed();
 ```
 And when tMeasure task completes, which you can detect by either using tMeasure's StatusRequest object, or by periodically checking `tMeasure.isEnabled()` method, you have your value.
-Your other tasks will have a chance to run while the humidity sensor is doing it's hardware things, without waiting.   
+Your other tasks will have a chance to run while the humidity sensor is doing its hardware things, without waiting.   
 
 **NOTE:** To be completely fail-safe, a well-written request/read methods pair should include some kind of workflow enforcement:
 * check that `request` method was executed before `read` method was called
-* check that enough time have passed between `request` and `read` methods (by using `millis()` method for instance) and return some error value otherwise. 
+* check that enough time has passed between `request` and `read` methods (by using `millis()` method for instance) and return some error value otherwise. 
 
 ### Repetitive process oriented libraries
 
@@ -139,14 +139,14 @@ It could be completely encapsulated into the library hiding even the `loop()` me
 Some libraries use a copy of TaskScheduler in a rebranded, but not refactored manner, making it impossible to utilize later versions of TaskScheduler concurrently.   
 Example: [BlackEdder / painlessMesh](https://gitlab.com/BlackEdder/painlessMesh) - because `painlessScheduler` has not been refactored, using `TaskScheduler` library in parallel leads to multiple definition errors at compile time.
 
-**My recommendation are:**
+**My recommendations are:**
 * Create a library _using_ TaskScheduler, not _embedding_ it
 * Share the scheduler
 * Document and explain exactly what Tasks and compilation directives are required by the library, so developer does not interfere with the flow logic of your library
 * If your library is time-critical, create your own scheduler, and set it as a higher priority scheduler to the user's scheduler. This way your tasks are going to be given priority execution
 
 Good sharing practices:   
-Pass scheduler to via constructor:   
+Pass scheduler via constructor:   
 ```c++
 Scheduler ts;
 MySuperLibrary lib(&ts);

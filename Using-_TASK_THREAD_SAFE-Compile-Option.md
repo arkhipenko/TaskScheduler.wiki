@@ -6,7 +6,7 @@ The `_TASK_THREAD_SAFE` compile option enables thread-safe operation of the Task
 
 **Version History:**
 - **v3.6.0 (2021-11-01)**: Initial introduction of `_TASK_THREAD_SAFE` compile option
-- **v4.0.0 (2024-10-26)**: Major rework for pre-emptive environments with improved architecture
+- **v4.0.0 (2024-10-26)**: Major rework for preemptive environments with improved architecture
 
 ## Purpose
 
@@ -29,9 +29,9 @@ The system uses a request queue to communicate between threads:
 ```
 Thread A (ISR/Other)          Main Thread (Scheduler)
      |                               |
-     | requestAction()              |
-     | ─────────────► [Queue] ────► | processRequests()
-     |                               | └─► execute tasks
+     | requestAction()               |
+     | -------------> [Queue] -----> | processRequests()
+     |                               | +-> execute tasks
 ```
 
 ## Enabling the Feature

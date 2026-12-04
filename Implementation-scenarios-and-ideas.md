@@ -15,7 +15,7 @@
 Each of the processes of your application becomes a separate and distinct programming area, which may or may not interact and control each other.  
 
 Example:  
-In a plant watering system you need to measure soil humidity, control pump and display the results Each of the areas becomes a task:  
+In a plant watering system you need to measure soil humidity, control pump and display the results. Each of the areas becomes a task:  
 ```cpp
 Task tMeasure (TMEASURE_INTERVAL*TASK_SECOND, TASK_FOREVER, &measureCallback);
 Task tWater   (TWATER_INTERVAL*TASK_SECOND, RETRIES, &waterCallback);
@@ -81,9 +81,9 @@ void loop ()
 }
 ```
 ### 2. "Native" support for finite state machine
-Define “states” as callback method or methods. Each callback method executes activities specific to a “state” and then “transitions” to the next state by assigning next callback method to the task.  
+Define "states" as callback method or methods. Each callback method executes activities specific to a "state" and then "transitions" to the next state by assigning next callback method to the task.  
 Transition from one state to the next is achieved by setting next callback method at the end of preceding one.  
-**Note:** do not call the next callback method explicitly. Yield to the scheduler, and let the scheduler take care of next iteration during the next pass. (Thus giving other tasks change to run their callback methods).  
+**Note:** do not call the next callback method explicitly. Yield to the scheduler, and let the scheduler take care of next iteration during the next pass. (Thus giving other tasks a chance to run their callback methods).  
 
 **Example:** Blinking LED 2 times a second could be achieved this way  
 ```cpp
@@ -113,31 +113,31 @@ Obviously the example is simple, but gives the idea of how the tasks could be us
 ### 3. Multiple possible callbacks for task
 There may be a need to select an option for callback method based on certain criteria, or randomly. You can achieve that by defining an array of callback method pointers and selecting one based on the criteria you need.  
 
-**Example:** when a robot detects an obstacle, it may go left, right backwards, etc. Each of the “directions” or “behaviors” are represented by a different callback methods.  
+**Example:** when a robot detects an obstacle, it may go left, right, backwards, etc. Each of the "directions" or "behaviors" is represented by a different callback method.  
 
 Another example of using multiple callbacks:  
-You may need to “initialize” variables for a particular task.  
-In this case, define a tasks with two callbacks:  
+You may need to "initialize" variables for a particular task.  
+In this case, define a task with two callbacks:  
 ```cpp
 Task tWork (T_INTERVAL, TASK_FOREVER, &workCallbackInit);
-// … 
+// ... 
 void  workCallbackInit()
 {
-    // do your initializationstuff here
-    // finally assigne the main callback method
+    // do your initialization stuff here
+    // finally assign the main callback method
     tWork.setCallback(&workCallback);
 }
 void workCallback()
 {
-    // main callback method …
+    // main callback method ...
 }
 ```
-The task will initialize during first execution pass and switch to “regular” callback execution starting with second pass. There is a delay between first and second passes of the task (scheduling period, if defined). In order to execute the second pass immediately after initialization first pass, change the above code like this:
+The task will initialize during first execution pass and switch to "regular" callback execution starting with second pass. There is a delay between first and second passes of the task (scheduling period, if defined). In order to execute the second pass immediately after initialization first pass, change the above code like this:
 ```cpp
 void  workCallbackInit()
 {
-    // do your initializationstuff here
-    // finally assigne the main callback method
+    // do your initialization stuff here
+    // finally assign the main callback method
     tWork.setCallback(&workCallback);
     tWork.enable();
 }
@@ -293,7 +293,7 @@ void loop()
 }
 ```
 ### 5. Using `onEnable` and `onDisable` methods
-Consider a task to flash onboard LED for `5 second`s with random frequency. Task should be repeated every `30 seconds` indefinitely. Since frequency is random, there are two challenges:  
+Consider a task to flash onboard LED for `5 seconds` with random frequency. Task should be repeated every `30 seconds` indefinitely. Since frequency is random, there are two challenges:  
 1. We need to make sure LED is turned OFF at the last iteration  
 2. We need to calculate random frequency every time  
 
@@ -319,8 +319,8 @@ void WrapperCallback()
 {
     Serial.println("In WrapperCallback");
     tBlink.restartDelayed();
-    // LED blinking  is initiated
-    //every 30 seconds for 5 seconds 
+    // LED blinking is initiated
+    // every 30 seconds for 5 seconds 
 }
 
 // Upon being enabled, tBlink will define the parameters
@@ -380,7 +380,7 @@ void loop()
 
 ### 6. Using status request objects
 This test emulates querying `3` sensors once every `10` seconds, each could respond with a different delay (ultrasonic sensors for instance) and printing a min value of the three when all three have reported their values.  
-The overall timeout of `1` second is setup as well. An error message needs to be printed if a timeout occurred instead of a value.
+The overall timeout of `1` second is set up as well. An error message needs to be printed if a timeout occurred instead of a value.
 ```cpp
 #define _TASK_SLEEP_ON_IDLE_RUN 
 #define _TASK_STATUS_REQUEST 
@@ -560,10 +560,10 @@ Assign pointers to the respective variables in the `setup()` method:
 ```cpp
 void setup() 
 {
-    …
+    ...
     t1.setLtsPointer(&s1);
     t2.setLtsPointer(&s2);
-    … 
+    ... 
 }
 ```
 Obtain reference to specific `sensor_data` structure inside the common callback method:
@@ -577,14 +577,14 @@ void Measure()
 
     // Alternatively use the Scheduler method:
     sensor_data& V1 = *((sensor_data*) ts.currentLts());
-    … 
+    ... 
     V.distance = <calculate your values here>; 
 }
 ```
 ### 8. Enabling task prioritization
 In certain cases you want a task to be invoked before others in case of scheduling collision (tasks ready to be invoked at the same time). In a flat execution chain scenario tasks are evaluated for execution in the order they were added to the chain. Therefore a single task has to wait for the rest of the chain to be evaluated to get a chance again.  
 Consider a scenario where a task taking gyroscope measurements has to be invoked as close to the actual scheduling time as possible. That is when task prioritization comes to help.  
-Let’s say tasks `t4` and `t5` are taking measurements from gyroscope and accelerometer, and tasks `t1`, `t2` and `t3` are doing something less important.  
+Let's say tasks `t4` and `t5` are taking measurements from gyroscope and accelerometer, and tasks `t1`, `t2` and `t3` are doing something less important.  
 
 This is how such setup is coded:
 ```cpp
@@ -594,17 +594,17 @@ This is how such setup is coded:
 Scheduler r, hpr; 
 
 // Tasks
-Task t1(1000, TASK_FOREVER, &tCallback, &r);  //base priority 
+Task t1(1000, TASK_FOREVER, &tCallback, &r);  // base priority 
 Task t2(2000, TASK_FOREVER, &tCallback, &r); 
 Task t3(3000, TASK_FOREVER, &tCallback, &r); 
 
 Task t4(10, TASK_FOREVER, &tCallback, &hpr);  // higher priority 
-Task t5(100, TASK_FOREVER, &tCallback, &hpr);  //higher priority 
-…
+Task t5(100, TASK_FOREVER, &tCallback, &hpr);  // higher priority 
+...
 
 void setup () 
 {
-    …
+    ...
     r.setHighPriorityScheduler(&hpr);
     r.enableAll(true); // this will recursively enable the higher priority tasks as well
 }

@@ -64,8 +64,8 @@ Introduced in v4.1.0. Detaches every task still in the chain, exactly as `delete
 ```cpp
 void init();
 ```
-Initializes the task queue and scheduler parameters, Executed as part of constructor, so don't need to be explicitly called after creation.  
-**Note:** be default (if compiled with `_TASK_TIMECRITICAL` enabled) scheduler is allowed to put processor to IDLE sleep mode. If this behavior was changed via `allowSleep()` method, `init()` will **NOT** reset allow sleep particular parameter. 
+Initializes the task queue and scheduler parameters. Executed as part of the constructor, so it does not need to be explicitly called after creation.  
+**Note:** if compiled with `_TASK_SLEEP_ON_IDLE_RUN` enabled, the scheduler is allowed to put the processor into IDLE sleep mode by default. `init()` sets this back to the default. If you turned sleep off with the `allowSleep()` method, call `allowSleep(false)` again after `init()`. 
 
 * ##### void addTask(Task& aTask)
 ```cpp
@@ -73,13 +73,13 @@ void addTask(Task& aTask);
 ```
 Adds task `aTask` to the execution queue (or chain) of tasks by appending it to the end of the chain. If two tasks are scheduled for execution, the sequence will match the order in which tasks were appended to the chain. However, in reality, due to different timing of task execution, the actual order may be different.  
 **Note:** Currently, changing the execution sequence in a chain dynamically is not supported.  
-If you need to reorder the chain sequence – initialize the scheduler and re-add the tasks in a different order.  
+If you need to reorder the chain sequence - initialize the scheduler and re-add the tasks in a different order.  
 
 * ##### void deleteTask(Task& aTask)
 ```cpp
 void deleteTask(Task& aTask);
 ```
-Deletes task `aTask` from the execution chain. The chain of remaining tasks is linked together (i.e if original task chain is `1 → 2 → 3 → 4`, deleting `3` will result in `1 → 2 → 4`).  
+Deletes task `aTask` from the execution chain. The chain of remaining tasks is linked together (i.e., if original task chain is `1 -> 2 -> 3 -> 4`, deleting `3` will result in `1 -> 2 -> 4`).  
 **Note:** it is not required to delete a task from the chain. A disabled task will not be executed anyway, but you save a few microseconds per scheduling pass by deleting it, since it is not even considered for execution.  
 An example of proper use of this method would be running some sort of `initialize` task in the chain, and then deleting it from the chain since it only needs to run once. 
 
@@ -89,7 +89,7 @@ void allowSleep(bool aState);
 ```
 Available in the API only if compiled with `_TASK_SLEEP_ON_IDLE_RUN` enabled. 
 
-Controls whether scheduler is allowed (`aState = true`), or not (`aState = false`) to put processor into IDLE sleep mode in case not tasks are scheduled to run.  
+Controls whether scheduler is allowed (`aState = true`), or not (`aState = false`) to put processor into IDLE sleep mode in case no tasks are scheduled to run.  
 The `default` behavior of scheduler upon creation is to allow sleep mode. 
 
 **NOTE:** only one scheduler puts the processor to sleep: the most recently constructed one, or the one that called `setSleepMethod()` last. With layered priority (`_TASK_PRIORITY`), `setHighPriorityScheduler()` turns sleep off on the higher priority scheduler, and starting with v4.1.0 the base scheduler takes the sleep role over from its higher priority schedulers. Before v4.1.0, declaring `Scheduler r, hpr;` (base first, as in examples 11 and 12) meant that no scheduler ever slept. 
@@ -126,7 +126,7 @@ Please refer to example 23 for details.
 void enableAll(bool aRecursive = true);
 void disableAll(bool aRecursive = true);
 ```
-`enables` and `disable`s (respectively) all tasks in the chain. Convenient if your need to `enable/disable` majority of the tasks (i.e. `disable` all and then `enable` one).   
+`enable`s and `disable`s (respectively) all tasks in the chain. Convenient if you need to `enable/disable` majority of the tasks (i.e. `disable` all and then `enable` one).   
 If support for layered task priority is `enabled`, supplying `aRecursive` parameter will `enable/disable` higher priority tasks as well (`true, default`), or tasks only on this priority layer (`false`). 
 
 * ##### Task* getCurrentTask()
@@ -143,13 +143,13 @@ Could be used by callback methods to identify which Task actually invoked this c
 ```cpp
 Task* getFirstTask();
 ```
-If compiled with `_TASK_EXPOSE_CHAIN`option, returns pointer to the first task in the execution chain of the current scheduler.
+If compiled with `_TASK_EXPOSE_CHAIN` option, returns pointer to the first task in the execution chain of the current scheduler.
 
 * ##### Task* getLastTask()
 ```cpp
 Task* getLastTask();
 ```
-If compiled with `_TASK_EXPOSE_CHAIN`option, returns pointer to the last task in the execution chain of the current scheduler.
+If compiled with `_TASK_EXPOSE_CHAIN` option, returns pointer to the last task in the execution chain of the current scheduler.
 
 * ##### void* currentLts()
 ```cpp
@@ -269,7 +269,7 @@ void enable();
 ```
 Starts scheduling (following the previous disable directive). 
 
-  ** NOTE: `enable`/`disable` completely stops scheduling of the tasks on this priority level and immediately returns from `execute` method without evaluating idle sleep conditions. 
+  **NOTE:** `enable`/`disable` completely stops scheduling of the tasks on this priority level and immediately returns from `execute` method without evaluating idle sleep conditions. 
 
 * ##### void disable()
 ```cpp
@@ -277,9 +277,9 @@ void disable();
 ```
 Stops scheduling (following the previous enable directive). 
 
-  ** NOTE: `enable`/`disable` completely stops scheduling of the tasks on this priority level and immediately returns from `execute` method without evaluating idle sleep conditions. 
+  **NOTE:** `enable`/`disable` completely stops scheduling of the tasks on this priority level and immediately returns from `execute` method without evaluating idle sleep conditions. 
 
-  ** NOTE: Upon creation, a scheduler object is **enabled**. 
+  **NOTE:** Upon creation, a scheduler object is **enabled**. 
 
 * ##### void resume()
 ```cpp
@@ -287,7 +287,7 @@ void resume();
 ```
 Resumes scheduling (following the previous pause directive). 
 
-  ** NOTE: `pause`/`resume` stop the execution of callback methods (and StatusRequest objects), but still evaluate sleep conditions and put microcontroller to sleep if this feature is enabled.
+  **NOTE:** `pause`/`resume` stop the execution of callback methods (and StatusRequest objects), but still evaluate sleep conditions and put microcontroller to sleep if this feature is enabled.
 
 * ##### void pause()
 ```cpp
@@ -295,7 +295,7 @@ void pause();
 ```
 Pauses scheduling (following the previous resume directive). 
 
-  ** NOTE: `pause`/`resume` stop the execution of callback methods (and StatusRequest objects), but still evaluate sleep conditions and put microcontroller to sleep if this feature is enabled.
+  **NOTE:** `pause`/`resume` stop the execution of callback methods (and StatusRequest objects), but still evaluate sleep conditions and put microcontroller to sleep if this feature is enabled.
 
 * ##### bool isEnabled()
 ```cpp
@@ -322,7 +322,7 @@ void setHighPriorityScheduler(Scheduler* aScheduler);
 If library is compiled with `_TASK_PRIORITY` enabled, this method associates current scheduler with a higher priority scheduler.     
 If compiled with `_TASK_SLEEP_ON_IDLE_RUN`, the higher priority scheduler is not allowed to sleep; the base scheduler performs the idle sleep (see `allowSleep()`).
 
-**NOTE: **Only one `execute()` method needs to be explicitly called in the main `loop()`. That is the execute method of base priority scheduler. All higher priority schedulers are called by the base priority scheduler.
+**NOTE:** Only one `execute()` method needs to be explicitly called in the main `loop()`. That is the execute method of base priority scheduler. All higher priority schedulers are called by the base priority scheduler.
 
 * ##### static Scheduler& currentScheduler()
 ```cpp
@@ -338,7 +338,7 @@ CPU load monitoring methods are available only when the library is compiled with
 
 Generally **CPU Load Total = CPU Load Cycle + CPU Load Idle + Other productive work**
 
-**Other productive work** includes time spent in call back methods and other OS related tasks (WiFi stack, Serial communications, etc.)
+**Other productive work** includes time spent in callback methods and other OS related tasks (WiFi stack, Serial communications, etc.)
 
 * ##### void cpuLoadReset()
 ```cpp
@@ -364,7 +364,7 @@ This method returns a number of microseconds spent in _IDLE Sleep_ mode since th
 ```cpp
 unsigned long getCpuLoadTotal();
 ```
-This method returns a total number of microseconds since the last reset of CPU load statistics. This number is important for detemination of relative time spent in idle vs. processing mode.  
+This method returns a total number of microseconds since the last reset of CPU load statistics. This number is important for determination of relative time spent in idle vs. processing mode.  
 
 ---
 * #### CONSTANTS
@@ -375,4 +375,4 @@ This method returns a total number of microseconds since the last reset of CPU l
 **`TASK_ONCE`** (`1`) Task single iteration  
 **`TASK_IMMEDIATE`** (`0`) Task interval for immediate execution   
 **`_TASK_ESP8266_DLY_THRESHOLD`** (200L)   
-**`_TASK_ESP32_DLY_THRESHOLD `** (200L) idle sleep threshold value for ESP chips. If one pass through the scheduler takes less than a threshold value, a one millisecond delay (and yield to the OS) is invoked. 
+**`_TASK_ESP32_DLY_THRESHOLD`** (200L) idle sleep threshold value for ESP chips. If one pass through the scheduler takes less than a threshold value, a one millisecond delay (and yield to the OS) is invoked. 

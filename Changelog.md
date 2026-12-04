@@ -80,14 +80,14 @@
      * bug: conditional compile options missing from *.hpp files (Adafruit support)
      * feature: `_TASK_TICKLESS` - support for tickless execution under FreeRTOS
      * feature: `_TASK_DO_NOT_YIELD` - ability to disable yield() in execute() method
-     * feature: `_TASK_TICKLES`S - change in approach for backward compatibility
+     * feature: `_TASK_TICKLESS` - change in approach for backward compatibility
      * feature: added scheduler stats for total/active/invoked tasks for each pass
      * bug: (git PR #180): the variables tStart and tFinish are required if sleep support is enabled, independent of `_TASK_TIMECRITICAL`. However, they were guarded by `_TASK_TIMECRITICAL` as well
      * bug: (git PR #181): delete manually disabled tasks with self-destruct flag
      * bug: (git PR #182): correct deletion of self-destruct 'current' task in `disableAll()`
      * updated volatile compound statements after C++20 deprecated compound assignment on volatiles
      * `_TASK_ISR_SUPPORT` compile option (espressif chips only) - allow placing a few control methods into IRAM to be used in ISRs
-     * **MAJOR UPDATE for use in pre-emptive environments (FreeRTOS or Zephyr)**
+     * **MAJOR UPDATE for use in preemptive environments (FreeRTOS or Zephyr)**
      * `_TASK_DEFINE_MILLIS` - deprecated
      * `_TASK_EXTERNAL_TIME` - deprecated
      * New `_TASK_NON_ARDUINO` - does not include "Arduino.h"
@@ -95,7 +95,7 @@
      * Major rework of the `_TASK_THREAD_SAFE` approach.
      * feature: allow `_TASK_STD_FUNCTION` for all platforms
      * feature: allow `_TASK_DO_NOT_YIELD` for all platforms
-     * bug: incorrect behavior of the `StatusRequest` timeout functionality due toan  uninitialized timeout variable
+     * bug: incorrect behavior of the `StatusRequest` timeout functionality due to an uninitialized timeout variable
      * update: added Doxygen comments to all methods and variables
      * update: added a number of compile and unit tests for CI/CD
 
@@ -107,7 +107,7 @@
    * #### v3.8.4: (testing branch)
      _2024-01-13:_
      * bug: (git PR #180): the variables tStart and tFinish are required if sleep support is enabled, independent of `_TASK_TIMECRITICAL`. however, they were guarded by `_TASK_TIMECRITICAL` as well.
-     * bug: (git PR #181): delete manually disable tasks with self-destruct flag
+     * bug: (git PR #181): delete manually disabled tasks with self-destruct flag
      * bug: (git PR #182): correct deletion of self-destruct 'current' task in `disableAll()`
 
    * #### v3.8.3: (testing branch)
@@ -160,13 +160,13 @@
    * #### v3.2.2:
      _2020-12-26:_
      * feature: cancel() and abort() methods. 
-     * feature: enable(), restart() and waitFor() method varieities return **true** if task was actually enabled, and **false** otherwise. 
+     * feature: enable(), restart() and waitFor() method varieties return **true** if task was actually enabled, and **false** otherwise. 
      * various bug fixes.
 
    * #### v3.2.0:
      _2020-09-16:_
      * feature: scheduling options with priority for original schedule, original schedule without "catch-up", and interval (see Issue #103) for explanations.
-     * update: non-Avr power-saving features are now available with the premium license only via [xs:code](https://xscode.com/arkhipenko/TaskScheduler)
+     * update: non-AVR power-saving features are now available with the premium license only via [xs:code](https://xscode.com/arkhipenko/TaskScheduler)
 
    * #### v3.1.6:
      _2020-05-14:_
@@ -175,7 +175,7 @@
 
    * #### v3.1.4:
      _2020-02-22:_
-     * bug fix: bug: get rid of unnecessary compiler warnings
+     * bug fix: get rid of unnecessary compiler warnings
      * feature: access to the task chain with _TASK_EXPOSE_CHAIN compile option
 
    * #### v3.1.3:
@@ -183,7 +183,7 @@
      * bug fix: _TASK_DEFINE_MILLIS to force forward definition of millis and micros. Not defined by default.
 
      _2020-02-16:_
-     * bug fix: bug fix: add 'virtual' to the Task destructor definition.
+     * bug fix: add 'virtual' to the Task destructor definition.
 
    * #### v3.1.2:
      _2020-01-17:_
@@ -201,7 +201,7 @@
      _2019-06-11:_
      * Feature: custom sleep callback method: `setSleepMethod()` - ability to dynamically control idle sleep for various microcontrollers. Please see [example #23](https://github.com/arkhipenko/TaskScheduler/tree/testing/examples/Scheduler_example23_IDLE_Callback)
      * Feature: idle Sleep support for MSP430 and MSP432 boards
-     * Officially discontinued support for offile documentation in favor of updating the Wiki pages.
+     * Officially discontinued support for offline documentation in favor of updating the Wiki pages.
 
    * #### v3.0.2:
      _2018-11-11:_
@@ -244,21 +244,21 @@
    
    * #### v2.4.0:  
       * *2017-04-27:*
-         * added destructor to the Task class to ensure tasks are disables and taken off the execution chain  
+         * added destructor to the Task class to ensure tasks are disabled and taken off the execution chain  
          * upon destruction. (Contributed by [Edwin van Leeuwen](https://github.com/BlackEdder))
 
    * #### v2.3.0:
-      * *2017-02-24* - new `timeUntilNextIteration()` method within Scheduler class - inquire when a particlar task is 
+      * *2017-02-24* - new `timeUntilNextIteration()` method within Scheduler class - inquire when a particular task is 
                  scheduled to run next time
 				 
    * #### v2.2.1:
-      * *2016-11-30* - inlined constructors. Added `yield()` and `yieldOnce()` functions to easily break down and  chain back together long running callback methods  
+      * *2016-11-30* - inlined constructors. Added `yield()` and `yieldOnce()` functions to easily break down and chain back together long running callback methods  
       * *2016-12-16*:  
          * added `getCount()` to StatusRequest objects, made every task StatusRequest enabled.  
          * Internal StatusRequest objects are accessible via `getInternalStatusRequest()` method. 
 
    * #### v2.2.0:
-      * *2016-11-17* - all methods made `inline` to support inclusion of `TaskSchedule.h` file into other header files
+      * *2016-11-17* - all methods made `inline` to support inclusion of `TaskScheduler.h` file into other header files
 
    * #### v2.1.0:
       * *2016-02-01* - support for microsecond resolution  
@@ -289,7 +289,7 @@
       * *2015-11-05* - support for task activation on a status request with arbitrary interval and number of iterations (`0` and `1` are still default values)
       * *2015-11-05* - implement `waitForDelayed()` method to allow task activation on the status request completion delayed for one current interval
       * *2015-11-09* - added callback methods prototypes to all examples for `Arduino IDE 1.6.6` compatibility
-      * *2015-11-14* - added several constants to be used as task parameters for readability (e.g, `TASK_FOREVER`, `TASK_SECOND`, etc.)
+      * *2015-11-14* - added several constants to be used as task parameters for readability (e.g., `TASK_FOREVER`, `TASK_SECOND`, etc.)
       * *2015-11-14* - significant optimization of the scheduler's execute loop, including `millis()` rollover fix option
 
    * #### v1.8.2:
@@ -337,4 +337,4 @@
          2. Delay is invoked only if none of the tasks ran
          3. Delay is based on the min anticipated wait until next task `_AND_` the runtime of execute function itself.
       * *2015-05-11* - added `restart()` and `restartDelayed()` functions to restart tasks which are on hold after running all iterations
-      * *2015-05-19* - completely removed  delay from the scheduler since there are no power saving there. using `1` ms sleep instead
+      * *2015-05-19* - completely removed delay from the scheduler since there is no power saving there. using `1` ms sleep instead

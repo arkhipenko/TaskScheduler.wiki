@@ -24,7 +24,7 @@
 StatusRequest();
 ```
 Default constructor. 
-Takes no parameters. Creates Status Request object, which is assigned a status of “completed” on creation.
+Takes no parameters. Creates Status Request object, which is assigned a status of "completed" on creation.
 
 * ##### `void setWaiting(unsigned int aCount = 1)`
 ```cpp

@@ -62,7 +62,7 @@ This sketch is in the library: [`Tutorial00_QuickStart`](https://github.com/arkh
 
 ### OVERVIEW:
 A lightweight implementation of cooperative multitasking (task scheduling) supporting:  
-1. Periodic task execution, with dynamic execution period in `milliseconds` (default) or `microseconds` (if explicitly enabled) – frequency of execution  
+1. Periodic task execution, with dynamic execution period in `milliseconds` (default) or `microseconds` (if explicitly enabled) - frequency of execution  
 2. Number of iterations (limited or infinite number of iterations)  
 3. Execution of tasks in predefined sequence  
 4. Dynamic change of task execution parameters (frequency, number of iterations, callback methods)  
@@ -77,7 +77,7 @@ A lightweight implementation of cooperative multitasking (task scheduling) suppo
 13. CPU load / idle statistics for time critical applications
 14. Scheduling options with priority for original schedule (with and without catchup) and interval
 15. Ability to pause/resume and enable/disable scheduling
-16. Thread-safe scheduling while running under preemptive scheduler (i. e., FreeRTOS or Zephyr) via `_TASK_THREAD_SAFE` request queue
+16. Thread-safe scheduling while running under preemptive scheduler (i.e., FreeRTOS or Zephyr) via `_TASK_THREAD_SAFE` request queue
 17. Tickless execution under FreeRTOS (`_TASK_TICKLESS`) - scheduler reports the next wake time so the RTOS can sleep until then
 18. Optional placement of a few control methods in IRAM so they can be called from ISRs on espressif chips (`_TASK_ISR_SUPPORT`)
 19. Non-Arduino builds (`_TASK_NON_ARDUINO`) and separate `.cpp` compilation (`_TASK_HEADER_AND_CPP`) for use outside the Arduino IDE
@@ -103,7 +103,7 @@ Memory requirements: 46 bytes (plain vanilla), 57 bytes (IDLE sleep, WDT and LTS
 ### Change log
 Check the changes [here](https://github.com/arkhipenko/TaskScheduler/wiki/Changelog)
 
-### Table Of Content:
+### Table Of Contents:
 1. [**Tutorials**](https://github.com/arkhipenko/TaskScheduler/wiki/Tutorials) - 12 tutorials from simple jobs to complex ones
 2. [**Concept of Task and Cooperative Task Scheduling**](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling) 
    * [Task](https://github.com/arkhipenko/TaskScheduler/wiki/Concept-of-Task-and-Cooperative-Task-Scheduling#task)
@@ -141,7 +141,7 @@ Check the changes [here](https://github.com/arkhipenko/TaskScheduler/wiki/Change
 
 ***
 ### Thanks
-Big Thank you to:    
+Big thank you to:    
    
 **Doanh Văn Lương** (aka [tarzan115](https://github.com/tarzan115)) for creating this wiki based on my documentation! (I always wanted to do it, and always did not find the time.)   
    
